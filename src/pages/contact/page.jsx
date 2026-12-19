@@ -35,23 +35,17 @@ export default function ContactPage() {
   }
 
   return (
-    <div className="pt-16">
-      {/* Hero banner */}
-      <section className="relative pt-20 pb-12 px-4 grid-bg overflow-hidden">
-        <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-1/3 left-1/3 w-[500px] h-[500px] bg-primary/5 rounded-full blur-[120px]" />
-        </div>
-        <div className="relative max-w-5xl mx-auto text-center">
-          <span className="section-label">Get in Touch</span>
-          <h1 className="text-4xl md:text-5xl font-bold mt-3 gradient-text-blue">Contact</h1>
-        </div>
+    <div className="page">
+      <section>
+          <p className="kicker">Get in Touch</p>
+          <h1 className="display" style={{ fontSize: "clamp(2rem, 4vw, 3.2rem)" }}>Contact</h1>
       </section>
 
-      <section className="py-12 px-4">
+      <section style={{ marginTop: "1.4rem" }}>
         <ReviewOnScroll>
-          <div className="max-w-5xl w-full mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* Info panel */}
-            <div className="p-8 rounded-2xl border border-border bg-card flex flex-col gap-6">
+            <div className="pane p-8 flex flex-col gap-6">
               <div>
                 <h2 className="text-xl font-bold text-foreground mb-2">Have a project or opportunity?</h2>
                 <p className="text-muted-foreground text-sm leading-relaxed">
@@ -112,7 +106,7 @@ export default function ContactPage() {
             </div>
 
             {/* Form panel */}
-            <div className="p-8 rounded-2xl border border-border bg-card">
+            <div className="pane p-8">
               <h2 className="text-lg font-bold text-foreground mb-6">Send a message</h2>
               <form onSubmit={handleSubmit} className="space-y-5">
                 <div>

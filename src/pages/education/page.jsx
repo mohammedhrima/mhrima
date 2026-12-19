@@ -6,31 +6,25 @@ import { educationEntries } from "@/data/education";
 
 export default function EducationPage() {
   return (
-    <div className="pt-16">
-      {/* Hero banner */}
-      <section className="relative pt-20 pb-12 px-4 grid-bg overflow-hidden">
-        <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-1/3 right-1/3 w-[500px] h-[500px] bg-primary/5 rounded-full blur-[120px]" />
-        </div>
-        <div className="relative max-w-5xl mx-auto text-center">
-          <span className="section-label">Background</span>
-          <h1 className="text-4xl md:text-5xl font-bold mt-3 gradient-text-blue">Education</h1>
-          <p className="text-muted-foreground text-base mt-4 max-w-xl mx-auto">
+    <div className="page">
+      <section>
+          <p className="kicker">Background</p>
+          <h1 className="display" style={{ fontSize: "clamp(2rem, 4vw, 3.2rem)" }}>Education</h1>
+          <p style={{ color: "var(--muted)" }}>
             From mechanical engineering to compiler design — an unconventional path.
           </p>
-        </div>
       </section>
 
-      <section className="py-12 px-4">
+      <section style={{ marginTop: "1.4rem" }}>
         <ReviewOnScroll>
-          <div className="max-w-3xl w-full mx-auto">
+          <div>
             <div className="relative pl-6 border-l-2 border-border space-y-8">
               {educationEntries.map((edu, index) => (
                 <div key={index} className="relative">
                   {/* Timeline dot */}
                   <div className="absolute -left-[1.65rem] w-3 h-3 bg-primary rounded-full border-2 border-background mt-1.5" />
 
-                  <div className="card-lift p-6 rounded-xl border border-border border-l-0 bg-card hover:border-primary/30">
+                  <div className="pane p-6">
                     {/* Degree + date */}
                     <div className="flex flex-wrap items-start justify-between gap-2 mb-2">
                       <h3 className="font-bold text-foreground">{edu.degree}</h3>

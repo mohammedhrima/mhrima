@@ -11,9 +11,9 @@ export default function ResumePage() {
   const resumeProjects = projects.filter((p) => highlightProjects.includes(p.id));
 
   return (
-    <div className="pt-16">
+    <div className="page">
       <ReviewOnScroll>
-      <div className="max-w-3xl mx-auto px-6 py-12 w-full">
+      <div className="pane" style={{ padding: "1.5rem" }}>
         {/* Download button */}
         <div className="flex justify-end mb-8 print:hidden">
           <a

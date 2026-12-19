@@ -13,30 +13,24 @@ const typeBadge = {
 
 export default function ExperiencePage() {
   return (
-    <div className="pt-16">
-      {/* Hero banner */}
-      <section className="relative pt-20 pb-12 px-4 grid-bg overflow-hidden">
-        <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-1/3 left-1/4 w-[500px] h-[500px] bg-primary/5 rounded-full blur-[120px]" />
-        </div>
-        <div className="relative max-w-5xl mx-auto text-center">
-          <span className="section-label">Work History</span>
-          <h1 className="text-4xl md:text-5xl font-bold mt-3 gradient-text-blue">Experience</h1>
-          <p className="text-muted-foreground text-base mt-4 max-w-xl mx-auto">
+    <div className="page">
+      <section>
+          <p className="kicker">Work History</p>
+          <h1 className="display" style={{ fontSize: "clamp(2rem, 4vw, 3.2rem)" }}>Experience</h1>
+          <p style={{ color: "var(--muted)", maxWidth: "36rem" }}>
             From aerospace engineering to software — my journey across industries.
           </p>
-        </div>
       </section>
 
-      <section className="py-12 px-4">
-        <div className="animate-fade-up max-w-3xl w-full mx-auto">
+      <section style={{ marginTop: "1.4rem" }}>
+        <div>
             <div className="relative pl-6 border-l-2 border-border space-y-8">
               {experiences.map((exp, index) => (
                 <div key={index} className="relative">
                   {/* Timeline dot */}
                   <div className="absolute -left-[1.65rem] w-3 h-3 bg-primary rounded-full border-2 border-background mt-1.5" />
 
-                  <div className="card-lift p-6 rounded-xl border border-border border-l-0 bg-card hover:border-primary/30">
+                  <div className="pane p-6">
                     {/* Title + badge */}
                     <div className="flex flex-wrap items-center gap-2 mb-1">
                       <h3 className="font-bold text-foreground text-base">{exp.title}</h3>

@@ -3,9 +3,9 @@ import { NavLink } from "react-router-dom";
 
 /** The doc set — add an entry here when a new tutorial ships. */
 export const DOC_PAGES = [
-  { to: "/tutorials", label: "All Tutorials", end: true },
-  { to: "/tutorials/ura-lang", label: "Ura Language" },
-  { to: "/tutorials/urajs", label: "UraJS" },
+  { to: "/ura", label: "Ura", end: true },
+  { to: "/ura/learn", label: "The book" },
+  { to: "/urajs", label: "UraJS" },
 ];
 
 /**

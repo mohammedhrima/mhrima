@@ -187,7 +187,7 @@ export default function DocPage({ tutorial }) {
       tagline={tutorial.tagline}
       breadcrumb={[
         { label: "Home", to: "/" },
-        { label: "Tutorials", to: "/tutorials" },
+        { label: "Ura", to: "/ura" },
         { label: tutorial.title },
       ]}
       actions={

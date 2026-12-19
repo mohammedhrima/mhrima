@@ -1,328 +1,284 @@
-/* ══════════════════════════════════════════════════════════════
-   Design system — inspired by odin-lang.org
-   Principles: restraint, structure, content-first. Light by default.
-   All tokens are --ds-* prefixed so they never collide with the
-   legacy multi-theme tokens in main.css.
-   ══════════════════════════════════════════════════════════════ */
+/* Ura space identity — logo blue family, day / night. */
 
-:root {
-  --ds-nav-h: 56px;
-
-  /* Surfaces — the three alternating section bands, like Odin */
-  --ds-band-brand: #1f5fbf; /* band 1 — brand block  */
-  --ds-band-alt: #f6f8fa;   /* band 2 — subtle gray  */
-  --ds-band-base: #ffffff;  /* band 3 — plain white  */
-
-  --ds-bg: #ffffff;
-  --ds-fg: #1a1d21;
-  --ds-muted: #5b6570;
-  --ds-border: #dee2e6;
-  --ds-border-soft: #eaecef;
-
-  /* Accents — same *roles* as Odin's blue/orange, but our own values */
-  --ds-primary: #1f5fbf;
-  --ds-primary-hover: #1a4f9f;
-  --ds-primary-contrast: #ffffff;
-  --ds-secondary: #c2600d; /* warm amber — AA on white */
-  --ds-secondary-contrast: #ffffff;
-
-  --ds-code-bg: #f6f8fa;
-  --ds-code-fg: #24292f;
-  --ds-inline-code: #b1400a;
-
-  --ds-footer-bg: #2b3138;
-  --ds-footer-fg: #ced4da;
-
-  --ds-focus: #1f5fbf;
-}
-
+:root,
 [data-mode="dark"] {
-  --ds-band-brand: hsl(214 63% 26%);
-  --ds-band-alt: #0d1117;
-  --ds-band-base: #14181f;
+  --nav-h: 58px;
+  --bg: #070b14;
+  --raised: rgba(16, 24, 42, 0.88);
+  --raised-solid: #10182a;
+  --line: #1e2d48;
+  --fg: #e8eef8;
+  --muted: #8b9bb0;
+  --blue: #2f74e8;
+  --blue-hi: #6aa2f0;
+  --glow: rgba(47, 116, 232, 0.28);
+  --code-bg: #282c34;
+  --code-fg: #abb2bf;
+  --code-comment: #5c6370;
+  --code-keyword: #c678dd;
+  --code-string: #98c379;
+  --code-number: #d19a66;
+  --code-fn: #61afef;
+  --code-type: #e5c07b;
+  --code-op: #56b6c2;
+  --sky-star: #d7e6ff;
+  --focus: #6aa2f0;
 
-  --ds-bg: #0d1117;
-  --ds-fg: #e6edf3;
-  --ds-muted: #9aa7b4;
-  --ds-border: #242f3f;
-  --ds-border-soft: #1c242f;
+  --ds-nav-h: var(--nav-h);
+  --ds-bg: var(--bg);
+  --ds-fg: var(--fg);
+  --ds-muted: var(--muted);
+  --ds-border: var(--line);
+  --ds-border-soft: var(--line);
+  --ds-primary: var(--blue);
+  --ds-primary-hover: var(--blue-hi);
+  --ds-primary-contrast: #ffffff;
+  --ds-secondary: var(--blue-hi);
+  --ds-code-bg: var(--code-bg);
+  --ds-code-fg: var(--code-fg);
+  --ds-inline-code: var(--code-fn);
 
-  --ds-primary: #7aade5;
-  --ds-primary-hover: #9cc4ee;
-  --ds-primary-contrast: #0d1117;
-  --ds-secondary: #ffaa44;
-  --ds-secondary-contrast: #1a1200;
-
-  --ds-code-bg: #182028;
-  --ds-code-fg: #d5dee8;
-  --ds-inline-code: #ffaa44;
-
-  --ds-footer-bg: #161d27;
-  --ds-footer-fg: #b8c2cc;
-
-  --ds-focus: #7aade5;
+  --background: var(--bg);
+  --foreground: var(--fg);
+  --card: var(--raised-solid);
+  --border: var(--line);
+  --primary: var(--blue);
+  --primary-foreground: #ffffff;
+  --muted-foreground: var(--muted);
+  --input: var(--raised-solid);
 }
 
-/* ── Shell ────────────────────────────────────────────────── */
+[data-mode="light"] {
+  --bg: #e8eef8;
+  --raised: rgba(247, 249, 253, 0.9);
+  --raised-solid: #f7f9fd;
+  --line: #c5d2e6;
+  --fg: #0e1624;
+  --muted: #5c6b80;
+  --blue: #2f74e8;
+  --blue-hi: #245dbe;
+  --glow: rgba(47, 116, 232, 0.16);
+  --code-bg: #fafafa;
+  --code-fg: #383a42;
+  --code-comment: #a0a1a7;
+  --code-keyword: #a626a4;
+  --code-string: #50a14f;
+  --code-number: #986801;
+  --code-fn: #4078f2;
+  --code-type: #c18401;
+  --code-op: #0184bc;
+  --sky-star: #7f97b8;
+  --focus: #245dbe;
+  --primary-foreground: #ffffff;
+}
+
 .ds-root {
-  background-color: var(--ds-bg);
-  color: var(--ds-fg);
-  font-family: var(--font-space-grotesk), system-ui, sans-serif;
+  position: relative;
+  min-height: 100vh;
+  color: var(--fg);
+  font-family: "IBM Plex Sans", system-ui, sans-serif;
 }
 
-/* Alternating full-bleed section bands */
-.ds-band-brand {
-  background-color: var(--ds-band-brand);
-  color: #ffffff;
-}
-.ds-band-alt {
-  background-color: var(--ds-band-alt);
-  color: var(--ds-fg);
-}
-.ds-band-base {
-  background-color: var(--ds-band-base);
-  color: var(--ds-fg);
+.space-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
 }
 
-/* ── Links ────────────────────────────────────────────────── */
+.space-shell {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.pane {
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  backdrop-filter: blur(10px);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border-radius: 999px;
+  padding: 0.55rem 1.05rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid var(--line);
+  color: var(--fg);
+  background: transparent;
+}
+.btn:hover {
+  border-color: var(--blue);
+  color: var(--blue-hi);
+}
+.btn-primary {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #fff;
+}
+.btn-primary:hover {
+  background: var(--blue-hi);
+  border-color: var(--blue-hi);
+  color: #fff;
+}
+
 .ds-link {
-  color: var(--ds-primary);
+  color: var(--blue-hi);
   text-decoration: none;
 }
 .ds-link:hover {
   text-decoration: underline;
 }
 
-/* Consistent, visible focus ring for keyboard users */
 .ds-root :focus-visible {
-  outline: 2px solid var(--ds-focus);
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
-  border-radius: 3px;
 }
 
-/* ══════════════════════════════════════════════════════════════
-   Docs / tutorial layout
-   ══════════════════════════════════════════════════════════════ */
-
-/* Sticky rails sit right below the fixed navbar and scroll on their own */
-.ds-below-nav {
-  top: var(--ds-nav-h);
-  max-height: calc(100vh - var(--ds-nav-h));
-  overflow: auto;
+.page {
+  width: min(1120px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 2rem 0 4rem;
+}
+@media (min-width: 1100px) {
+  .page { padding-right: 4.5rem; }
 }
 
-@media (min-width: 1024px) {
-  .ds-sidebar-border {
-    border-right: 1px solid var(--ds-border);
-  }
-  .ds-toc-border {
-    border-left: 1px solid var(--ds-border);
-  }
+.kicker {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--blue-hi);
 }
 
-/* The scroll-to-anchor offset trick, straight from Odin: pull the
-   heading up by the navbar height, then pad it back down, so
-   `#anchor` jumps land below the sticky navbar instead of under it. */
-.ds-article :is(h1, h2, h3, h4, h5) {
-  margin-top: calc(var(--ds-nav-h) * -1);
-  padding-top: calc(var(--ds-nav-h) + 1.5rem);
+.display {
+  font-size: clamp(2.4rem, 6vw, 5rem);
+  line-height: 1.02;
+  font-weight: 500;
+  letter-spacing: -0.03em;
 }
 
-/* ── Long-form article typography ─────────────────────────── */
-.ds-article {
-  color: var(--ds-fg);
+.code-block {
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.code-block header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.4rem 0.75rem;
+  border-bottom: 1px solid var(--line);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+.code-block pre {
+  margin: 0;
+  padding: 0.95rem 1rem;
+  overflow-x: auto;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  font-variant-ligatures: none;
+}
+.tok-kw { color: var(--code-keyword); }
+.tok-str { color: var(--code-string); }
+.tok-num { color: var(--code-number); }
+.tok-fn { color: var(--code-fn); }
+.tok-ty { color: var(--code-type); }
+.tok-op { color: var(--code-op); }
+.tok-cm { color: var(--code-comment); }
+.tok-id { color: var(--code-fg); }
+
+.out-block {
+  margin-top: 0.6rem;
+  background: color-mix(in srgb, var(--code-bg) 80%, #000 20%);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.8rem 1rem;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.82rem;
+  white-space: pre-wrap;
+  color: var(--code-string);
+}
+
+.depth-rail {
+  position: fixed;
+  right: 1.1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 20;
+  display: none;
+}
+@media (min-width: 1100px) {
+  .depth-rail { display: grid; gap: 0.85rem; }
+}
+.depth-rail a {
+  display: grid;
+  justify-items: end;
+  gap: 0.1rem;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.72rem;
+  font-family: "IBM Plex Mono", monospace;
+}
+.depth-rail a[aria-current="true"] {
+  color: var(--blue-hi);
+}
+.depth-rail .n {
   font-size: 0.95rem;
+}
+
+.docs-dim .space-canvas {
+  opacity: 0.28;
+}
+
+.nav-desktop { display: none; }
+.nav-burger { display: inline-flex; }
+@media (min-width: 1024px) {
+  .nav-desktop { display: flex; }
+  .nav-burger { display: none; }
+}
+
+.ds-article {
+  color: var(--fg);
   line-height: 1.7;
 }
+.ds-article p { margin: 0 0 1rem; }
+.ds-article h2 { font-size: 1.45rem; margin: 1.6rem 0 0.6rem; }
+.ds-article h3 { font-size: 1.15rem; margin: 1.2rem 0 0.4rem; }
+.ds-article ul { margin: 0 0 1rem 1.2rem; }
 
-.ds-article h2 {
-  font-size: 1.5rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  border-bottom: 1px solid var(--ds-border-soft);
-  padding-bottom: 0.4rem;
-  /* keep the anchor-offset padding from the rule above */
-  padding-top: calc(var(--ds-nav-h) + 1.5rem);
-}
-
-.ds-article h3 {
-  font-size: 1.15rem;
-  font-weight: 650;
-}
-
-.ds-article h4 {
-  font-size: 1rem;
-  font-weight: 650;
-}
-
-.ds-article p {
-  margin-bottom: 1rem;
-}
-
-.ds-article > * + :is(h2, h3, h4) {
-  margin-bottom: 0.6rem;
-}
-
-.ds-article ul,
-.ds-article ol {
-  margin: 0 0 1rem 1.25rem;
-  list-style: revert;
-}
-.ds-article li {
-  margin-bottom: 0.3rem;
-}
-
-.ds-article strong {
-  font-weight: 650;
-}
-
-/* Heading anchor — hidden until the heading is hovered */
-.ds-anchor {
-  color: var(--ds-muted);
-  text-decoration: none;
-  opacity: 0;
-  margin-left: 0.4rem;
-  font-weight: 400;
-  transition: opacity 0.12s linear;
-}
-:is(h2, h3, h4):hover .ds-anchor,
-.ds-anchor:focus-visible {
-  opacity: 1;
-}
-
-/* ── Code ─────────────────────────────────────────────────── */
-.ds-article :not(pre) > code {
-  font-family: var(--font-jetbrains-mono), monospace;
-  font-size: 0.85em;
-  color: var(--ds-inline-code);
-  background: var(--ds-code-bg);
-  border: 1px solid var(--ds-border-soft);
-  border-radius: 4px;
-  padding: 0.1em 0.35em;
-}
-
-.ds-code {
-  background: var(--ds-code-bg);
-  border: 1px solid var(--ds-border);
-  border-radius: 0.5em;
-  overflow: hidden;
+.skill-bar-bg { height: 4px; background: var(--line); border-radius: 2px; overflow: hidden; }
+.skill-bar-fill { height: 100%; background: var(--blue); width: var(--skill-width, 0); }
+.badge { display: inline-flex; padding: 2px 8px; border-radius: 999px; font-size: 0.7rem; border: 1px solid var(--line); color: var(--muted); }
+.badge-blue, .badge-green, .badge-purple { color: var(--blue-hi); }
+.reveal, .stagger-reveal > * { opacity: 1; transform: none; }
+.ds-code, .ds-callout {
   margin: 1rem 0;
 }
-.ds-code pre {
-  margin: 0;
-  padding: 1rem 1.15rem;
-  overflow-x: auto;
-  font-family: var(--font-jetbrains-mono), monospace;
-  font-size: 0.82rem;
-  line-height: 1.65;
-  color: var(--ds-code-fg);
-  white-space: pre;
-}
-
-/* JetBrains Mono ligates `==`, `===`, `->`, `!=` into single glyphs, which
-   misrepresents source code — `===` must read as three characters. */
-.ds-code pre,
-.ds-code code,
-.ds-article :not(pre) > code {
-  font-variant-ligatures: none;
-  font-feature-settings: "liga" 0, "calt" 0;
-}
-
-/* ── Tables — never let one blow out the article width ────── */
-.ds-article table {
-  display: block;
-  overflow-x: auto;
-  width: 100%;
-  border-collapse: collapse;
-  margin: 1rem 0;
-  font-size: 0.875rem;
-}
-.ds-article th,
-.ds-article td {
-  border: 1px solid var(--ds-border);
-  padding: 0.2rem 0.5rem;
-  text-align: left;
-}
-.ds-article th {
-  background: var(--ds-code-bg);
-  font-weight: 650;
-}
-
-/* ── Table of contents (right rail) ───────────────────────── */
-.ds-toc ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-.ds-toc li:not(:last-child) {
-  margin-bottom: 0.25rem;
-}
-.ds-toc li > ul {
-  padding-left: 1rem;
-  padding-top: 0.1rem;
-}
-.ds-toc a {
-  font-size: 0.75rem;
-  font-weight: 400;
-  color: var(--ds-muted);
-  text-decoration: none;
-  display: block;
-  transition: color 50ms linear;
-}
-.ds-toc a:hover {
-  color: var(--ds-primary);
-}
-.ds-toc li.is-active > a {
-  color: var(--ds-secondary);
-  font-weight: 700;
-  border-left: 2px solid currentColor;
-  padding-left: 3px;
-  margin-left: -5px;
-}
-
-/* ── Auto-numbering (CSS counters), like Odin's ───────────── */
-.ds-article[data-autonumber] {
-  counter-reset: h2;
-}
-.ds-article[data-autonumber] h2 {
-  counter-reset: h3;
-}
-.ds-article[data-autonumber] h3 {
-  counter-reset: h4;
-}
-.ds-article[data-autonumber] h2::before {
-  counter-increment: h2;
-  content: counter(h2) ". ";
-}
-.ds-article[data-autonumber] h3::before {
-  counter-increment: h3;
-  content: counter(h2) "." counter(h3) ". ";
-}
-.ds-article[data-autonumber] h4::before {
-  counter-increment: h4;
-  content: counter(h2) "." counter(h3) "." counter(h4) ". ";
-}
-
-/* ── Callouts ─────────────────────────────────────────────── */
 .ds-callout {
-  border-left: 3px solid var(--ds-primary);
-  background: var(--ds-code-bg);
+  border-left: 3px solid var(--blue);
+  background: var(--raised);
   padding: 0.75rem 1rem;
-  margin: 1rem 0;
-  border-radius: 0 4px 4px 0;
-  font-size: 0.9rem;
-}
-.ds-callout-warn {
-  border-left-color: var(--ds-secondary);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .ds-root *,
   .ds-root *::before,
   .ds-root *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
   }
 }
