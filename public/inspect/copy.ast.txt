@@ -1,0 +1,76 @@
+AST   main.ura
+003 │ ├── STRUCT Point
+004 │ │   ├── DECLARE x i32
+    │ │   │   └── INT i32
+005 │ │   ├── DECLARE y i32
+    │ │   │   └── INT i32
+006 │ │   └── DECLARE tag i32
+    │ │       └── INT i32
+008 │ ├── FN_DEC operator=
+    │ │   ├── PARAM dst &Point
+    │ │   │   └── REF
+008 │ │   │       └── STRUCT Point
+    │ │   ├── PARAM src &Point
+    │ │   │   └── REF
+008 │ │   │       └── STRUCT Point
+009 │ │   ├── ASSIGN i32
+    │ │   │   ├── DOT i32
+    │ │   │   │   ├── ID dst Point
+    │ │   │   │   └── ID x
+    │ │   │   └── DOT i32
+    │ │   │       ├── ID src Point
+    │ │   │       └── ID x
+010 │ │   ├── ASSIGN i32
+    │ │   │   ├── DOT i32
+    │ │   │   │   ├── ID dst Point
+    │ │   │   │   └── ID y
+    │ │   │   └── DOT i32
+    │ │   │       ├── ID src Point
+    │ │   │       └── ID y
+011 │ │   └── ASSIGN i32
+    │ │       ├── DOT i32
+    │ │       │   ├── ID dst Point
+    │ │       │   └── ID tag
+    │ │       └── INT 99 i32
+013 │ ├── FN_DEC main
+    │ │   ├── INT i32
+014 │ │   ├── DECLARE a Point
+    │ │   │   └── STRUCT Point
+015 │ │   ├── ASSIGN i32
+    │ │   │   ├── DOT i32
+    │ │   │   │   ├── ID a Point
+    │ │   │   │   └── ID x
+    │ │   │   └── INT 3 i32
+016 │ │   ├── ASSIGN i32
+    │ │   │   ├── DOT i32
+    │ │   │   │   ├── ID a Point
+    │ │   │   │   └── ID y
+    │ │   │   └── INT 4 i32
+017 │ │   ├── ASSIGN i32
+    │ │   │   ├── DOT i32
+    │ │   │   │   ├── ID a Point
+    │ │   │   │   └── ID tag
+    │ │   │   └── INT 1 i32
+019 │ │   ├── ASSIGN Point
+    │ │   │   ├── DECLARE b Point
+    │ │   │   │   └── STRUCT Point
+    │ │   │   └── COPY a Point
+    │ │   │       └── ADDR a &Point
+    │ │   │           └── ID a Point
+020 │ │   ├── FN_CALL out
+    │ │   │   └── FORMAT i8[]
+    │ │   │       ├── STRING_VALUE "" i8[]
+    │ │   │       ├── DOT i32
+    │ │   │       │   ├── ID b Point
+    │ │   │       │   └── ID x
+    │ │   │       ├── STRING_VALUE " " i8[]
+    │ │   │       ├── DOT i32
+    │ │   │       │   ├── ID b Point
+    │ │   │       │   └── ID y
+    │ │   │       ├── STRING_VALUE " " i8[]
+    │ │   │       ├── DOT i32
+    │ │   │       │   ├── ID b Point
+    │ │   │       │   └── ID tag
+    │ │   │       └── STRING_VALUE "\n" i8[]
+021 │ │   └── RETURN
+    │ │       └── INT 0 i32

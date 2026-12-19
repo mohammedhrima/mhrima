@@ -1,0 +1,777 @@
+UCG   main.ura
+1141 │ fn Address.create(port i32) Address:
+1142 │     declare attr Address
+1143 │     declare attr sockaddr_in
+1144 │     t0 = load cstd.AF_INET
+1145 │     t1 = cast t0 to u16
+1146 │     t2 = attr attr, 0 i32
+1147 │     t2 = t1
+1148 │     t3 = load port
+1149 │     t4 = cast t3 to u16
+1150 │     t5 = call htons(t4)
+1151 │     t6 = attr attr, 1 i32
+1152 │     t6 = t5
+1153 │     declare attr in_addr
+1154 │     t7 = load cstd.INADDR_ANY
+1155 │     t8 = attr attr, 0 i32
+1156 │     t8 = t7
+1157 │     t9 = load attr
+1158 │     t10 = attr attr, 2 i32
+1159 │     t10 = t9
+1160 │     t11 = load attr
+1161 │     t12 = attr attr, 0 i32
+1162 │     t12 = t11
+1163 │     t13 = load attr
+1164 │     return t13
+1165 │ end
+
+1166 │ fn Socket.create() Promise<Socket>:
+1167 │     declare socket Socket
+1168 │     declare attr Socket
+1169 │     t0 = load cstd.AF_INET
+1170 │     t1 = load cstd.SOCK_STREAM
+1171 │     t2 = call socket(t0, t1, 0 i32)
+1172 │     t3 = attr attr, 0 i32
+1173 │     t3 = t2
+1174 │     t4 = load attr
+1175 │     socket = t4
+1176 │     if:
+1177 │         t5 = attr socket, 0 i32
+1178 │         t6 = load t5
+1179 │         t7 = lt t6, 0 i32
+1180 │     then t7:
+1181 │         declare attr Promise<Socket>
+1182 │         t8 = attr attr, 0 i32
+1183 │         t8 = 2 i32
+1184 │         t9 = attr attr, 1 i32
+1185 │         t10 = cast t9 to &Promise<Socket>.fail
+1186 │         t11 = array "socket"
+1187 │         declare copy String
+1188 │         t12 = ref copy
+1189 │         call operator=(t12, t11)
+1190 │         t13 = load copy
+1191 │         t14 = call errno_msg(t13)
+1192 │         t15 = attr t10, 0 i32
+1193 │         t15 = t14
+1194 │         t16 = load attr
+1195 │         return t16
+1196 │     end
+1197 │     declare attr Promise<Socket>
+1198 │     t17 = attr attr, 0 i32
+1199 │     t17 = 1 i32
+1200 │     t18 = attr attr, 1 i32
+1201 │     t19 = cast t18 to &Promise<Socket>.ok
+1202 │     t20 = load socket
+1203 │     t21 = attr t19, 0 i32
+1204 │     t21 = t20
+1205 │     t22 = load attr
+1206 │     return t22
+1207 │ end
+
+1208 │ fn Socket.reuse(self &Socket) Promise<i32>:
+1209 │     declare yes i32
+1210 │     yes = 1 i32
+1211 │     declare size i32
+1212 │     t0 = sizeof i32
+1213 │     t1 = cast t0 to i32
+1214 │     size = t1
+1215 │     declare code i32
+1216 │     t2 = load self
+1217 │     t3 = attr t2, 0 i32
+1218 │     t4 = load t3
+1219 │     t5 = load cstd.SOL_SOCKET
+1220 │     t6 = load cstd.SO_REUSEADDR
+1221 │     t7 = ref yes
+1222 │     t8 = load size
+1223 │     t9 = call setsockopt(t4, t5, t6, t7, t8)
+1224 │     code = t9
+1225 │     if:
+1226 │         t10 = load code
+1227 │         t11 = lt t10, 0 i32
+1228 │     then t11:
+1229 │         declare attr Promise<i32>
+1230 │         t12 = attr attr, 0 i32
+1231 │         t12 = 2 i32
+1232 │         t13 = attr attr, 1 i32
+1233 │         t14 = cast t13 to &Promise<i32>.fail
+1234 │         t15 = array "setsockopt"
+1235 │         declare copy String
+1236 │         t16 = ref copy
+1237 │         call operator=(t16, t15)
+1238 │         t17 = load copy
+1239 │         t18 = call errno_msg(t17)
+1240 │         t19 = attr t14, 0 i32
+1241 │         t19 = t18
+1242 │         t20 = load attr
+1243 │         return t20
+1244 │     end
+1245 │     declare attr Promise<i32>
+1246 │     t21 = attr attr, 0 i32
+1247 │     t21 = 1 i32
+1248 │     t22 = attr attr, 1 i32
+1249 │     t23 = cast t22 to &Promise<i32>.ok
+1250 │     t24 = attr t23, 0 i32
+1251 │     t24 = 0 i32
+1252 │     t25 = load attr
+1253 │     return t25
+1254 │ end
+
+1255 │ fn Socket.bind(self &Socket, address &Address) Promise<i32>:
+1256 │     declare size i32
+1257 │     t0 = sizeof sockaddr_in
+1258 │     t1 = cast t0 to i32
+1259 │     size = t1
+1260 │     if:
+1261 │         t2 = load self
+1262 │         t3 = attr t2, 0 i32
+1263 │         t4 = load t3
+1264 │         t5 = load address
+1265 │         t6 = attr t5, 0 i32
+1266 │         t7 = ref t6
+1267 │         t8 = load size
+1268 │         t9 = call bind(t4, t7, t8)
+1269 │         t10 = lt t9, 0 i32
+1270 │     then t10:
+1271 │         declare attr Promise<i32>
+1272 │         t11 = attr attr, 0 i32
+1273 │         t11 = 2 i32
+1274 │         t12 = attr attr, 1 i32
+1275 │         t13 = cast t12 to &Promise<i32>.fail
+1276 │         t14 = array "bind"
+1277 │         declare copy String
+1278 │         t15 = ref copy
+1279 │         call operator=(t15, t14)
+1280 │         t16 = load copy
+1281 │         t17 = call errno_msg(t16)
+1282 │         t18 = attr t13, 0 i32
+1283 │         t18 = t17
+1284 │         t19 = load attr
+1285 │         return t19
+1286 │     end
+1287 │     declare attr Promise<i32>
+1288 │     t20 = attr attr, 0 i32
+1289 │     t20 = 1 i32
+1290 │     t21 = attr attr, 1 i32
+1291 │     t22 = cast t21 to &Promise<i32>.ok
+1292 │     t23 = attr t22, 0 i32
+1293 │     t23 = 0 i32
+1294 │     t24 = load attr
+1295 │     return t24
+1296 │ end
+
+1297 │ fn Socket.listen(self &Socket, backlog i32) Promise<i32>:
+1298 │     if:
+1299 │         t0 = load self
+1300 │         t1 = attr t0, 0 i32
+1301 │         t2 = load t1
+1302 │         t3 = load backlog
+1303 │         t4 = call listen(t2, t3)
+1304 │         t5 = lt t4, 0 i32
+1305 │     then t5:
+1306 │         declare attr Promise<i32>
+1307 │         t6 = attr attr, 0 i32
+1308 │         t6 = 2 i32
+1309 │         t7 = attr attr, 1 i32
+1310 │         t8 = cast t7 to &Promise<i32>.fail
+1311 │         t9 = array "listen"
+1312 │         declare copy String
+1313 │         t10 = ref copy
+1314 │         call operator=(t10, t9)
+1315 │         t11 = load copy
+1316 │         t12 = call errno_msg(t11)
+1317 │         t13 = attr t8, 0 i32
+1318 │         t13 = t12
+1319 │         t14 = load attr
+1320 │         return t14
+1321 │     end
+1322 │     declare attr Promise<i32>
+1323 │     t15 = attr attr, 0 i32
+1324 │     t15 = 1 i32
+1325 │     t16 = attr attr, 1 i32
+1326 │     t17 = cast t16 to &Promise<i32>.ok
+1327 │     t18 = attr t17, 0 i32
+1328 │     t18 = 0 i32
+1329 │     t19 = load attr
+1330 │     return t19
+1331 │ end
+
+1332 │ fn Socket.send(self &Socket, text String) Promise<i64>:
+1333 │     declare count i64
+1334 │     t0 = load self
+1335 │     t1 = attr t0, 0 i32
+1336 │     t2 = load t1
+1337 │     t3 = attr text, 0 i32
+1338 │     t4 = load t3
+1339 │     t5 = attr text, 1 i32
+1340 │     t6 = load t5
+1341 │     t7 = cast t6 to u64
+1342 │     t8 = call send(t2, t4, t7, 0 i32)
+1343 │     count = t8
+1344 │     if:
+1345 │         t9 = load count
+1346 │         t10 = lt t9, 0 i64
+1347 │     then t10:
+1348 │         declare attr Promise<i64>
+1349 │         t11 = attr attr, 0 i32
+1350 │         t11 = 2 i32
+1351 │         t12 = attr attr, 1 i32
+1352 │         t13 = cast t12 to &Promise<i64>.fail
+1353 │         t14 = array "send"
+1354 │         declare copy String
+1355 │         t15 = ref copy
+1356 │         call operator=(t15, t14)
+1357 │         t16 = load copy
+1358 │         t17 = call errno_msg(t16)
+1359 │         t18 = attr t13, 0 i32
+1360 │         t18 = t17
+1361 │         t19 = load attr
+1362 │         t20 = ref text
+1363 │         t21 = cast t20 to &Array<char>
+1364 │         call operator.clean(t21)
+1365 │         return t19
+1366 │     end
+1367 │     declare attr Promise<i64>
+1368 │     t22 = attr attr, 0 i32
+1369 │     t22 = 1 i32
+1370 │     t23 = attr attr, 1 i32
+1371 │     t24 = cast t23 to &Promise<i64>.ok
+1372 │     t25 = load count
+1373 │     t26 = attr t24, 0 i32
+1374 │     t26 = t25
+1375 │     t27 = load attr
+1376 │     t28 = ref text
+1377 │     t29 = cast t28 to &Array<char>
+1378 │     call operator.clean(t29)
+1379 │     return t27
+1380 │ end
+
+1381 │ fn Socket.recv(self &Socket, size i32) Promise<String>:
+1382 │     declare text String
+1383 │     t0 = ref text
+1384 │     t1 = load size
+1385 │     call String.resize(t0, t1)
+1386 │     declare count i64
+1387 │     t2 = load self
+1388 │     t3 = attr t2, 0 i32
+1389 │     t4 = load t3
+1390 │     t5 = attr text, 0 i32
+1391 │     t6 = load t5
+1392 │     t7 = load size
+1393 │     t8 = cast t7 to u64
+1394 │     t9 = call recv(t4, t6, t8, 0 i32)
+1395 │     count = t9
+1396 │     if:
+1397 │         t10 = load count
+1398 │         t11 = lt t10, 0 i64
+1399 │     then t11:
+1400 │         declare attr Promise<String>
+1401 │         t12 = attr attr, 0 i32
+1402 │         t12 = 2 i32
+1403 │         t13 = attr attr, 1 i32
+1404 │         t14 = cast t13 to &Promise<String>.fail
+1405 │         t15 = array "recv"
+1406 │         declare copy String
+1407 │         t16 = ref copy
+1408 │         call operator=(t16, t15)
+1409 │         t17 = load copy
+1410 │         t18 = call errno_msg(t17)
+1411 │         t19 = attr t14, 0 i32
+1412 │         t19 = t18
+1413 │         t20 = load attr
+1414 │         t21 = ref text
+1415 │         t22 = cast t21 to &Array<char>
+1416 │         call operator.clean(t22)
+1417 │         return t20
+1418 │     end
+1419 │     t23 = ref text
+1420 │     t24 = load count
+1421 │     t25 = cast t24 to i32
+1422 │     call String.resize(t23, t25)
+1423 │     declare attr Promise<String>
+1424 │     t26 = attr attr, 0 i32
+1425 │     t26 = 1 i32
+1426 │     t27 = attr attr, 1 i32
+1427 │     t28 = cast t27 to &Promise<String>.ok
+1428 │     t29 = ref text
+1429 │     declare copy String
+1430 │     t30 = ref copy
+1431 │     call operator=(t30, t29)
+1432 │     t31 = load copy
+1433 │     t32 = attr t28, 0 i32
+1434 │     t32 = t31
+1435 │     t33 = load attr
+1436 │     t34 = ref text
+1437 │     t35 = cast t34 to &Array<char>
+1438 │     call operator.clean(t35)
+1439 │     return t33
+1440 │ end
+
+1441 │ fn Socket.close(self &Socket) void:
+1442 │     if:
+1443 │         t0 = load self
+1444 │         t1 = attr t0, 0 i32
+1445 │         t2 = load t1
+1446 │         t3 = lt t2, 0 i32
+1447 │     then t3:
+1448 │         return
+1449 │     end
+1450 │     t4 = load self
+1451 │     t5 = attr t4, 0 i32
+1452 │     t6 = load t5
+1453 │     t7 = call close(t6)
+1454 │     t8 = load self
+1455 │     t9 = attr t8, 0 i32
+1456 │     t9 = -1 i32
+1457 │     return
+1458 │ end
+
+1459 │ fn Server.create(port i32, backlog i32) Promise<Server>:
+1460 │     declare sock Socket
+1461 │     t0 = call Socket.create()
+1462 │     declare create.value Promise<Socket>
+1463 │     create.value = t0
+1464 │     t1 = attr create.value, 0 i32
+1465 │     t2 = load t1
+1466 │     if:
+1467 │         t3 = eq t2, 2 i32
+1468 │     then t3:
+1469 │         t4 = attr create.value, 1 i32
+1470 │         t5 = cast t4 to &Promise<Socket>.fail
+1471 │         declare e &String
+1472 │         t6 = attr t5, 0 i32
+1473 │         e = t6
+1474 │         declare attr Promise<Server>
+1475 │         t7 = attr attr, 0 i32
+1476 │         t7 = 2 i32
+1477 │         t8 = attr attr, 1 i32
+1478 │         t9 = cast t8 to &Promise<Server>.fail
+1479 │         t10 = load e
+1480 │         t11 = ref t10
+1481 │         declare copy String
+1482 │         t12 = ref copy
+1483 │         call operator=(t12, t11)
+1484 │         t13 = load copy
+1485 │         t14 = attr t9, 0 i32
+1486 │         t14 = t13
+1487 │         t15 = load attr
+1488 │         t16 = attr create.value, 0 i32
+1489 │         t17 = load t16
+1490 │         if:
+1491 │             t18 = eq t17, 2 i32
+1492 │         then t18:
+1493 │             t19 = attr create.value, 1 i32
+1494 │             t20 = cast t19 to &Promise<Socket>.fail
+1495 │             t21 = attr t20, 0 i32
+1496 │             t22 = ref t21
+1497 │             t23 = cast t22 to &Array<char>
+1498 │             call operator.clean(t23)
+1499 │         end
+1500 │         return t15
+1501 │     elif:
+1502 │         t24 = eq t2, 0 i32
+1503 │     then t24:
+1504 │         declare attr Promise<Server>
+1505 │         t25 = attr attr, 0 i32
+1506 │         t25 = 0 i32
+1507 │         t26 = attr attr, 1 i32
+1508 │         t27 = cast t26 to &Promise<Server>.pending
+1509 │         t28 = load attr
+1510 │         t29 = attr create.value, 0 i32
+1511 │         t30 = load t29
+1512 │         if:
+1513 │             t31 = eq t30, 2 i32
+1514 │         then t31:
+1515 │             t32 = attr create.value, 1 i32
+1516 │             t33 = cast t32 to &Promise<Socket>.fail
+1517 │             t34 = attr t33, 0 i32
+1518 │             t35 = ref t34
+1519 │             t36 = cast t35 to &Array<char>
+1520 │             call operator.clean(t36)
+1521 │         end
+1522 │         return t28
+1523 │     elif:
+1524 │         t37 = eq t2, 1 i32
+1525 │     then t37:
+1526 │         t38 = attr create.value, 1 i32
+1527 │         t39 = cast t38 to &Promise<Socket>.ok
+1528 │         declare s &Socket
+1529 │         t40 = attr t39, 0 i32
+1530 │         s = t40
+1531 │         t41 = load s
+1532 │         t42 = load t41
+1533 │         sock = t42
+1534 │     end
+1535 │     t43 = attr create.value, 0 i32
+1536 │     t44 = load t43
+1537 │     if:
+1538 │         t45 = eq t44, 2 i32
+1539 │     then t45:
+1540 │         t46 = attr create.value, 1 i32
+1541 │         t47 = cast t46 to &Promise<Socket>.fail
+1542 │         t48 = attr t47, 0 i32
+1543 │         t49 = ref t48
+1544 │         t50 = cast t49 to &Array<char>
+1545 │         call operator.clean(t50)
+1546 │     end
+1547 │     declare server Server
+1548 │     declare attr Server
+1549 │     t51 = load port
+1550 │     t52 = call Address.create(t51)
+1551 │     t53 = attr attr, 1 i32
+1552 │     t53 = t52
+1553 │     t54 = load sock
+1554 │     t55 = attr attr, 0 i32
+1555 │     t55 = t54
+1556 │     t56 = load attr
+1557 │     server = t56
+1558 │     t57 = attr server, 0 i32
+1559 │     t58 = ref t57
+1560 │     t59 = call Socket.reuse(t58)
+1561 │     declare reuse.value Promise<i32>
+1562 │     reuse.value = t59
+1563 │     t60 = attr reuse.value, 0 i32
+1564 │     t61 = load t60
+1565 │     if:
+1566 │         t62 = eq t61, 2 i32
+1567 │     then t62:
+1568 │         t63 = attr reuse.value, 1 i32
+1569 │         t64 = cast t63 to &Promise<i32>.fail
+1570 │         declare e &String
+1571 │         t65 = attr t64, 0 i32
+1572 │         e = t65
+1573 │         declare attr Promise<Server>
+1574 │         t66 = attr attr, 0 i32
+1575 │         t66 = 2 i32
+1576 │         t67 = attr attr, 1 i32
+1577 │         t68 = cast t67 to &Promise<Server>.fail
+1578 │         t69 = load e
+1579 │         t70 = ref t69
+1580 │         declare copy String
+1581 │         t71 = ref copy
+1582 │         call operator=(t71, t70)
+1583 │         t72 = load copy
+1584 │         t73 = attr t68, 0 i32
+1585 │         t73 = t72
+1586 │         t74 = load attr
+1587 │         t75 = attr reuse.value, 0 i32
+1588 │         t76 = load t75
+1589 │         if:
+1590 │             t77 = eq t76, 2 i32
+1591 │         then t77:
+1592 │             t78 = attr reuse.value, 1 i32
+1593 │             t79 = cast t78 to &Promise<i32>.fail
+1594 │             t80 = attr t79, 0 i32
+1595 │             t81 = ref t80
+1596 │             t82 = cast t81 to &Array<char>
+1597 │             call operator.clean(t82)
+1598 │         end
+1599 │         return t74
+1600 │     elif:
+1601 │         t83 = eq t61, 0 i32
+1602 │     then t83:
+1603 │         declare attr Promise<Server>
+1604 │         t84 = attr attr, 0 i32
+1605 │         t84 = 0 i32
+1606 │         t85 = attr attr, 1 i32
+1607 │         t86 = cast t85 to &Promise<Server>.pending
+1608 │         t87 = load attr
+1609 │         t88 = attr reuse.value, 0 i32
+1610 │         t89 = load t88
+1611 │         if:
+1612 │             t90 = eq t89, 2 i32
+1613 │         then t90:
+1614 │             t91 = attr reuse.value, 1 i32
+1615 │             t92 = cast t91 to &Promise<i32>.fail
+1616 │             t93 = attr t92, 0 i32
+1617 │             t94 = ref t93
+1618 │             t95 = cast t94 to &Array<char>
+1619 │             call operator.clean(t95)
+1620 │         end
+1621 │         return t87
+1622 │     elif:
+1623 │         t96 = eq t61, 1 i32
+1624 │     then t96:
+1625 │         t97 = attr reuse.value, 1 i32
+1626 │         t98 = cast t97 to &Promise<i32>.ok
+1627 │         declare _ &i32
+1628 │         t99 = attr t98, 0 i32
+1629 │         _ = t99
+1630 │     end
+1631 │     t100 = attr reuse.value, 0 i32
+1632 │     t101 = load t100
+1633 │     if:
+1634 │         t102 = eq t101, 2 i32
+1635 │     then t102:
+1636 │         t103 = attr reuse.value, 1 i32
+1637 │         t104 = cast t103 to &Promise<i32>.fail
+1638 │         t105 = attr t104, 0 i32
+1639 │         t106 = ref t105
+1640 │         t107 = cast t106 to &Array<char>
+1641 │         call operator.clean(t107)
+1642 │     end
+1643 │     t108 = attr server, 0 i32
+1644 │     t109 = ref t108
+1645 │     t110 = attr server, 1 i32
+1646 │     t111 = ref t110
+1647 │     t112 = call Socket.bind(t109, t111)
+1648 │     declare bind.value Promise<i32>
+1649 │     bind.value = t112
+1650 │     t113 = attr bind.value, 0 i32
+1651 │     t114 = load t113
+1652 │     if:
+1653 │         t115 = eq t114, 2 i32
+1654 │     then t115:
+1655 │         t116 = attr bind.value, 1 i32
+1656 │         t117 = cast t116 to &Promise<i32>.fail
+1657 │         declare e &String
+1658 │         t118 = attr t117, 0 i32
+1659 │         e = t118
+1660 │         declare attr Promise<Server>
+1661 │         t119 = attr attr, 0 i32
+1662 │         t119 = 2 i32
+1663 │         t120 = attr attr, 1 i32
+1664 │         t121 = cast t120 to &Promise<Server>.fail
+1665 │         t122 = load e
+1666 │         t123 = ref t122
+1667 │         declare copy String
+1668 │         t124 = ref copy
+1669 │         call operator=(t124, t123)
+1670 │         t125 = load copy
+1671 │         t126 = attr t121, 0 i32
+1672 │         t126 = t125
+1673 │         t127 = load attr
+1674 │         t128 = attr bind.value, 0 i32
+1675 │         t129 = load t128
+1676 │         if:
+1677 │             t130 = eq t129, 2 i32
+1678 │         then t130:
+1679 │             t131 = attr bind.value, 1 i32
+1680 │             t132 = cast t131 to &Promise<i32>.fail
+1681 │             t133 = attr t132, 0 i32
+1682 │             t134 = ref t133
+1683 │             t135 = cast t134 to &Array<char>
+1684 │             call operator.clean(t135)
+1685 │         end
+1686 │         return t127
+1687 │     elif:
+1688 │         t136 = eq t114, 0 i32
+1689 │     then t136:
+1690 │         declare attr Promise<Server>
+1691 │         t137 = attr attr, 0 i32
+1692 │         t137 = 0 i32
+1693 │         t138 = attr attr, 1 i32
+1694 │         t139 = cast t138 to &Promise<Server>.pending
+1695 │         t140 = load attr
+1696 │         t141 = attr bind.value, 0 i32
+1697 │         t142 = load t141
+1698 │         if:
+1699 │             t143 = eq t142, 2 i32
+1700 │         then t143:
+1701 │             t144 = attr bind.value, 1 i32
+1702 │             t145 = cast t144 to &Promise<i32>.fail
+1703 │             t146 = attr t145, 0 i32
+1704 │             t147 = ref t146
+1705 │             t148 = cast t147 to &Array<char>
+1706 │             call operator.clean(t148)
+1707 │         end
+1708 │         return t140
+1709 │     elif:
+1710 │         t149 = eq t114, 1 i32
+1711 │     then t149:
+1712 │         t150 = attr bind.value, 1 i32
+1713 │         t151 = cast t150 to &Promise<i32>.ok
+1714 │         declare _ &i32
+1715 │         t152 = attr t151, 0 i32
+1716 │         _ = t152
+1717 │     end
+1718 │     t153 = attr bind.value, 0 i32
+1719 │     t154 = load t153
+1720 │     if:
+1721 │         t155 = eq t154, 2 i32
+1722 │     then t155:
+1723 │         t156 = attr bind.value, 1 i32
+1724 │         t157 = cast t156 to &Promise<i32>.fail
+1725 │         t158 = attr t157, 0 i32
+1726 │         t159 = ref t158
+1727 │         t160 = cast t159 to &Array<char>
+1728 │         call operator.clean(t160)
+1729 │     end
+1730 │     t161 = attr server, 0 i32
+1731 │     t162 = ref t161
+1732 │     t163 = load backlog
+1733 │     t164 = call Socket.listen(t162, t163)
+1734 │     declare listen.value Promise<i32>
+1735 │     listen.value = t164
+1736 │     t165 = attr listen.value, 0 i32
+1737 │     t166 = load t165
+1738 │     if:
+1739 │         t167 = eq t166, 2 i32
+1740 │     then t167:
+1741 │         t168 = attr listen.value, 1 i32
+1742 │         t169 = cast t168 to &Promise<i32>.fail
+1743 │         declare e &String
+1744 │         t170 = attr t169, 0 i32
+1745 │         e = t170
+1746 │         declare attr Promise<Server>
+1747 │         t171 = attr attr, 0 i32
+1748 │         t171 = 2 i32
+1749 │         t172 = attr attr, 1 i32
+1750 │         t173 = cast t172 to &Promise<Server>.fail
+1751 │         t174 = load e
+1752 │         t175 = ref t174
+1753 │         declare copy String
+1754 │         t176 = ref copy
+1755 │         call operator=(t176, t175)
+1756 │         t177 = load copy
+1757 │         t178 = attr t173, 0 i32
+1758 │         t178 = t177
+1759 │         t179 = load attr
+1760 │         t180 = attr listen.value, 0 i32
+1761 │         t181 = load t180
+1762 │         if:
+1763 │             t182 = eq t181, 2 i32
+1764 │         then t182:
+1765 │             t183 = attr listen.value, 1 i32
+1766 │             t184 = cast t183 to &Promise<i32>.fail
+1767 │             t185 = attr t184, 0 i32
+1768 │             t186 = ref t185
+1769 │             t187 = cast t186 to &Array<char>
+1770 │             call operator.clean(t187)
+1771 │         end
+1772 │         return t179
+1773 │     elif:
+1774 │         t188 = eq t166, 0 i32
+1775 │     then t188:
+1776 │         declare attr Promise<Server>
+1777 │         t189 = attr attr, 0 i32
+1778 │         t189 = 0 i32
+1779 │         t190 = attr attr, 1 i32
+1780 │         t191 = cast t190 to &Promise<Server>.pending
+1781 │         t192 = load attr
+1782 │         t193 = attr listen.value, 0 i32
+1783 │         t194 = load t193
+1784 │         if:
+1785 │             t195 = eq t194, 2 i32
+1786 │         then t195:
+1787 │             t196 = attr listen.value, 1 i32
+1788 │             t197 = cast t196 to &Promise<i32>.fail
+1789 │             t198 = attr t197, 0 i32
+1790 │             t199 = ref t198
+1791 │             t200 = cast t199 to &Array<char>
+1792 │             call operator.clean(t200)
+1793 │         end
+1794 │         return t192
+1795 │     elif:
+1796 │         t201 = eq t166, 1 i32
+1797 │     then t201:
+1798 │         t202 = attr listen.value, 1 i32
+1799 │         t203 = cast t202 to &Promise<i32>.ok
+1800 │         declare _ &i32
+1801 │         t204 = attr t203, 0 i32
+1802 │         _ = t204
+1803 │     end
+1804 │     t205 = attr listen.value, 0 i32
+1805 │     t206 = load t205
+1806 │     if:
+1807 │         t207 = eq t206, 2 i32
+1808 │     then t207:
+1809 │         t208 = attr listen.value, 1 i32
+1810 │         t209 = cast t208 to &Promise<i32>.fail
+1811 │         t210 = attr t209, 0 i32
+1812 │         t211 = ref t210
+1813 │         t212 = cast t211 to &Array<char>
+1814 │         call operator.clean(t212)
+1815 │     end
+1816 │     declare attr Promise<Server>
+1817 │     t213 = attr attr, 0 i32
+1818 │     t213 = 1 i32
+1819 │     t214 = attr attr, 1 i32
+1820 │     t215 = cast t214 to &Promise<Server>.ok
+1821 │     t216 = ref server
+1822 │     declare copy Server
+1823 │     t217 = ref copy
+1824 │     call operator=(t217, t216)
+1825 │     t218 = load copy
+1826 │     t219 = attr t215, 0 i32
+1827 │     t219 = t218
+1828 │     t220 = load attr
+1829 │     return t220
+1830 │ end
+
+1831 │ fn Server.accept(self &Server) Promise<Socket>:
+1832 │     declare address Address
+1833 │     declare size i32
+1834 │     t0 = sizeof sockaddr_in
+1835 │     t1 = cast t0 to i32
+1836 │     size = t1
+1837 │     declare fd i32
+1838 │     t2 = load self
+1839 │     t3 = attr t2, 0 i32
+1840 │     t4 = attr t3, 0 i32
+1841 │     t5 = load t4
+1842 │     t6 = attr address, 0 i32
+1843 │     t7 = ref t6
+1844 │     t8 = ref size
+1845 │     t9 = call accept(t5, t7, t8)
+1846 │     fd = t9
+1847 │     if:
+1848 │         t10 = load fd
+1849 │         t11 = lt t10, 0 i32
+1850 │     then t11:
+1851 │         declare attr Promise<Socket>
+1852 │         t12 = attr attr, 0 i32
+1853 │         t12 = 2 i32
+1854 │         t13 = attr attr, 1 i32
+1855 │         t14 = cast t13 to &Promise<Socket>.fail
+1856 │         t15 = array "accept"
+1857 │         declare copy String
+1858 │         t16 = ref copy
+1859 │         call operator=(t16, t15)
+1860 │         t17 = load copy
+1861 │         t18 = call errno_msg(t17)
+1862 │         t19 = attr t14, 0 i32
+1863 │         t19 = t18
+1864 │         t20 = load attr
+1865 │         return t20
+1866 │     end
+1867 │     declare attr Promise<Socket>
+1868 │     t21 = attr attr, 0 i32
+1869 │     t21 = 1 i32
+1870 │     t22 = attr attr, 1 i32
+1871 │     t23 = cast t22 to &Promise<Socket>.ok
+1872 │     declare attr Socket
+1873 │     t24 = load fd
+1874 │     t25 = attr attr, 0 i32
+1875 │     t25 = t24
+1876 │     t26 = load attr
+1877 │     t27 = attr t23, 0 i32
+1878 │     t27 = t26
+1879 │     t28 = load attr
+1880 │     return t28
+1881 │ end
+
+3545 │ fn main() i32:
+3786 │     t12 = array "text/html; charset=utf-8"
+3787 │     declare copy String
+3792 │     t15 = array "text/plain; charset=utf-8"
+3793 │     declare copy String
+3798 │     t18 = array "application/json; charset=utf-8"
+3799 │     declare copy String
+3804 │     declare app Http
+3806 │     t22 = array "/"
+3807 │     declare copy String
+3813 │     t26 = array "/health"
+3814 │     declare copy String
+3821 │     declare listen.value Promise<i32>
+3825 │     if:
+3827 │     then t33:
+3830 │         declare e &String
+3839 │         if:
+3841 │         then t42:
+3863 │         return 1 i32
+3864 │     elif:
+3866 │     then t57:
+3869 │         declare _ &i32
+3875 │     if:
+3877 │     then t63:
+3899 │     return 0 i32

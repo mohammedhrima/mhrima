@@ -1,0 +1,35 @@
+AST   main.ura
+003 │ ├── FN_DEC main
+    │ │   ├── INT i32
+004 │ │   ├── ASSIGN String
+    │ │   │   ├── DECLARE city String
+    │ │   │   │   └── STRUCT String
+    │ │   │   └── COPY String
+    │ │   │       └── STRING_VALUE "Osaka" i8[]
+005 │ │   ├── ASSIGN String
+    │ │   │   ├── DECLARE line String
+    │ │   │   │   └── STRUCT String
+    │ │   │   └── FN_CALL operator+ String
+    │ │   │       ├── FN_CALL create String
+    │ │   │       │   └── STRING_VALUE "next: " i8[]
+    │ │   │       ├── ADDR create &String
+    │ │   │       │   └── FN_CALL create String
+    │ │   │       │       └── STRING_VALUE "next: " i8[]
+    │ │   │       └── ADDR city &String
+    │ │   │           └── ID city String
+006 │ │   ├── FN_CALL out
+    │ │   │   └── FORMAT i8[]
+    │ │   │       ├── STRING_VALUE "" i8[]
+    │ │   │       ├── FN_CALL operator$ i8[]
+    │ │   │       │   └── ADDR line &String
+    │ │   │       │       └── ID line String
+    │ │   │       └── STRING_VALUE "\n" i8[]
+007 │ │   ├── FN_CALL out
+    │ │   │   └── FORMAT i8[]
+    │ │   │       ├── STRING_VALUE "chars: " i8[]
+    │ │   │       ├── DOT i32
+    │ │   │       │   ├── ID line String
+    │ │   │       │   └── ID size
+    │ │   │       └── STRING_VALUE "\n" i8[]
+008 │ │   └── RETURN
+    │ │       └── INT 0 i32

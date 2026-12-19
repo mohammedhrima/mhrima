@@ -1,0 +1,43 @@
+AST   main.ura
+003 │ ├── STRUCT Pulse
+004 │ │   └── DECLARE bpm i32
+    │ │       └── INT i32
+006 │ ├── STRUCT Patient
+007 │ │   ├── DECLARE name String
+    │ │   │   └── STRUCT String
+008 │ │   └── DECLARE hand Pulse
+    │ │       └── STRUCT Pulse
+010 │ ├── FN_DEC main
+    │ │   ├── INT i32
+011 │ │   ├── DECLARE p Patient
+    │ │   │   └── STRUCT Patient
+012 │ │   ├── ASSIGN String
+    │ │   │   ├── DOT String
+    │ │   │   │   ├── ID p Patient
+    │ │   │   │   └── ID name
+    │ │   │   └── COPY String
+    │ │   │       └── STRING_VALUE "ken" i8[]
+013 │ │   ├── ASSIGN i32
+    │ │   │   ├── DOT i32
+    │ │   │   │   ├── DOT Pulse
+    │ │   │   │   │   ├── ID p Patient
+    │ │   │   │   │   └── ID hand
+    │ │   │   │   └── ID bpm
+    │ │   │   └── INT 72 i32
+014 │ │   ├── FN_CALL out
+    │ │   │   └── FORMAT i8[]
+    │ │   │       ├── STRING_VALUE "" i8[]
+    │ │   │       ├── FN_CALL operator$ i8[]
+    │ │   │       │   └── ADDR &String
+    │ │   │       │       └── DOT String
+    │ │   │       │           ├── ID p Patient
+    │ │   │       │           └── ID name
+    │ │   │       ├── STRING_VALUE ": " i8[]
+    │ │   │       ├── DOT i32
+    │ │   │       │   ├── DOT Pulse
+    │ │   │       │   │   ├── ID p Patient
+    │ │   │       │   │   └── ID hand
+    │ │   │       │   └── ID bpm
+    │ │   │       └── STRING_VALUE " bpm\n" i8[]
+015 │ │   └── RETURN
+    │ │       └── INT 0 i32

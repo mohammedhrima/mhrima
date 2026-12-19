@@ -1,0 +1,44 @@
+AST   main.ura
+003 │ ├── FN_DEC main
+    │ │   ├── INT i32
+004 │ │   ├── ASSIGN Set<String>
+    │ │   │   ├── DECLARE seen Set<String>
+    │ │   │   │   └── STRUCT Set<String>
+    │ │   │   └── FN_CALL create Set<String>
+005 │ │   ├── FN_CALL add
+    │ │   │   ├── ADDR &Set<String>
+    │ │   │   │   └── ID seen Set<String>
+    │ │   │   └── COPY String
+    │ │   │       └── STRING_VALUE "core" i8[]
+006 │ │   ├── FN_CALL add
+    │ │   │   ├── ADDR &Set<String>
+    │ │   │   │   └── ID seen Set<String>
+    │ │   │   └── COPY String
+    │ │   │       └── STRING_VALUE "http" i8[]
+007 │ │   ├── FN_CALL add
+    │ │   │   ├── ADDR &Set<String>
+    │ │   │   │   └── ID seen Set<String>
+    │ │   │   └── COPY String
+    │ │   │       └── STRING_VALUE "core" i8[]
+009 │ │   ├── FN_CALL out
+    │ │   │   └── FORMAT i8[]
+    │ │   │       ├── STRING_VALUE "unique: " i8[]
+    │ │   │       ├── FN_CALL size i32
+    │ │   │       │   └── ADDR &Set<String>
+    │ │   │       │       └── ID seen Set<String>
+    │ │   │       └── STRING_VALUE "\n" i8[]
+010 │ │   ├── ASSIGN bool
+    │ │   │   ├── DECLARE has_http bool
+    │ │   │   │   └── INT u1
+    │ │   │   └── FN_CALL contains bool
+    │ │   │       ├── ADDR &Set<String>
+    │ │   │       │   └── ID seen Set<String>
+    │ │   │       └── COPY String
+    │ │   │           └── STRING_VALUE "http" i8[]
+011 │ │   ├── FN_CALL out
+    │ │   │   └── FORMAT i8[]
+    │ │   │       ├── STRING_VALUE "http? " i8[]
+    │ │   │       ├── ID has_http bool
+    │ │   │       └── STRING_VALUE "\n" i8[]
+012 │ │   └── RETURN
+    │ │       └── INT 0 i32

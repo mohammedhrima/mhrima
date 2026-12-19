@@ -1,0 +1,7 @@
+AST   main.ura
+003 │ ├── FN_DEC main
+    │ │   ├── INT i32
+005 │ │   ├── FN_CALL out
+    │ │   │   └── STRING_VALUE "linux\n" i8[]
+013 │ │   └── RETURN
+    │ │       └── INT 0 i32

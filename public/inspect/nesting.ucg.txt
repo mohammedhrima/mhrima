@@ -1,0 +1,41 @@
+UCG   main.ura
+0822 │ fn main() i32:
+1059 │     t10 = load ura.argc
+1060 │     os.argc = t10
+1061 │     t11 = call os.args()
+1062 │     os.argv = t11
+1063 │     declare p Patient
+1064 │     t12 = attr p, 0 i32
+1065 │     t13 = array "ken"
+1066 │     declare copy String
+1067 │     t14 = ref copy
+1068 │     call operator=(t14, t13)
+1069 │     t15 = load copy
+1070 │     t16 = attr p, 0 i32
+1071 │     t17 = ref t16
+1072 │     t18 = cast t17 to &Array<char>
+1073 │     call operator.clean(t18)
+1074 │     t12 = t15
+1075 │     t19 = attr p, 1 i32
+1076 │     t20 = attr t19, 0 i32
+1077 │     t20 = 72 i32
+1078 │     t21 = array ""
+1079 │     t22 = attr p, 0 i32
+1080 │     t23 = ref t22
+1081 │     t24 = call operator$(t23)
+1082 │     t25 = array ": "
+1083 │     t26 = attr p, 1 i32
+1084 │     t27 = attr t26, 0 i32
+1085 │     t28 = load t27
+1086 │     t29 = array " bpm\n"
+1087 │     t30 = format "%s%s%s%d%s", t21, t24, t25, t28, t29
+1088 │     call io.out(t30)
+1089 │     free t30
+1090 │     t31 = attr p, 0 i32
+1091 │     t32 = ref t31
+1092 │     t33 = cast t32 to &Array<char>
+1093 │     call operator.clean(t33)
+1094 │     t34 = ref os.argv
+1095 │     call operator.clean(t34)
+1096 │     return 0 i32
+1097 │ end

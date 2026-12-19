@@ -1,0 +1,23 @@
+AST   main.ura
+003 │ ├── FN_DEC main
+    │ │   ├── INT i32
+004 │ │   ├── ASSIGN i32
+    │ │   │   ├── DECLARE day i32
+    │ │   │   │   └── INT i32
+    │ │   │   └── INT 0 i32
+005 │ │   ├── LOOP
+    │ │   │   ├── LT bool
+    │ │   │   │   ├── ID day i32
+    │ │   │   │   └── INT 3 i32
+006 │ │   │   ├── FN_CALL out
+    │ │   │   │   └── FORMAT i8[]
+    │ │   │   │       ├── STRING_VALUE "day " i8[]
+    │ │   │   │       ├── ID day i32
+    │ │   │   │       └── STRING_VALUE "\n" i8[]
+007 │ │   │   └── ADD_ASSIGN i32
+    │ │   │       ├── ID day i32
+    │ │   │       └── INT 1 i32
+008 │ │   ├── FN_CALL out
+    │ │   │   └── STRING_VALUE "done\n" i8[]
+009 │ │   └── RETURN
+    │ │       └── INT 0 i32

@@ -1,0 +1,37 @@
+TOKENS   main.ura
+001 │ USE      
+    │ STRING_VALUE "@/core"
+017 │ FN_DEC   
+    │ ID        main
+    │ LPARENT  
+    │ RPARENT  
+    │ INT       i32
+    │ DOTS     
+018 │ ID        report
+    │ LPARENT  
+    │ ID        Age
+    │ DOUBLE_DOTS
+    │ ID        ok
+    │ LPARENT  
+    │ INT       21
+    │ RPARENT  
+    │ RPARENT  
+019 │ ID        report
+    │ LPARENT  
+    │ ID        Age
+    │ DOUBLE_DOTS
+    │ ID        too_old
+    │ LPARENT  
+    │ RPARENT  
+    │ RPARENT  
+020 │ ID        report
+    │ LPARENT  
+    │ ID        Age
+    │ DOUBLE_DOTS
+    │ ID        none
+    │ LPARENT  
+    │ RPARENT  
+    │ RPARENT  
+021 │ RETURN   
+    │ INT       0
+022 │ LAST

@@ -1,0 +1,96 @@
+TOKENS   main.ura
+001 │ USE      
+    │ STRING_VALUE "@/core"
+003 │ FN_DEC   
+    │ ID        main
+    │ LPARENT  
+    │ RPARENT  
+    │ INT       i32
+    │ DOTS     
+004 │ ID        ports
+    │ ID        Map
+    │ LT       
+    │ ID        String
+    │ COMA     
+    │ INT       i32
+    │ GT       
+    │ ASSIGN   
+    │ ID        Map
+    │ DOUBLE_DOTS
+    │ ID        create
+    │ LPARENT  
+    │ RPARENT  
+005 │ ID        ports
+    │ DOT      
+    │ ID        put
+    │ LPARENT  
+    │ STRING_VALUE "http"
+    │ COMA     
+    │ INT       80
+    │ RPARENT  
+006 │ ID        ports
+    │ DOT      
+    │ ID        put
+    │ LPARENT  
+    │ STRING_VALUE "https"
+    │ COMA     
+    │ INT       443
+    │ RPARENT  
+008 │ MATCH    
+    │ ID        ports
+    │ DOT      
+    │ ID        get
+    │ LPARENT  
+    │ STRING_VALUE "https"
+    │ RPARENT  
+    │ DOTS     
+009 │ CASE     
+    │ ID        some
+    │ LPARENT  
+    │ ID        n
+    │ RPARENT  
+    │ DOTS     
+010 │ ID        io
+    │ DOUBLE_DOTS
+    │ ID        out
+    │ LPARENT  
+    │ FORMAT   
+    │ LPARENT  
+    │ STRING_VALUE "https "
+    │ COMA     
+    │ ID        n
+    │ COMA     
+    │ STRING_VALUE "\n"
+    │ RPARENT  
+    │ RPARENT  
+011 │ CASE     
+    │ ID        none
+    │ LPARENT  
+    │ RPARENT  
+    │ DOTS     
+012 │ ID        io
+    │ DOUBLE_DOTS
+    │ ID        out
+    │ LPARENT  
+    │ STRING_VALUE "unknown\n"
+    │ RPARENT  
+014 │ ID        io
+    │ DOUBLE_DOTS
+    │ ID        out
+    │ LPARENT  
+    │ FORMAT   
+    │ LPARENT  
+    │ STRING_VALUE "entries: "
+    │ COMA     
+    │ ID        ports
+    │ DOT      
+    │ ID        size
+    │ LPARENT  
+    │ RPARENT  
+    │ COMA     
+    │ STRING_VALUE "\n"
+    │ RPARENT  
+    │ RPARENT  
+015 │ RETURN   
+    │ INT       0
+016 │ LAST

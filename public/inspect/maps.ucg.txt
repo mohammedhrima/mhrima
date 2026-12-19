@@ -1,0 +1,24 @@
+UCG   main.ura
+0952 │ fn main() i32:
+1193 │     declare ports Map<String,i32>
+1197 │     t14 = array "http"
+1198 │     declare copy String
+1204 │     t18 = array "https"
+1205 │     declare copy String
+1211 │     t22 = array "https"
+1212 │     declare copy String
+1217 │     declare get.value Maybe<i32>
+1221 │     if:
+1223 │     then t28:
+1226 │         declare n &i32
+1229 │         t32 = array "https "
+1232 │         t35 = array "\n"
+1234 │         call io.out(t36)
+1236 │     elif:
+1238 │     then t37:
+1239 │         t38 = array "unknown\n"
+1240 │         call io.out(t38)
+1242 │     t39 = array "entries: "
+1245 │     t42 = array "\n"
+1247 │     call io.out(t43)
+1259 │     return 0 i32

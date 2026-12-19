@@ -1,0 +1,36 @@
+AST   main.ura
+003 │ ├── FN_DEC main
+    │ │   ├── INT i32
+004 │ │   ├── DECLARE names Array<String>
+    │ │   │   └── STRUCT Array<String>
+005 │ │   ├── FN_CALL push
+    │ │   │   ├── ADDR &Array<String>
+    │ │   │   │   └── ID names Array<String>
+    │ │   │   └── FN_CALL create String
+    │ │   │       └── STRING_VALUE "ada" i8[]
+006 │ │   ├── FN_CALL push
+    │ │   │   ├── ADDR &Array<String>
+    │ │   │   │   └── ID names Array<String>
+    │ │   │   └── FN_CALL create String
+    │ │   │       └── STRING_VALUE "grace" i8[]
+007 │ │   ├── FN_CALL push
+    │ │   │   ├── ADDR &Array<String>
+    │ │   │   │   └── ID names Array<String>
+    │ │   │   └── FN_CALL create String
+    │ │   │       └── STRING_VALUE "linus" i8[]
+008 │ │   ├── FOR
+    │ │   │   ├── ADDR names &Array<String>
+    │ │   │   │   └── ID names Array<String>
+    │ │   │   ├── DECLARE name String
+140 │ │   │   │   └── STRUCT String
+009 │ │   │   └── FN_CALL out
+    │ │   │       └── FORMAT i8[]
+    │ │   │           ├── STRING_VALUE "" i8[]
+    │ │   │           ├── FN_CALL operator$ i8[]
+    │ │   │           │   └── ADDR upper &String
+    │ │   │           │       └── FN_CALL upper String
+    │ │   │           │           └── ADDR &String
+    │ │   │           │               └── ID name String
+    │ │   │           └── STRING_VALUE "\n" i8[]
+010 │ │   └── RETURN
+    │ │       └── INT 0 i32

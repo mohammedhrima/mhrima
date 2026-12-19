@@ -1,0 +1,51 @@
+UCG   main.ura
+0821 │ fn bump(u &User, add i32) void:
+0822 │     t0 = load u
+0823 │     t1 = attr t0, 1 i32
+0824 │     t2 = load add
+0825 │     t3 = load t1
+0826 │     t4 = add t3, t2
+0827 │     t1 = t4
+0828 │     return
+0829 │ end
+
+0830 │ fn main() i32:
+1067 │     t10 = load ura.argc
+1068 │     os.argc = t10
+1069 │     t11 = call os.args()
+1070 │     os.argv = t11
+1071 │     declare u User
+1072 │     t12 = attr u, 0 i32
+1073 │     t13 = array "ada"
+1074 │     declare copy String
+1075 │     t14 = ref copy
+1076 │     call operator=(t14, t13)
+1077 │     t15 = load copy
+1078 │     t16 = attr u, 0 i32
+1079 │     t17 = ref t16
+1080 │     t18 = cast t17 to &Array<char>
+1081 │     call operator.clean(t18)
+1082 │     t12 = t15
+1083 │     t19 = attr u, 1 i32
+1084 │     t19 = 40 i32
+1085 │     t20 = ref u
+1086 │     call bump(t20, 2 i32)
+1087 │     t21 = array ""
+1088 │     t22 = attr u, 0 i32
+1089 │     t23 = ref t22
+1090 │     t24 = call operator$(t23)
+1091 │     t25 = array ": "
+1092 │     t26 = attr u, 1 i32
+1093 │     t27 = load t26
+1094 │     t28 = array "\n"
+1095 │     t29 = format "%s%s%s%d%s", t21, t24, t25, t27, t28
+1096 │     call io.out(t29)
+1097 │     free t29
+1098 │     t30 = attr u, 0 i32
+1099 │     t31 = ref t30
+1100 │     t32 = cast t31 to &Array<char>
+1101 │     call operator.clean(t32)
+1102 │     t33 = ref os.argv
+1103 │     call operator.clean(t33)
+1104 │     return 0 i32
+1105 │ end

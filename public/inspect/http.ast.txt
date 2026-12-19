@@ -1,0 +1,1458 @@
+AST   main.ura
+│ │   │   └── STRUCT String
+007 │ │   ├── DECLARE text String
+    │ │   │   └── STRUCT String
+008 │ │   └── DECLARE json String
+    │ │       └── STRUCT String
+010 │ ├── STRUCT Response
+011 │ │   ├── DECLARE status i32
+    │ │   │   └── INT i32
+012 │ │   ├── DECLARE mime String
+    │ │   │   └── STRUCT String
+013 │ │   ├── DECLARE data String
+003 │ │   │   └── STRUCT String
+015 │ │   ├── FN_DEC status
+    │ │   │   ├── STRUCT Response
+    │ │   │   ├── PARAM code i32
+    │ │   │   │   └── INT i32
+016 │ │   │   └── RETURN
+    │ │   │       └── STRUCT_VALUE Response
+015 │ │   │           ├── STRUCT Response
+    │ │   │           ├── ATTR status
+    │ │   │           │   ├── ID code i32
+011 │ │   │           │   └── DECLARE status i32
+    │ │   │           │       └── INT i32
+    │ │   │           ├── ATTR mime
+    │ │   │           │   ├── COPY text String
+    │ │   │           │   │   └── ADDR text &String
+    │ │   │           │   │       └── ID text String
+012 │ │   │           │   └── DECLARE mime String
+    │ │   │           │       └── STRUCT String
+    │ │   │           └── ATTR data
+    │ │   │               ├── COPY String
+    │ │   │               │   └── STRING_VALUE "" i8[]
+013 │ │   │               └── DECLARE data String
+003 │ │   │                   └── STRUCT String
+018 │ │   ├── FN_DEC html
+    │ │   │   ├── STRUCT Response
+    │ │   │   ├── PARAM self &Response
+    │ │   │   │   └── REF
+    │ │   │   │       └── STRUCT Response
+    │ │   │   ├── PARAM body String
+001 │ │   │   │   └── STRUCT String
+019 │ │   │   ├── ASSIGN String
+    │ │   │   │   ├── DOT String
+    │ │   │   │   │   ├── ID self Response
+    │ │   │   │   │   └── ID mime
+    │ │   │   │   └── COPY html String
+    │ │   │   │       └── ADDR html &String
+    │ │   │   │           └── ID html String
+020 │ │   │   ├── ASSIGN String
+    │ │   │   │   ├── DOT String
+    │ │   │   │   │   ├── ID self Response
+    │ │   │   │   │   └── ID data
+    │ │   │   │   └── COPY body String
+    │ │   │   │       └── ADDR body &String
+    │ │   │   │           └── ID body String
+021 │ │   │   └── RETURN
+    │ │   │       └── COPY self Response
+    │ │   │           └── ADDR self &Response
+    │ │   │               └── ID self Response
+023 │ │   ├── FN_DEC json
+    │ │   │   ├── STRUCT Response
+    │ │   │   ├── PARAM self &Response
+    │ │   │   │   └── REF
+    │ │   │   │       └── STRUCT Response
+    │ │   │   ├── PARAM body String
+002 │ │   │   │   └── STRUCT String
+024 │ │   │   ├── ASSIGN String
+    │ │   │   │   ├── DOT String
+    │ │   │   │   │   ├── ID self Response
+    │ │   │   │   │   └── ID mime
+    │ │   │   │   └── COPY json String
+    │ │   │   │       └── ADDR json &String
+    │ │   │   │           └── ID json String
+025 │ │   │   ├── ASSIGN String
+    │ │   │   │   ├── DOT String
+    │ │   │   │   │   ├── ID self Response
+    │ │   │   │   │   └── ID data
+    │ │   │   │   └── COPY body String
+    │ │   │   │       └── ADDR body &String
+    │ │   │   │           └── ID body String
+026 │ │   │   └── RETURN
+    │ │   │       └── COPY self Response
+    │ │   │           └── ADDR self &Response
+    │ │   │               └── ID self Response
+028 │ │   ├── FN_DEC text
+    │ │   │   ├── STRUCT Response
+    │ │   │   ├── PARAM self &Response
+    │ │   │   │   └── REF
+    │ │   │   │       └── STRUCT Response
+    │ │   │   ├── PARAM body String
+    │ │   │   │   └── STRUCT String
+029 │ │   │   ├── ASSIGN String
+    │ │   │   │   ├── DOT String
+    │ │   │   │   │   ├── ID self Response
+    │ │   │   │   │   └── ID mime
+    │ │   │   │   └── COPY text String
+    │ │   │   │       └── ADDR text &String
+    │ │   │   │           └── ID text String
+030 │ │   │   ├── ASSIGN String
+    │ │   │   │   ├── DOT String
+    │ │   │   │   │   ├── ID self Response
+    │ │   │   │   │   └── ID data
+    │ │   │   │   └── COPY body String
+    │ │   │   │       └── ADDR body &String
+    │ │   │   │           └── ID body String
+031 │ │   │   └── RETURN
+    │ │   │       └── COPY self Response
+    │ │   │           └── ADDR self &Response
+    │ │   │               └── ID self Response
+001 │ │   ├── FN_DEC reason
+    │ │   │   ├── STRUCT String
+    │ │   │   ├── PARAM self &Response
+    │ │   │   │   └── REF
+    │ │   │   │       └── STRUCT Response
+002 │ │   │   ├── IF
+    │ │   │   │   ├── EQ bool
+    │ │   │   │   │   ├── DOT i32
+    │ │   │   │   │   │   ├── ID self Response
+    │ │   │   │   │   │   └── ID status
+    │ │   │   │   │   └── INT 200 i32
+003 │ │   │   │   └── RETURN
+    │ │   │   │       └── COPY String
+    │ │   │   │           └── STRING_VALUE "OK" i8[]
+004 │ │   │   ├── IF
+    │ │   │   │   ├── EQ bool
+    │ │   │   │   │   ├── DOT i32
+    │ │   │   │   │   │   ├── ID self Response
+    │ │   │   │   │   │   └── ID status
+    │ │   │   │   │   └── INT 302 i32
+005 │ │   │   │   └── RETURN
+    │ │   │   │       └── COPY String
+    │ │   │   │           └── STRING_VALUE "Found" i8[]
+006 │ │   │   ├── IF
+    │ │   │   │   ├── EQ bool
+    │ │   │   │   │   ├── DOT i32
+    │ │   │   │   │   │   ├── ID self Response
+    │ │   │   │   │   │   └── ID status
+    │ │   │   │   │   └── INT 400 i32
+007 │ │   │   │   └── RETURN
+    │ │   │   │       └── COPY String
+    │ │   │   │           └── STRING_VALUE "Bad Request" i8[]
+008 │ │   │   ├── IF
+    │ │   │   │   ├── EQ bool
+    │ │   │   │   │   ├── DOT i32
+    │ │   │   │   │   │   ├── ID self Response
+    │ │   │   │   │   │   └── ID status
+    │ │   │   │   │   └── INT 404 i32
+009 │ │   │   │   └── RETURN
+    │ │   │   │       └── COPY String
+    │ │   │   │           └── STRING_VALUE "Not Found" i8[]
+010 │ │   │   ├── IF
+    │ │   │   │   ├── EQ bool
+    │ │   │   │   │   ├── DOT i32
+    │ │   │   │   │   │   ├── ID self Response
+    │ │   │   │   │   │   └── ID status
+    │ │   │   │   │   └── INT 500 i32
+011 │ │   │   │   └── RETURN
+    │ │   │   │       └── COPY String
+    │ │   │   │           └── STRING_VALUE "Internal Server Error" i8[]
+012 │ │   │   └── RETURN
+    │ │   │       └── COPY String
+    │ │   │           └── STRING_VALUE "OK" i8[]
+014 │ │   └── FN_DEC bytes
+    │ │       ├── STRUCT String
+    │ │       ├── PARAM self &Response
+    │ │       │   └── REF
+    │ │       │       └── STRUCT Response
+015 │ │       ├── ASSIGN String
+    │ │       │   ├── DECLARE reason String
+    │ │       │   │   └── STRUCT String
+    │ │       │   └── FN_CALL reason String
+    │ │       │       └── ADDR &Response
+    │ │       │           └── ID self Response
+016 │ │       ├── ASSIGN String
+    │ │       │   ├── DECLARE out String
+    │ │       │   │   └── STRUCT String
+    │ │       │   └── COPY String
+    │ │       │       └── FORMAT i8[]
+    │ │       │           ├── STRING_VALUE "HTTP/1.1 " i8[]
+    │ │       │           ├── DOT i32
+    │ │       │           │   ├── ID self Response
+    │ │       │           │   └── ID status
+    │ │       │           ├── STRING_VALUE " " i8[]
+    │ │       │           ├── FN_CALL operator$ i8[]
+    │ │       │           │   └── ADDR reason &String
+    │ │       │           │       └── ID reason String
+    │ │       │           └── STRING_VALUE "
+\n" i8[]
+017 │ │       ├── ASSIGN String
+    │ │       │   ├── DECLARE type_line String
+    │ │       │   │   └── STRUCT String
+    │ │       │   └── COPY String
+    │ │       │       └── FORMAT i8[]
+    │ │       │           ├── STRING_VALUE "Content-Type: " i8[]
+    │ │       │           ├── FN_CALL operator$ i8[]
+    │ │       │           │   └── ADDR &String
+    │ │       │           │       └── DOT String
+    │ │       │           │           ├── ID self Response
+    │ │       │           │           └── ID mime
+    │ │       │           └── STRING_VALUE "
+\n" i8[]
+018 │ │       ├── ASSIGN String
+    │ │       │   ├── DECLARE len_line String
+    │ │       │   │   └── STRUCT String
+    │ │       │   └── COPY String
+    │ │       │       └── FORMAT i8[]
+    │ │       │           ├── STRING_VALUE "Content-Length: " i8[]
+    │ │       │           ├── DOT i32
+    │ │       │           │   ├── DOT String
+    │ │       │           │   │   ├── ID self Response
+    │ │       │           │   │   └── ID data
+    │ │       │           │   └── ID size
+    │ │       │           └── STRING_VALUE "
+\n" i8[]
+019 │ │       ├── FN_CALL join
+    │ │       │   ├── ADDR &String
+    │ │       │   │   └── ID out String
+    │ │       │   └── FN_CALL chars i8[]
+    │ │       │       └── ADDR &String
+    │ │       │           └── ID type_line String
+020 │ │       ├── FN_CALL join
+    │ │       │   ├── ADDR &String
+    │ │       │   │   └── ID out String
+    │ │       │   └── FN_CALL chars i8[]
+    │ │       │       └── ADDR &String
+    │ │       │           └── ID len_line String
+021 │ │       ├── FN_CALL join
+    │ │       │   ├── ADDR &String
+    │ │       │   │   └── ID out String
+    │ │       │   └── STRING_VALUE "Connection: close
+\n
+\n" i8[]
+022 │ │       ├── FN_CALL join
+    │ │       │   ├── ADDR &String
+    │ │       │   │   └── ID out String
+    │ │       │   └── FN_CALL chars i8[]
+    │ │       │       └── ADDR &String
+    │ │       │           └── DOT String
+    │ │       │               ├── ID self Response
+    │ │       │               └── ID data
+023 │ │       └── RETURN
+    │ │           └── ID out String
+035 │ ├── FN_DEC operator=
+    │ │   ├── PARAM left &Response
+    │ │   │   └── REF
+035 │ │   │       └── STRUCT Response
+    │ │   ├── PARAM right &Response
+    │ │   │   └── REF
+035 │ │   │       └── STRUCT Response
+036 │ │   ├── ASSIGN i32
+    │ │   │   ├── DOT i32
+    │ │   │   │   ├── ID left Response
+    │ │   │   │   └── ID status
+    │ │   │   └── DOT i32
+    │ │   │       ├── ID right Response
+    │ │   │       └── ID status
+037 │ │   ├── ASSIGN String
+    │ │   │   ├── DOT String
+    │ │   │   │   ├── ID left Response
+    │ │   │   │   └── ID mime
+    │ │   │   └── COPY String
+    │ │   │       └── ADDR &String
+    │ │   │           └── DOT String
+    │ │   │               ├── ID right Response
+    │ │   │               └── ID mime
+038 │ │   └── ASSIGN String
+    │ │       ├── DOT String
+    │ │       │   ├── ID left Response
+    │ │       │   └── ID data
+    │ │       └── COPY String
+    │ │           └── ADDR &String
+    │ │               └── DOT String
+    │ │                   ├── ID right Response
+    │ │                   └── ID data
+001 │ ├── STRUCT Request
+002 │ │   ├── DECLARE method String
+    │ │   │   └── STRUCT String
+003 │ │   ├── DECLARE path String
+    │ │   │   └── STRUCT String
+004 │ │   ├── DECLARE version String
+    │ │   │   └── STRUCT String
+005 │ │   ├── DECLARE body String
+    │ │   │   └── STRUCT String
+006 │ │   ├── DECLARE socket Socket
+    │ │   │   └── STRUCT Socket
+007 │ │   ├── FN_DEC parse
+    │ │   │   ├── SPEC Promise<Request>
+    │ │   │   ├── PARAM raw String
+    │ │   │   │   └── STRUCT String
+    │ │   │   ├── PARAM socket Socket
+    │ │   │   │   └── STRUCT Socket
+008 │ │   │   ├── ASSIGN i32
+    │ │   │   │   ├── DECLARE end i32
+    │ │   │   │   │   └── INT i32
+    │ │   │   │   └── FN_CALL find i32
+    │ │   │   │       ├── ADDR &String
+    │ │   │   │       │   └── ID raw String
+    │ │   │   │       └── STRING_VALUE "
+\n" i8[]
+009 │ │   │   ├── IF
+    │ │   │   │   ├── LT bool
+    │ │   │   │   │   ├── ID end i32
+    │ │   │   │   │   └── INT 0 i32
+010 │ │   │   │   └── RETURN
+    │ │   │   │       └── SPEC_VALUE fail Promise<Request>
+    │ │   │   │           ├── ATTR
+    │ │   │   │           │   ├── COPY String
+    │ │   │   │           │   │   └── STRING_VALUE "http: bad request line\n" i8[]
+    │ │   │   │           │   └── PARAM text
+    │ │   │   │           │       └── STRUCT String
+    │ │   │   │           └── CASE fail
+    │ │   │   │               └── PARAM text
+    │ │   │   │                   └── STRUCT String
+011 │ │   │   ├── ASSIGN String
+    │ │   │   │   ├── DECLARE line String
+    │ │   │   │   │   └── STRUCT String
+    │ │   │   │   └── FN_CALL substr String
+    │ │   │   │       ├── ADDR &String
+    │ │   │   │       │   └── ID raw String
+    │ │   │   │       ├── INT 0 i32
+    │ │   │   │       └── ID end i32
+012 │ │   │   ├── ASSIGN i32
+    │ │   │   │   ├── DECLARE sp1 i32
+    │ │   │   │   │   └── INT i32
+    │ │   │   │   └── FN_CALL find i32
+    │ │   │   │       ├── ADDR &String
+    │ │   │   │       │   └── ID line String
+    │ │   │   │       └── STRING_VALUE " " i8[]
+013 │ │   │   ├── IF
+    │ │   │   │   ├── LT bool
+    │ │   │   │   │   ├── ID sp1 i32
+    │ │   │   │   │   └── INT 0 i32
+014 │ │   │   │   └── RETURN
+    │ │   │   │       └── SPEC_VALUE fail Promise<Request>
+    │ │   │   │           ├── ATTR
+    │ │   │   │           │   ├── COPY String
+    │ │   │   │           │   │   └── STRING_VALUE "http: missing method\n" i8[]
+010 │ │   │   │           │   └── PARAM text
+    │ │   │   │           │       └── STRUCT String
+010 │ │   │   │           └── CASE fail
+    │ │   │   │               └── PARAM text
+    │ │   │   │                   └── STRUCT String
+015 │ │   │   ├── ASSIGN String
+    │ │   │   │   ├── DECLARE rest String
+    │ │   │   │   │   └── STRUCT String
+    │ │   │   │   └── FN_CALL substr String
+    │ │   │   │       ├── ADDR &String
+    │ │   │   │       │   └── ID line String
+    │ │   │   │       ├── ADD i32
+    │ │   │   │       │   ├── ID sp1 i32
+    │ │   │   │       │   └── INT 1 i32
+    │ │   │   │       └── SUB i32
+    │ │   │   │           ├── SUB i32
+    │ │   │   │           │   ├── DOT i32
+    │ │   │   │           │   │   ├── ID line String
+    │ │   │   │           │   │   └── ID size
+    │ │   │   │           │   └── ID sp1 i32
+    │ │   │   │           └── INT 1 i32
+016 │ │   │   ├── ASSIGN i32
+    │ │   │   │   ├── DECLARE sp2 i32
+    │ │   │   │   │   └── INT i32
+    │ │   │   │   └── FN_CALL find i32
+    │ │   │   │       ├── ADDR &String
+    │ │   │   │       │   └── ID rest String
+    │ │   │   │       └── STRING_VALUE " " i8[]
+017 │ │   │   ├── IF
+    │ │   │   │   ├── LT bool
+    │ │   │   │   │   ├── ID sp2 i32
+    │ │   │   │   │   └── INT 0 i32
+018 │ │   │   │   └── RETURN
+    │ │   │   │       └── SPEC_VALUE fail Promise<Request>
+    │ │   │   │           ├── ATTR
+    │ │   │   │           │   ├── COPY String
+    │ │   │   │           │   │   └── STRING_VALUE "http: missing path\n" i8[]
+010 │ │   │   │           │   └── PARAM text
+    │ │   │   │           │       └── STRUCT String
+010 │ │   │   │           └── CASE fail
+    │ │   │   │               └── PARAM text
+    │ │   │   │                   └── STRUCT String
+019 │ │   │   ├── DECLARE body String
+    │ │   │   │   └── STRUCT String
+020 │ │   │   ├── ASSIGN i32
+    │ │   │   │   ├── DECLARE sep i32
+    │ │   │   │   │   └── INT i32
+    │ │   │   │   └── FN_CALL find i32
+    │ │   │   │       ├── ADDR &String
+    │ │   │   │       │   └── ID raw String
+    │ │   │   │       └── STRING_VALUE "
+\n
+\n" i8[]
+021 │ │   │   ├── IF
+    │ │   │   │   ├── GE bool
+    │ │   │   │   │   ├── ID sep i32
+    │ │   │   │   │   └── INT 0 i32
+022 │ │   │   │   └── ASSIGN String
+    │ │   │   │       ├── ID body String
+    │ │   │   │       └── FN_CALL substr String
+    │ │   │   │           ├── ADDR &String
+    │ │   │   │           │   └── ID raw String
+    │ │   │   │           ├── ADD i32
+    │ │   │   │           │   ├── ID sep i32
+    │ │   │   │           │   └── INT 4 i32
+    │ │   │   │           └── SUB i32
+    │ │   │   │               ├── SUB i32
+    │ │   │   │               │   ├── DOT i32
+    │ │   │   │               │   │   ├── ID raw String
+    │ │   │   │               │   │   └── ID size
+    │ │   │   │               │   └── ID sep i32
+    │ │   │   │               └── INT 4 i32
+023 │ │   │   └── RETURN
+    │ │   │       └── SPEC_VALUE ok Promise<Request>
+    │ │   │           ├── ATTR
+    │ │   │           │   ├── STRUCT_VALUE Request
+009 │ │   │           │   │   ├── STRUCT Request
+024 │ │   │           │   │   ├── ATTR method
+    │ │   │           │   │   │   ├── FN_CALL substr String
+    │ │   │           │   │   │   │   ├── ADDR &String
+    │ │   │           │   │   │   │   │   └── ID line String
+    │ │   │           │   │   │   │   ├── INT 0 i32
+    │ │   │           │   │   │   │   └── ID sp1 i32
+002 │ │   │           │   │   │   └── DECLARE method String
+    │ │   │           │   │   │       └── STRUCT String
+025 │ │   │           │   │   ├── ATTR path
+    │ │   │           │   │   │   ├── FN_CALL substr String
+    │ │   │           │   │   │   │   ├── ADDR &String
+    │ │   │           │   │   │   │   │   └── ID rest String
+    │ │   │           │   │   │   │   ├── INT 0 i32
+    │ │   │           │   │   │   │   └── ID sp2 i32
+003 │ │   │           │   │   │   └── DECLARE path String
+    │ │   │           │   │   │       └── STRUCT String
+026 │ │   │           │   │   ├── ATTR version
+    │ │   │           │   │   │   ├── FN_CALL substr String
+    │ │   │           │   │   │   │   ├── ADDR &String
+    │ │   │           │   │   │   │   │   └── ID rest String
+    │ │   │           │   │   │   │   ├── ADD i32
+    │ │   │           │   │   │   │   │   ├── ID sp2 i32
+    │ │   │           │   │   │   │   │   └── INT 1 i32
+    │ │   │           │   │   │   │   └── SUB i32
+    │ │   │           │   │   │   │       ├── SUB i32
+    │ │   │           │   │   │   │       │   ├── DOT i32
+    │ │   │           │   │   │   │       │   │   ├── ID rest String
+    │ │   │           │   │   │   │       │   │   └── ID size
+    │ │   │           │   │   │   │       │   └── ID sp2 i32
+    │ │   │           │   │   │   │       └── INT 1 i32
+004 │ │   │           │   │   │   └── DECLARE version String
+    │ │   │           │   │   │       └── STRUCT String
+027 │ │   │           │   │   ├── ATTR body
+    │ │   │           │   │   │   ├── COPY body String
+    │ │   │           │   │   │   │   └── ADDR body &String
+    │ │   │           │   │   │   │       └── ID body String
+005 │ │   │           │   │   │   └── DECLARE body String
+    │ │   │           │   │   │       └── STRUCT String
+028 │ │   │           │   │   └── ATTR socket
+    │ │   │           │   │       ├── ID socket Socket
+006 │ │   │           │   │       └── DECLARE socket Socket
+    │ │   │           │   │           └── STRUCT Socket
+009 │ │   │           │   └── PARAM value
+    │ │   │           │       └── STRUCT Request
+009 │ │   │           └── CASE ok
+    │ │   │               └── PARAM value
+    │ │   │                   └── STRUCT Request
+031 │ │   ├── FN_DEC respond
+012 │ │   │   ├── SPEC Promise<i32>
+    │ │   │   ├── PARAM self &Request
+    │ │   │   │   └── REF
+    │ │   │   │       └── STRUCT Request
+    │ │   │   ├── PARAM res &Response
+    │ │   │   │   └── REF
+031 │ │   │   │       └── STRUCT Response
+032 │ │   │   ├── ASSIGN String
+    │ │   │   │   ├── DECLARE wire String
+    │ │   │   │   │   └── STRUCT String
+    │ │   │   │   └── FN_CALL bytes String
+    │ │   │   │       └── ADDR &Response
+    │ │   │   │           └── ID res Response
+033 │ │   │   └── MATCH
+    │ │   │       ├── FN_CALL send Promise<i64>
+    │ │   │       │   ├── ADDR &Socket
+    │ │   │       │   │   └── DOT Socket
+    │ │   │       │   │       ├── ID self Request
+    │ │   │       │   │       └── ID socket
+    │ │   │       │   └── COPY wire String
+    │ │   │       │       └── ADDR wire &String
+    │ │   │       │           └── ID wire String
+034 │ │   │       ├── CASE
+    │ │   │       │   ├── FN_CALL fail
+    │ │   │       │   │   └── DECLARE e &String
+    │ │   │       │   │       └── REF
+010 │ │   │       │   │           └── STRUCT String
+    │ │   │       │   ├── DECLARE e &String
+    │ │   │       │   │   └── REF
+010 │ │   │       │   │       └── STRUCT String
+035 │ │   │       │   └── RETURN
+    │ │   │       │       └── SPEC_VALUE fail Promise<i32>
+    │ │   │       │           ├── ATTR e
+    │ │   │       │           │   ├── COPY e String
+    │ │   │       │           │   │   └── ADDR e &String
+    │ │   │       │           │   │       └── ID e String
+010 │ │   │       │           │   └── PARAM text
+    │ │   │       │           │       └── STRUCT String
+010 │ │   │       │           └── CASE fail
+    │ │   │       │               └── PARAM text
+    │ │   │       │                   └── STRUCT String
+036 │ │   │       ├── CASE
+    │ │   │       │   ├── FN_CALL pending
+037 │ │   │       │   └── RETURN
+    │ │   │       │       └── SPEC_VALUE fail Promise<i32>
+    │ │   │       │           ├── ATTR
+    │ │   │       │           │   ├── COPY String
+    │ │   │       │           │   │   └── STRING_VALUE "http: send pending\n" i8[]
+010 │ │   │       │           │   └── PARAM text
+    │ │   │       │           │       └── STRUCT String
+010 │ │   │       │           └── CASE fail
+    │ │   │       │               └── PARAM text
+    │ │   │       │                   └── STRUCT String
+038 │ │   │       └── CASE
+    │ │   │           ├── FN_CALL ok
+    │ │   │           │   └── DECLARE _ &i64
+    │ │   │           │       └── REF
+009 │ │   │           │           └── INT i64
+    │ │   │           ├── DECLARE _ &i64
+    │ │   │           │   └── REF
+009 │ │   │           │       └── INT i64
+039 │ │   │           ├── FN_CALL close
+    │ │   │           │   └── ADDR &Socket
+    │ │   │           │       └── DOT Socket
+    │ │   │           │           ├── ID self Request
+    │ │   │           │           └── ID socket
+040 │ │   │           └── RETURN
+    │ │   │               └── SPEC_VALUE ok Promise<i32>
+    │ │   │                   ├── ATTR
+    │ │   │                   │   ├── INT 0 i32
+009 │ │   │                   │   └── PARAM value
+    │ │   │                   │       └── INT i32
+009 │ │   │                   └── CASE ok
+    │ │   │                       └── PARAM value
+    │ │   │                           └── INT i32
+042 │ │   └── FN_DEC close
+    │ │       ├── PARAM self &Request
+    │ │       │   └── REF
+    │ │       │       └── STRUCT Request
+043 │ │       └── FN_CALL close
+    │ │           └── ADDR &Socket
+    │ │               └── DOT Socket
+    │ │                   ├── ID self Request
+    │ │                   └── ID socket
+045 │ ├── FN_DEC operator=
+    │ │   ├── PARAM left &Request
+    │ │   │   └── REF
+045 │ │   │       └── STRUCT Request
+    │ │   ├── PARAM right &Request
+    │ │   │   └── REF
+045 │ │   │       └── STRUCT Request
+046 │ │   ├── ASSIGN String
+    │ │   │   ├── DOT String
+    │ │   │   │   ├── ID left Request
+    │ │   │   │   └── ID method
+    │ │   │   └── COPY String
+    │ │   │       └── ADDR &String
+    │ │   │           └── DOT String
+    │ │   │               ├── ID right Request
+    │ │   │               └── ID method
+047 │ │   ├── ASSIGN String
+    │ │   │   ├── DOT String
+    │ │   │   │   ├── ID left Request
+    │ │   │   │   └── ID path
+    │ │   │   └── COPY String
+    │ │   │       └── ADDR &String
+    │ │   │           └── DOT String
+    │ │   │               ├── ID right Request
+    │ │   │               └── ID path
+048 │ │   ├── ASSIGN String
+    │ │   │   ├── DOT String
+    │ │   │   │   ├── ID left Request
+    │ │   │   │   └── ID version
+    │ │   │   └── COPY String
+    │ │   │       └── ADDR &String
+    │ │   │           └── DOT String
+    │ │   │               ├── ID right Request
+    │ │   │               └── ID version
+049 │ │   ├── ASSIGN String
+    │ │   │   ├── DOT String
+    │ │   │   │   ├── ID left Request
+    │ │   │   │   └── ID body
+    │ │   │   └── COPY String
+    │ │   │       └── ADDR &String
+    │ │   │           └── DOT String
+    │ │   │               ├── ID right Request
+    │ │   │               └── ID body
+050 │ │   └── ASSIGN Socket
+    │ │       ├── DOT Socket
+    │ │       │   ├── ID left Request
+    │ │       │   └── ID socket
+    │ │       └── DOT Socket
+    │ │           ├── ID right Request
+    │ │           └── ID socket
+001 │ ├── TYPE_ALIAS Handler
+    │ │   └── FN_TYPE fn
+    │ │       ├── STRUCT Response
+    │ │       └── REF
+001 │ │           └── STRUCT Request
+003 │ ├── STRUCT Route
+004 │ │   ├── DECLARE method String
+    │ │   │   └── STRUCT String
+005 │ │   ├── DECLARE path String
+    │ │   │   └── STRUCT String
+006 │ │   └── DECLARE h fn(&Request) Response
+001 │ │       └── FN_TYPE fn
+    │ │           ├── STRUCT Response
+    │ │           └── REF
+001 │ │               └── STRUCT Request
+008 │ ├── STRUCT Http
+009 │ │   ├── DECLARE routes Array<Route>
+    │ │   │   └── STRUCT Array<Route>
+010 │ │   ├── DECLARE server Server
+    │ │   │   └── STRUCT Server
+011 │ │   ├── DECLARE ready bool
+    │ │   │   └── INT u1
+001 │ │   ├── FN_DEC listen
+012 │ │   │   ├── SPEC Promise<i32>
+    │ │   │   ├── PARAM self &Http
+    │ │   │   │   └── REF
+    │ │   │   │       └── STRUCT Http
+    │ │   │   ├── PARAM port i32
+    │ │   │   │   └── INT i32
+002 │ │   │   ├── MATCH
+    │ │   │   │   ├── FN_CALL create Promise<Server>
+    │ │   │   │   │   ├── ID port i32
+    │ │   │   │   │   └── INT 16 i32
+003 │ │   │   │   ├── CASE
+    │ │   │   │   │   ├── FN_CALL fail
+    │ │   │   │   │   │   └── DECLARE e &String
+    │ │   │   │   │   │       └── REF
+010 │ │   │   │   │   │           └── STRUCT String
+    │ │   │   │   │   ├── DECLARE e &String
+    │ │   │   │   │   │   └── REF
+010 │ │   │   │   │   │       └── STRUCT String
+004 │ │   │   │   │   └── RETURN
+    │ │   │   │   │       └── SPEC_VALUE fail Promise<i32>
+    │ │   │   │   │           ├── ATTR e
+    │ │   │   │   │           │   ├── COPY e String
+    │ │   │   │   │           │   │   └── ADDR e &String
+    │ │   │   │   │           │   │       └── ID e String
+010 │ │   │   │   │           │   └── PARAM text
+    │ │   │   │   │           │       └── STRUCT String
+010 │ │   │   │   │           └── CASE fail
+    │ │   │   │   │               └── PARAM text
+    │ │   │   │   │                   └── STRUCT String
+005 │ │   │   │   ├── CASE
+    │ │   │   │   │   ├── FN_CALL pending
+006 │ │   │   │   │   └── RETURN
+    │ │   │   │   │       └── SPEC_VALUE fail Promise<i32>
+    │ │   │   │   │           ├── ATTR
+    │ │   │   │   │           │   ├── COPY String
+    │ │   │   │   │           │   │   └── STRING_VALUE "http: listen pending\n" i8[]
+010 │ │   │   │   │           │   └── PARAM text
+    │ │   │   │   │           │       └── STRUCT String
+010 │ │   │   │   │           └── CASE fail
+    │ │   │   │   │               └── PARAM text
+    │ │   │   │   │                   └── STRUCT String
+007 │ │   │   │   └── CASE
+    │ │   │   │       ├── FN_CALL ok
+    │ │   │   │       │   └── DECLARE s &Server
+    │ │   │   │       │       └── REF
+009 │ │   │   │       │           └── STRUCT Server
+    │ │   │   │       ├── DECLARE s &Server
+    │ │   │   │       │   └── REF
+009 │ │   │   │       │       └── STRUCT Server
+008 │ │   │   │       ├── ASSIGN Server
+    │ │   │   │       │   ├── DOT Server
+    │ │   │   │       │   │   ├── ID self Http
+    │ │   │   │       │   │   └── ID server
+    │ │   │   │       │   └── COPY s Server
+    │ │   │   │       │       └── ADDR s &Server
+    │ │   │   │       │           └── ID s Server
+009 │ │   │   │       └── ASSIGN bool
+    │ │   │   │           ├── DOT bool
+    │ │   │   │           │   ├── ID self Http
+    │ │   │   │           │   └── ID ready
+    │ │   │   │           └── INT 1 bool
+011 │ │   │   ├── FN_CALL out
+    │ │   │   │   └── FORMAT i8[]
+    │ │   │   │       ├── STRING_VALUE "http listen :" i8[]
+    │ │   │   │       ├── ID port i32
+    │ │   │   │       └── STRING_VALUE "\n" i8[]
+012 │ │   │   ├── LOOP
+    │ │   │   │   ├── INT 1 bool
+013 │ │   │   │   └── MATCH
+    │ │   │   │       ├── FN_CALL accept_one Promise<i32>
+    │ │   │   │       │   └── ADDR &Http
+    │ │   │   │       │       └── ID self Http
+014 │ │   │   │       ├── CASE
+    │ │   │   │       │   ├── FN_CALL fail
+    │ │   │   │       │   │   └── DECLARE e &String
+    │ │   │   │       │   │       └── REF
+010 │ │   │   │       │   │           └── STRUCT String
+    │ │   │   │       │   ├── DECLARE e &String
+    │ │   │   │       │   │   └── REF
+010 │ │   │   │       │   │       └── STRUCT String
+015 │ │   │   │       │   └── FN_CALL err
+    │ │   │   │       │       └── FN_CALL chars i8[]
+    │ │   │   │       │           └── ADDR &String
+    │ │   │   │       │               └── ID e String
+016 │ │   │   │       ├── CASE
+    │ │   │   │       │   └── FN_CALL pending
+017 │ │   │   │       └── CASE
+    │ │   │   │           ├── FN_CALL ok
+    │ │   │   │           │   └── DECLARE _ &i32
+    │ │   │   │           │       └── REF
+009 │ │   │   │           │           └── INT i32
+    │ │   │   │           └── DECLARE _ &i32
+    │ │   │   │               └── REF
+009 │ │   │   │                   └── INT i32
+018 │ │   │   └── RETURN
+    │ │   │       └── SPEC_VALUE ok Promise<i32>
+    │ │   │           ├── ATTR
+    │ │   │           │   ├── INT 0 i32
+009 │ │   │           │   └── PARAM value
+    │ │   │           │       └── INT i32
+009 │ │   │           └── CASE ok
+    │ │   │               └── PARAM value
+    │ │   │                   └── INT i32
+020 │ │   ├── FN_DEC close
+    │ │   │   ├── PARAM self &Http
+    │ │   │   │   └── REF
+    │ │   │   │       └── STRUCT Http
+021 │ │   │   └── IF
+    │ │   │       ├── DOT bool
+    │ │   │       │   ├── ID self Http
+    │ │   │       │   └── ID ready
+022 │ │   │       ├── FN_CALL close
+    │ │   │       │   └── ADDR &Server
+    │ │   │       │       └── DOT Server
+    │ │   │       │           ├── ID self Http
+    │ │   │       │           └── ID server
+023 │ │   │       └── ASSIGN bool
+    │ │   │           ├── DOT bool
+    │ │   │           │   ├── ID self Http
+    │ │   │           │   └── ID ready
+    │ │   │           └── INT 0 bool
+001 │ │   ├── FN_DEC accept_one
+012 │ │   │   ├── SPEC Promise<i32>
+    │ │   │   ├── PARAM self &Http
+    │ │   │   │   └── REF
+    │ │   │   │       └── STRUCT Http
+002 │ │   │   ├── IF
+    │ │   │   │   ├── NOT bool
+    │ │   │   │   │   └── DOT bool
+    │ │   │   │   │       ├── ID self Http
+    │ │   │   │   │       └── ID ready
+003 │ │   │   │   └── RETURN
+    │ │   │   │       └── SPEC_VALUE fail Promise<i32>
+    │ │   │   │           ├── ATTR
+    │ │   │   │           │   ├── COPY String
+    │ │   │   │           │   │   └── STRING_VALUE "http: not listening\n" i8[]
+010 │ │   │   │           │   └── PARAM text
+    │ │   │   │           │       └── STRUCT String
+010 │ │   │   │           └── CASE fail
+    │ │   │   │               └── PARAM text
+    │ │   │   │                   └── STRUCT String
+005 │ │   │   ├── DECLARE sock Socket
+    │ │   │   │   └── STRUCT Socket
+006 │ │   │   ├── MATCH
+    │ │   │   │   ├── FN_CALL accept Promise<Socket>
+    │ │   │   │   │   └── ADDR &Server
+    │ │   │   │   │       └── DOT Server
+    │ │   │   │   │           ├── ID self Http
+    │ │   │   │   │           └── ID server
+007 │ │   │   │   ├── CASE
+    │ │   │   │   │   ├── FN_CALL fail
+    │ │   │   │   │   │   └── DECLARE e &String
+    │ │   │   │   │   │       └── REF
+010 │ │   │   │   │   │           └── STRUCT String
+    │ │   │   │   │   ├── DECLARE e &String
+    │ │   │   │   │   │   └── REF
+010 │ │   │   │   │   │       └── STRUCT String
+008 │ │   │   │   │   └── RETURN
+    │ │   │   │   │       └── SPEC_VALUE fail Promise<i32>
+    │ │   │   │   │           ├── ATTR e
+    │ │   │   │   │           │   ├── COPY e String
+    │ │   │   │   │           │   │   └── ADDR e &String
+    │ │   │   │   │           │   │       └── ID e String
+010 │ │   │   │   │           │   └── PARAM text
+    │ │   │   │   │           │       └── STRUCT String
+010 │ │   │   │   │           └── CASE fail
+    │ │   │   │   │               └── PARAM text
+    │ │   │   │   │                   └── STRUCT String
+009 │ │   │   │   ├── CASE
+    │ │   │   │   │   ├── FN_CALL pending
+010 │ │   │   │   │   └── RETURN
+    │ │   │   │   │       └── SPEC_VALUE fail Promise<i32>
+    │ │   │   │   │           ├── ATTR
+    │ │   │   │   │           │   ├── COPY String
+    │ │   │   │   │           │   │   └── STRING_VALUE "http: accept pending\n" i8[]
+    │ │   │   │   │           │   └── PARAM text
+    │ │   │   │   │           │       └── STRUCT String
+    │ │   │   │   │           └── CASE fail
+    │ │   │   │   │               └── PARAM text
+    │ │   │   │   │                   └── STRUCT String
+011 │ │   │   │   └── CASE
+    │ │   │   │       ├── FN_CALL ok
+    │ │   │   │       │   └── DECLARE s &Socket
+    │ │   │   │       │       └── REF
+009 │ │   │   │       │           └── STRUCT Socket
+    │ │   │   │       ├── DECLARE s &Socket
+    │ │   │   │       │   └── REF
+009 │ │   │   │       │       └── STRUCT Socket
+012 │ │   │   │       └── ASSIGN Socket
+    │ │   │   │           ├── ID sock Socket
+    │ │   │   │           └── ID s Socket
+014 │ │   │   ├── DECLARE raw String
+    │ │   │   │   └── STRUCT String
+015 │ │   │   ├── MATCH
+    │ │   │   │   ├── FN_CALL recv Promise<String>
+    │ │   │   │   │   ├── ADDR &Socket
+    │ │   │   │   │   │   └── ID sock Socket
+    │ │   │   │   │   └── INT 8192 i32
+016 │ │   │   │   ├── CASE
+    │ │   │   │   │   ├── FN_CALL fail
+    │ │   │   │   │   │   └── DECLARE e &String
+    │ │   │   │   │   │       └── REF
+010 │ │   │   │   │   │           └── STRUCT String
+    │ │   │   │   │   ├── DECLARE e &String
+    │ │   │   │   │   │   └── REF
+010 │ │   │   │   │   │       └── STRUCT String
+017 │ │   │   │   │   ├── FN_CALL close
+    │ │   │   │   │   │   └── ADDR &Socket
+    │ │   │   │   │   │       └── ID sock Socket
+018 │ │   │   │   │   └── RETURN
+    │ │   │   │   │       └── SPEC_VALUE fail Promise<i32>
+    │ │   │   │   │           ├── ATTR e
+    │ │   │   │   │           │   ├── COPY e String
+    │ │   │   │   │           │   │   └── ADDR e &String
+    │ │   │   │   │           │   │       └── ID e String
+010 │ │   │   │   │           │   └── PARAM text
+    │ │   │   │   │           │       └── STRUCT String
+010 │ │   │   │   │           └── CASE fail
+    │ │   │   │   │               └── PARAM text
+    │ │   │   │   │                   └── STRUCT String
+019 │ │   │   │   ├── CASE
+    │ │   │   │   │   ├── FN_CALL pending
+020 │ │   │   │   │   ├── FN_CALL close
+    │ │   │   │   │   │   └── ADDR &Socket
+    │ │   │   │   │   │       └── ID sock Socket
+021 │ │   │   │   │   └── RETURN
+    │ │   │   │   │       └── SPEC_VALUE fail Promise<i32>
+    │ │   │   │   │           ├── ATTR
+    │ │   │   │   │           │   ├── COPY String
+    │ │   │   │   │           │   │   └── STRING_VALUE "http: recv pending\n" i8[]
+010 │ │   │   │   │           │   └── PARAM text
+    │ │   │   │   │           │       └── STRUCT String
+010 │ │   │   │   │           └── CASE fail
+    │ │   │   │   │               └── PARAM text
+    │ │   │   │   │                   └── STRUCT String
+022 │ │   │   │   └── CASE
+    │ │   │   │       ├── FN_CALL ok
+    │ │   │   │       │   └── DECLARE r &String
+    │ │   │   │       │       └── REF
+009 │ │   │   │       │           └── STRUCT String
+    │ │   │   │       ├── DECLARE r &String
+    │ │   │   │       │   └── REF
+009 │ │   │   │       │       └── STRUCT String
+023 │ │   │   │       └── ASSIGN String
+    │ │   │   │           ├── ID raw String
+    │ │   │   │           └── COPY r String
+    │ │   │   │               └── ADDR r &String
+    │ │   │   │                   └── ID r String
+025 │ │   │   ├── DECLARE req Request
+    │ │   │   │   └── STRUCT Request
+026 │ │   │   ├── MATCH
+    │ │   │   │   ├── FN_CALL parse Promise<Request>
+    │ │   │   │   │   ├── COPY raw String
+    │ │   │   │   │   │   └── ADDR raw &String
+    │ │   │   │   │   │       └── ID raw String
+    │ │   │   │   │   └── ID sock Socket
+027 │ │   │   │   ├── CASE
+    │ │   │   │   │   ├── FN_CALL fail
+    │ │   │   │   │   │   └── DECLARE e &String
+    │ │   │   │   │   │       └── REF
+010 │ │   │   │   │   │           └── STRUCT String
+    │ │   │   │   │   ├── DECLARE e &String
+    │ │   │   │   │   │   └── REF
+010 │ │   │   │   │   │       └── STRUCT String
+028 │ │   │   │   │   ├── FN_CALL close
+    │ │   │   │   │   │   └── ADDR &Socket
+    │ │   │   │   │   │       └── ID sock Socket
+029 │ │   │   │   │   └── RETURN
+    │ │   │   │   │       └── SPEC_VALUE fail Promise<i32>
+    │ │   │   │   │           ├── ATTR e
+    │ │   │   │   │           │   ├── COPY e String
+    │ │   │   │   │           │   │   └── ADDR e &String
+    │ │   │   │   │           │   │       └── ID e String
+010 │ │   │   │   │           │   └── PARAM text
+    │ │   │   │   │           │       └── STRUCT String
+010 │ │   │   │   │           └── CASE fail
+    │ │   │   │   │               └── PARAM text
+    │ │   │   │   │                   └── STRUCT String
+030 │ │   │   │   ├── CASE
+    │ │   │   │   │   ├── FN_CALL pending
+031 │ │   │   │   │   ├── FN_CALL close
+    │ │   │   │   │   │   └── ADDR &Socket
+    │ │   │   │   │   │       └── ID sock Socket
+032 │ │   │   │   │   └── RETURN
+    │ │   │   │   │       └── SPEC_VALUE fail Promise<i32>
+    │ │   │   │   │           ├── ATTR
+    │ │   │   │   │           │   ├── COPY String
+    │ │   │   │   │           │   │   └── STRING_VALUE "http: parse pending\n" i8[]
+010 │ │   │   │   │           │   └── PARAM text
+    │ │   │   │   │           │       └── STRUCT String
+010 │ │   │   │   │           └── CASE fail
+    │ │   │   │   │               └── PARAM text
+    │ │   │   │   │                   └── STRUCT String
+033 │ │   │   │   └── CASE
+    │ │   │   │       ├── FN_CALL ok
+    │ │   │   │       │   └── DECLARE parsed &Request
+    │ │   │   │       │       └── REF
+009 │ │   │   │       │           └── STRUCT Request
+    │ │   │   │       ├── DECLARE parsed &Request
+    │ │   │   │       │   └── REF
+009 │ │   │   │       │       └── STRUCT Request
+034 │ │   │   │       └── ASSIGN Request
+    │ │   │   │           ├── ID req Request
+    │ │   │   │           └── COPY parsed Request
+    │ │   │   │               └── ADDR parsed &Request
+    │ │   │   │                   └── ID parsed Request
+036 │ │   │   ├── FN_CALL out
+    │ │   │   │   └── FORMAT i8[]
+    │ │   │   │       ├── STRING_VALUE "" i8[]
+    │ │   │   │       ├── FN_CALL operator$ i8[]
+    │ │   │   │       │   └── ADDR &String
+    │ │   │   │       │       └── DOT String
+    │ │   │   │       │           ├── ID req Request
+    │ │   │   │       │           └── ID method
+    │ │   │   │       ├── STRING_VALUE " " i8[]
+    │ │   │   │       ├── FN_CALL operator$ i8[]
+    │ │   │   │       │   └── ADDR &String
+    │ │   │   │       │       └── DOT String
+    │ │   │   │       │           ├── ID req Request
+    │ │   │   │       │           └── ID path
+    │ │   │   │       └── STRING_VALUE "\n" i8[]
+037 │ │   │   ├── ASSIGN i32
+    │ │   │   │   ├── DECLARE at i32
+    │ │   │   │   │   └── INT i32
+    │ │   │   │   └── FN_CALL find i32
+    │ │   │   │       ├── ADDR &Http
+    │ │   │   │       │   └── ID self Http
+    │ │   │   │       ├── COPY String
+    │ │   │   │       │   └── ADDR &String
+    │ │   │   │       │       └── DOT String
+    │ │   │   │       │           ├── ID req Request
+    │ │   │   │       │           └── ID method
+    │ │   │   │       └── COPY String
+    │ │   │   │           └── ADDR &String
+    │ │   │   │               └── DOT String
+    │ │   │   │                   ├── ID req Request
+    │ │   │   │                   └── ID path
+038 │ │   │   ├── IF
+    │ │   │   │   ├── LT bool
+    │ │   │   │   │   ├── ID at i32
+    │ │   │   │   │   └── INT 0 i32
+039 │ │   │   │   ├── ASSIGN Response
+    │ │   │   │   │   ├── DECLARE res Response
+    │ │   │   │   │   │   └── STRUCT Response
+    │ │   │   │   │   └── FN_CALL html Response
+    │ │   │   │   │       ├── ADDR &Response
+    │ │   │   │   │       │   └── FN_CALL status Response
+    │ │   │   │   │       │       └── INT 404 i32
+    │ │   │   │   │       └── COPY String
+    │ │   │   │   │           └── STRING_VALUE "not found\n" i8[]
+040 │ │   │   │   └── RETURN
+    │ │   │   │       └── FN_CALL respond Promise<i32>
+    │ │   │   │           ├── ADDR &Request
+    │ │   │   │           │   └── ID req Request
+    │ │   │   │           └── ADDR &Response
+    │ │   │   │               └── ID res Response
+041 │ │   │   ├── ASSIGN fn(&Request) Response
+    │ │   │   │   ├── DECLARE h fn(&Request) Response
+001 │ │   │   │   │   └── FN_TYPE fn
+    │ │   │   │   │       ├── STRUCT Response
+    │ │   │   │   │       └── REF
+001 │ │   │   │   │           └── STRUCT Request
+    │ │   │   │   └── DOT fn(&Request) Response
+    │ │   │   │       ├── ACCESS Route
+    │ │   │   │       │   └── FN_CALL operator[] &Route
+    │ │   │   │       │       ├── ADDR &Array<Route>
+    │ │   │   │       │       │   └── DOT Array<Route>
+    │ │   │   │       │       │       ├── ID self Http
+    │ │   │   │       │       │       └── ID routes
+    │ │   │   │       │       └── ID at i32
+    │ │   │   │       └── ID h
+042 │ │   │   ├── ASSIGN Response
+    │ │   │   │   ├── DECLARE res Response
+    │ │   │   │   │   └── STRUCT Response
+    │ │   │   │   └── FN_CALL h Response
+041 │ │   │   │       ├── DECLARE h fn(&Request) Response
+001 │ │   │   │       │   └── FN_TYPE fn
+    │ │   │   │       │       ├── STRUCT Response
+    │ │   │   │       │       └── REF
+001 │ │   │   │       │           └── STRUCT Request
+    │ │   │   │       └── ADDR &Request
+    │ │   │   │           └── ID req Request
+043 │ │   │   └── RETURN
+    │ │   │       └── FN_CALL respond Promise<i32>
+    │ │   │           ├── ADDR &Request
+    │ │   │           │   └── ID req Request
+    │ │   │           └── ADDR &Response
+    │ │   │               └── ID res Response
+001 │ │   ├── FN_DEC get
+    │ │   │   ├── PARAM self &Http
+    │ │   │   │   └── REF
+    │ │   │   │       └── STRUCT Http
+    │ │   │   ├── PARAM path String
+    │ │   │   │   └── STRUCT String
+    │ │   │   ├── PARAM h fn(&Request) Response
+    │ │   │   │   └── FN_TYPE fn
+    │ │   │   │       ├── STRUCT Response
+    │ │   │   │       └── REF
+001 │ │   │   │           └── STRUCT Request
+002 │ │   │   └── FN_CALL push
+    │ │   │       ├── ADDR &Array<Route>
+    │ │   │       │   └── DOT Array<Route>
+    │ │   │       │       ├── ID self Http
+    │ │   │       │       └── ID routes
+    │ │   │       └── STRUCT_VALUE Route
+008 │ │   │           ├── STRUCT Route
+    │ │   │           ├── ATTR method
+    │ │   │           │   ├── COPY String
+    │ │   │           │   │   └── STRING_VALUE "GET" i8[]
+004 │ │   │           │   └── DECLARE method String
+    │ │   │           │       └── STRUCT String
+    │ │   │           ├── ATTR path
+    │ │   │           │   ├── COPY path String
+    │ │   │           │   │   └── ADDR path &String
+    │ │   │           │   │       └── ID path String
+005 │ │   │           │   └── DECLARE path String
+    │ │   │           │       └── STRUCT String
+    │ │   │           └── ATTR h
+    │ │   │               ├── ID h fn(&Request) Response
+006 │ │   │               └── DECLARE h fn(&Request) Response
+001 │ │   │                   └── FN_TYPE fn
+    │ │   │                       ├── STRUCT Response
+    │ │   │                       └── REF
+001 │ │   │                           └── STRUCT Request
+004 │ │   ├── FN_DEC post
+    │ │   │   ├── PARAM self &Http
+    │ │   │   │   └── REF
+    │ │   │   │       └── STRUCT Http
+    │ │   │   ├── PARAM path String
+    │ │   │   │   └── STRUCT String
+    │ │   │   ├── PARAM h fn(&Request) Response
+001 │ │   │   │   └── FN_TYPE fn
+    │ │   │   │       ├── STRUCT Response
+    │ │   │   │       └── REF
+001 │ │   │   │           └── STRUCT Request
+005 │ │   │   └── FN_CALL push
+    │ │   │       ├── ADDR &Array<Route>
+    │ │   │       │   └── DOT Array<Route>
+    │ │   │       │       ├── ID self Http
+    │ │   │       │       └── ID routes
+    │ │   │       └── STRUCT_VALUE Route
+008 │ │   │           ├── STRUCT Route
+    │ │   │           ├── ATTR method
+    │ │   │           │   ├── COPY String
+    │ │   │           │   │   └── STRING_VALUE "POST" i8[]
+004 │ │   │           │   └── DECLARE method String
+    │ │   │           │       └── STRUCT String
+    │ │   │           ├── ATTR path
+    │ │   │           │   ├── COPY path String
+    │ │   │           │   │   └── ADDR path &String
+    │ │   │           │   │       └── ID path String
+    │ │   │           │   └── DECLARE path String
+    │ │   │           │       └── STRUCT String
+    │ │   │           └── ATTR h
+    │ │   │               ├── ID h fn(&Request) Response
+006 │ │   │               └── DECLARE h fn(&Request) Response
+001 │ │   │                   └── FN_TYPE fn
+    │ │   │                       ├── STRUCT Response
+    │ │   │                       └── REF
+001 │ │   │                           └── STRUCT Request
+007 │ │   ├── FN_DEC put
+    │ │   │   ├── PARAM self &Http
+    │ │   │   │   └── REF
+    │ │   │   │       └── STRUCT Http
+    │ │   │   ├── PARAM path String
+    │ │   │   │   └── STRUCT String
+    │ │   │   ├── PARAM h fn(&Request) Response
+001 │ │   │   │   └── FN_TYPE fn
+    │ │   │   │       ├── STRUCT Response
+    │ │   │   │       └── REF
+001 │ │   │   │           └── STRUCT Request
+008 │ │   │   └── FN_CALL push
+    │ │   │       ├── ADDR &Array<Route>
+    │ │   │       │   └── DOT Array<Route>
+    │ │   │       │       ├── ID self Http
+    │ │   │       │       └── ID routes
+    │ │   │       └── STRUCT_VALUE Route
+    │ │   │           ├── STRUCT Route
+    │ │   │           ├── ATTR method
+    │ │   │           │   ├── COPY String
+    │ │   │           │   │   └── STRING_VALUE "PUT" i8[]
+004 │ │   │           │   └── DECLARE method String
+    │ │   │           │       └── STRUCT String
+    │ │   │           ├── ATTR path
+    │ │   │           │   ├── COPY path String
+    │ │   │           │   │   └── ADDR path &String
+    │ │   │           │   │       └── ID path String
+005 │ │   │           │   └── DECLARE path String
+    │ │   │           │       └── STRUCT String
+    │ │   │           └── ATTR h
+    │ │   │               ├── ID h fn(&Request) Response
+006 │ │   │               └── DECLARE h fn(&Request) Response
+001 │ │   │                   └── FN_TYPE fn
+    │ │   │                       ├── STRUCT Response
+    │ │   │                       └── REF
+001 │ │   │                           └── STRUCT Request
+010 │ │   ├── FN_DEC delete
+    │ │   │   ├── PARAM self &Http
+    │ │   │   │   └── REF
+    │ │   │   │       └── STRUCT Http
+    │ │   │   ├── PARAM path String
+    │ │   │   │   └── STRUCT String
+    │ │   │   ├── PARAM h fn(&Request) Response
+001 │ │   │   │   └── FN_TYPE fn
+    │ │   │   │       ├── STRUCT Response
+    │ │   │   │       └── REF
+001 │ │   │   │           └── STRUCT Request
+011 │ │   │   └── FN_CALL push
+    │ │   │       ├── ADDR &Array<Route>
+    │ │   │       │   └── DOT Array<Route>
+    │ │   │       │       ├── ID self Http
+    │ │   │       │       └── ID routes
+    │ │   │       └── STRUCT_VALUE Route
+008 │ │   │           ├── STRUCT Route
+    │ │   │           ├── ATTR method
+    │ │   │           │   ├── COPY String
+    │ │   │           │   │   └── STRING_VALUE "DELETE" i8[]
+004 │ │   │           │   └── DECLARE method String
+    │ │   │           │       └── STRUCT String
+    │ │   │           ├── ATTR path
+    │ │   │           │   ├── COPY path String
+    │ │   │           │   │   └── ADDR path &String
+    │ │   │           │   │       └── ID path String
+005 │ │   │           │   └── DECLARE path String
+    │ │   │           │       └── STRUCT String
+    │ │   │           └── ATTR h
+    │ │   │               ├── ID h fn(&Request) Response
+006 │ │   │               └── DECLARE h fn(&Request) Response
+001 │ │   │                   └── FN_TYPE fn
+    │ │   │                       ├── STRUCT Response
+    │ │   │                       └── REF
+001 │ │   │                           └── STRUCT Request
+013 │ │   ├── FN_DEC mount
+    │ │   │   ├── PARAM self &Http
+    │ │   │   │   └── REF
+    │ │   │   │       └── STRUCT Http
+    │ │   │   ├── PARAM other Http
+    │ │   │   │   └── STRUCT Http
+014 │ │   │   ├── ASSIGN i32
+    │ │   │   │   ├── DECLARE i i32
+    │ │   │   │   │   └── INT i32
+    │ │   │   │   └── INT 0 i32
+015 │ │   │   └── LOOP
+    │ │   │       ├── LT bool
+    │ │   │       │   ├── ID i i32
+    │ │   │       │   └── DOT i32
+    │ │   │       │       ├── DOT Array<Route>
+    │ │   │       │       │   ├── ID other Http
+    │ │   │       │       │   └── ID routes
+    │ │   │       │       └── ID size
+016 │ │   │       ├── DECLARE r Route
+    │ │   │       │   └── STRUCT Route
+017 │ │   │       ├── ASSIGN Route
+    │ │   │       │   ├── ID r Route
+    │ │   │       │   └── COPY Route
+    │ │   │       │       └── ADDR &Route
+    │ │   │       │           └── ACCESS Route
+    │ │   │       │               └── FN_CALL operator[] &Route
+    │ │   │       │                   ├── ADDR &Array<Route>
+    │ │   │       │                   │   └── DOT Array<Route>
+    │ │   │       │                   │       ├── ID other Http
+    │ │   │       │                   │       └── ID routes
+    │ │   │       │                   └── ID i i32
+018 │ │   │       ├── FN_CALL push
+    │ │   │       │   ├── ADDR &Array<Route>
+    │ │   │       │   │   └── DOT Array<Route>
+    │ │   │       │   │       ├── ID self Http
+    │ │   │       │   │       └── ID routes
+    │ │   │       │   └── COPY r Route
+    │ │   │       │       └── ADDR r &Route
+    │ │   │       │           └── ID r Route
+019 │ │   │       └── ADD_ASSIGN i32
+    │ │   │           ├── ID i i32
+    │ │   │           └── INT 1 i32
+017 │ │   ├── FN_DEC route_path
+    │ │   │   ├── STRUCT String
+    │ │   │   ├── PARAM self &Http
+    │ │   │   │   └── REF
+    │ │   │   │       └── STRUCT Http
+    │ │   │   ├── PARAM path String
+    │ │   │   │   └── STRUCT String
+018 │ │   │   ├── ASSIGN i32
+    │ │   │   │   ├── DECLARE q i32
+    │ │   │   │   │   └── INT i32
+    │ │   │   │   └── FN_CALL find i32
+    │ │   │   │       ├── ADDR &String
+    │ │   │   │       │   └── ID path String
+    │ │   │   │       └── STRING_VALUE "?" i8[]
+019 │ │   │   ├── IF
+    │ │   │   │   ├── LT bool
+    │ │   │   │   │   ├── ID q i32
+    │ │   │   │   │   └── INT 0 i32
+020 │ │   │   │   └── RETURN
+    │ │   │   │       └── ID path String
+021 │ │   │   └── RETURN
+    │ │   │       └── FN_CALL substr String
+    │ │   │           ├── ADDR &String
+    │ │   │           │   └── ID path String
+    │ │   │           ├── INT 0 i32
+    │ │   │           └── ID q i32
+023 │ │   └── FN_DEC find
+    │ │       ├── INT i32
+    │ │       ├── PARAM self &Http
+    │ │       │   └── REF
+    │ │       │       └── STRUCT Http
+    │ │       ├── PARAM method String
+    │ │       │   └── STRUCT String
+    │ │       ├── PARAM path String
+    │ │       │   └── STRUCT String
+024 │ │       ├── ASSIGN String
+    │ │       │   ├── DECLARE clean String
+    │ │       │   │   └── STRUCT String
+    │ │       │   └── FN_CALL route_path String
+    │ │       │       ├── ADDR &Http
+    │ │       │       │   └── ID self Http
+    │ │       │       └── COPY path String
+    │ │       │           └── ADDR path &String
+    │ │       │               └── ID path String
+025 │ │       ├── ASSIGN i32
+    │ │       │   ├── DECLARE i i32
+    │ │       │   │   └── INT i32
+    │ │       │   └── INT 0 i32
+026 │ │       ├── LOOP
+    │ │       │   ├── LT bool
+    │ │       │   │   ├── ID i i32
+    │ │       │   │   └── DOT i32
+    │ │       │   │       ├── DOT Array<Route>
+    │ │       │   │       │   ├── ID self Http
+    │ │       │   │       │   └── ID routes
+    │ │       │   │       └── ID size
+027 │ │       │   ├── ASSIGN Route
+    │ │       │   │   ├── DECLARE r Route
+    │ │       │   │   │   └── STRUCT Route
+    │ │       │   │   └── COPY Route
+    │ │       │   │       └── ADDR &Route
+    │ │       │   │           └── ACCESS Route
+    │ │       │   │               └── FN_CALL operator[] &Route
+    │ │       │   │                   ├── ADDR &Array<Route>
+    │ │       │   │                   │   └── DOT Array<Route>
+    │ │       │   │                   │       ├── ID self Http
+    │ │       │   │                   │       └── ID routes
+    │ │       │   │                   └── ID i i32
+028 │ │       │   ├── IF
+    │ │       │   │   ├── AND bool
+    │ │       │   │   │   ├── FN_CALL operator== bool
+    │ │       │   │   │   │   ├── DOT String
+    │ │       │   │   │   │   │   ├── ID r Route
+    │ │       │   │   │   │   │   └── ID method
+    │ │       │   │   │   │   ├── ADDR &String
+    │ │       │   │   │   │   │   └── DOT String
+    │ │       │   │   │   │   │       ├── ID r Route
+    │ │       │   │   │   │   │       └── ID method
+    │ │       │   │   │   │   └── ADDR method &String
+    │ │       │   │   │   │       └── ID method String
+    │ │       │   │   │   └── FN_CALL operator== bool
+    │ │       │   │   │       ├── DOT String
+    │ │       │   │   │       │   ├── ID r Route
+    │ │       │   │   │       │   └── ID path
+    │ │       │   │   │       ├── ADDR &String
+    │ │       │   │   │       │   └── DOT String
+    │ │       │   │   │       │       ├── ID r Route
+    │ │       │   │   │       │       └── ID path
+    │ │       │   │   │       └── ADDR clean &String
+    │ │       │   │   │           └── ID clean String
+029 │ │       │   │   └── RETURN
+    │ │       │   │       └── ID i i32
+030 │ │       │   └── ADD_ASSIGN i32
+    │ │       │       ├── ID i i32
+    │ │       │       └── INT 1 i32
+031 │ │       └── RETURN
+    │ │           └── INT -1 i32
+033 │ ├── FN_DEC operator=
+    │ │   ├── PARAM left &Http
+    │ │   │   └── REF
+033 │ │   │       └── STRUCT Http
+    │ │   ├── PARAM right &Http
+    │ │   │   └── REF
+033 │ │   │       └── STRUCT Http
+034 │ │   ├── ASSIGN Array<Route>
+    │ │   │   ├── DOT Array<Route>
+    │ │   │   │   ├── ID left Http
+    │ │   │   │   └── ID routes
+    │ │   │   └── COPY Array<Route>
+    │ │   │       └── ADDR &Array<Route>
+    │ │   │           └── DOT Array<Route>
+    │ │   │               ├── ID right Http
+    │ │   │               └── ID routes
+035 │ │   ├── ASSIGN Server
+    │ │   │   ├── DOT Server
+    │ │   │   │   ├── ID left Http
+    │ │   │   │   └── ID server
+    │ │   │   └── COPY Server
+    │ │   │       └── ADDR &Server
+    │ │   │           └── DOT Server
+    │ │   │               ├── ID right Http
+    │ │   │               └── ID server
+036 │ │   └── ASSIGN bool
+    │ │       ├── DOT bool
+    │ │       │   ├── ID left Http
+    │ │       │   └── ID ready
+    │ │       └── DOT bool
+    │ │           ├── ID right Http
+    │ │           └── ID ready
+038 │ ├── FN_DEC operator=
+    │ │   ├── PARAM left &Route
+    │ │   │   └── REF
+038 │ │   │       └── STRUCT Route
+    │ │   ├── PARAM right &Route
+    │ │   │   └── REF
+038 │ │   │       └── STRUCT Route
+039 │ │   ├── ASSIGN String
+    │ │   │   ├── DOT String
+    │ │   │   │   ├── ID left Route
+    │ │   │   │   └── ID method
+    │ │   │   └── COPY String
+    │ │   │       └── ADDR &String
+    │ │   │           └── DOT String
+    │ │   │               ├── ID right Route
+    │ │   │               └── ID method
+040 │ │   ├── ASSIGN String
+    │ │   │   ├── DOT String
+    │ │   │   │   ├── ID left Route
+    │ │   │   │   └── ID path
+    │ │   │   └── COPY String
+    │ │   │       └── ADDR &String
+    │ │   │           └── DOT String
+    │ │   │               ├── ID right Route
+    │ │   │               └── ID path
+041 │ │   └── ASSIGN fn(&Request) Response
+    │ │       ├── DOT fn(&Request) Response
+    │ │       │   ├── ID left Route
+    │ │       │   └── ID h
+    │ │       └── DOT fn(&Request) Response
+    │ │           ├── ID right Route
+    │ │           └── ID h
+043 │ ├── FN_DEC operator=
+    │ │   ├── PARAM left &Server
+    │ │   │   └── REF
+043 │ │   │       └── STRUCT Server
+    │ │   ├── PARAM right &Server
+    │ │   │   └── REF
+043 │ │   │       └── STRUCT Server
+044 │ │   ├── ASSIGN Socket
+    │ │   │   ├── DOT Socket
+    │ │   │   │   ├── ID left Server
+    │ │   │   │   └── ID socket
+    │ │   │   └── DOT Socket
+    │ │   │       ├── ID right Server
+    │ │   │       └── ID socket
+045 │ │   └── ASSIGN Address
+    │ │       ├── DOT Address
+    │ │       │   ├── ID left Server
+    │ │       │   └── ID address
+    │ │       └── DOT Address
+    │ │           ├── ID right Server
+    │ │           └── ID address
+004 │ ├── FN_DEC main
+    │ │   ├── INT i32
+006 │ │   ├── ASSIGN String
+    │ │   │   ├── DECLARE html String
+    │ │   │   │   └── STRUCT String
+    │ │   │   └── COPY String
+    │ │   │       └── STRING_VALUE "text/html; charset=utf-8" i8[]
+007 │ │   ├── ASSIGN String
+    │ │   │   ├── DECLARE text String
+    │ │   │   │   └── STRUCT String
+    │ │   │   └── COPY String
+    │ │   │       └── STRING_VALUE "text/plain; charset=utf-8" i8[]
+008 │ │   ├── ASSIGN String
+    │ │   │   ├── DECLARE json String
+    │ │   │   │   └── STRUCT String
+    │ │   │   └── COPY String
+    │ │   │       └── STRING_VALUE "application/json; charset=utf-8" i8[]
+005 │ │   ├── DECLARE app Http
+    │ │   │   └── STRUCT Http
+006 │ │   ├── FN_CALL get
+    │ │   │   ├── ADDR &Http
+    │ │   │   │   └── ID app Http
+    │ │   │   ├── COPY String
+    │ │   │   │   └── STRING_VALUE "/" i8[]
+    │ │   │   └── FN_DEC handler fn(&Request) Response
+    │ │   │       ├── STRUCT Response
+    │ │   │       ├── PARAM req &Request
+    │ │   │       │   └── REF
+006 │ │   │       │       └── STRUCT Request
+007 │ │   │       └── RETURN
+    │ │   │           └── FN_CALL html Response
+    │ │   │               ├── ADDR &Response
+    │ │   │               │   └── FN_CALL status Response
+    │ │   │               │       └── INT 200 i32
+    │ │   │               └── COPY String
+    │ │   │                   └── STRING_VALUE "<h1>ura</h1>" i8[]
+008 │ │   ├── FN_CALL get
+    │ │   │   ├── ADDR &Http
+    │ │   │   │   └── ID app Http
+    │ │   │   ├── COPY String
+    │ │   │   │   └── STRING_VALUE "/health" i8[]
+    │ │   │   └── FN_DEC handler fn(&Request) Response
+    │ │   │       ├── STRUCT Response
+    │ │   │       ├── PARAM req &Request
+    │ │   │       │   └── REF
+008 │ │   │       │       └── STRUCT Request
+009 │ │   │       └── RETURN
+    │ │   │           └── FN_CALL text Response
+    │ │   │               ├── ADDR &Response
+    │ │   │               │   └── FN_CALL status Response
+    │ │   │               │       └── INT 200 i32
+    │ │   │               └── COPY String
+    │ │   │                   └── STRING_VALUE "ok" i8[]
+010 │ │   ├── MATCH
+    │ │   │   ├── FN_CALL listen Promise<i32>
+    │ │   │   │   ├── ADDR &Http
+    │ │   │   │   │   └── ID app Http
+    │ │   │   │   └── INT 8080 i32
+011 │ │   │   ├── CASE
+    │ │   │   │   ├── FN_CALL fail
+    │ │   │   │   │   └── DECLARE e &String
+    │ │   │   │   │       └── REF
+010 │ │   │   │   │           └── STRUCT String
+    │ │   │   │   ├── DECLARE e &String
+    │ │   │   │   │   └── REF
+010 │ │   │   │   │       └── STRUCT String
+012 │ │   │   │   ├── FN_CALL err
+    │ │   │   │   │   └── FN_CALL chars i8[]
+    │ │   │   │   │       └── ADDR &String
+    │ │   │   │   │           └── ID e String
+013 │ │   │   │   └── RETURN
+    │ │   │   │       └── INT 1 i32
+014 │ │   │   └── CASE
+    │ │   │       ├── FN_CALL ok
+    │ │   │       │   └── DECLARE _ &i32
+    │ │   │       │       └── REF
+009 │ │   │       │           └── INT i32
+    │ │   │       └── DECLARE _ &i32
+    │ │   │           └── REF
+009 │ │   │               └── INT i32
+015 │ │   └── RETURN
+    │ │       └── INT 0 i32

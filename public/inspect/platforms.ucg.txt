@@ -1,0 +1,12 @@
+UCG   main.ura
+0804 │ fn main() i32:
+1041 │     t10 = load ura.argc
+1042 │     os.argc = t10
+1043 │     t11 = call os.args()
+1044 │     os.argv = t11
+1045 │     t12 = array "linux\n"
+1046 │     call io.out(t12)
+1047 │     t13 = ref os.argv
+1048 │     call operator.clean(t13)
+1049 │     return 0 i32
+1050 │ end

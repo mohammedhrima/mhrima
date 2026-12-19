@@ -1,0 +1,17 @@
+AST   main.ura
+003 │ ├── FN_DEC main
+    │ │   ├── INT i32
+004 │ │   ├── FOR
+    │ │   │   ├── ADDR create &Range
+    │ │   │   │   └── FN_CALL create Range
+    │ │   │   │       ├── INT 1 i32
+    │ │   │   │       └── INT 5 i32
+    │ │   │   ├── DECLARE i i32
+025 │ │   │   │   └── INT i32
+005 │ │   │   └── FN_CALL out
+    │ │   │       └── FORMAT i8[]
+    │ │   │           ├── STRING_VALUE "slot " i8[]
+    │ │   │           ├── ID i i32
+    │ │   │           └── STRING_VALUE "\n" i8[]
+006 │ │   └── RETURN
+    │ │       └── INT 0 i32

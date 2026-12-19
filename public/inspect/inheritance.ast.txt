@@ -1,0 +1,81 @@
+AST   main.ura
+003 │ ├── STRUCT Box
+004 │ │   ├── DECLARE w i32
+    │ │   │   └── INT i32
+005 │ │   ├── DECLARE h i32
+    │ │   │   └── INT i32
+007 │ │   └── FN_DEC area
+    │ │       ├── INT i32
+    │ │       ├── PARAM self &Box
+    │ │       │   └── REF
+    │ │       │       └── STRUCT Box
+008 │ │       └── RETURN
+    │ │           └── MUL i32
+    │ │               ├── DOT i32
+    │ │               │   ├── ID self Box
+    │ │               │   └── ID w
+    │ │               └── DOT i32
+    │ │                   ├── ID self Box
+    │ │                   └── ID h
+010 │ ├── STRUCT Label
+004 │ │   ├── DECLARE w i32
+    │ │   │   └── INT i32
+005 │ │   ├── DECLARE h i32
+    │ │   │   └── INT i32
+007 │ │   ├── FN_DEC area
+    │ │   │   ├── INT i32
+    │ │   │   ├── PARAM self &Label
+    │ │   │   │   └── REF
+    │ │   │   │       └── STRUCT Label
+008 │ │   │   └── RETURN
+    │ │   │       └── MUL i32
+    │ │   │           ├── DOT i32
+    │ │   │           │   ├── ID self Label
+    │ │   │           │   └── ID w
+    │ │   │           └── DOT i32
+    │ │   │               ├── ID self Label
+    │ │   │               └── ID h
+011 │ │   ├── DECLARE title String
+    │ │   │   └── STRUCT String
+013 │ │   └── FN_DEC show
+    │ │       ├── PARAM self &Label
+    │ │       │   └── REF
+    │ │       │       └── STRUCT Label
+014 │ │       └── FN_CALL out
+    │ │           └── FORMAT i8[]
+    │ │               ├── STRING_VALUE "" i8[]
+    │ │               ├── FN_CALL operator$ i8[]
+    │ │               │   └── ADDR &String
+    │ │               │       └── DOT String
+    │ │               │           ├── ID self Label
+    │ │               │           └── ID title
+    │ │               ├── STRING_VALUE ": " i8[]
+    │ │               ├── FN_CALL area i32
+    │ │               │   └── ADDR &Label
+    │ │               │       └── ID self Label
+    │ │               └── STRING_VALUE "\n" i8[]
+016 │ ├── FN_DEC main
+    │ │   ├── INT i32
+017 │ │   ├── DECLARE b Label
+    │ │   │   └── STRUCT Label
+018 │ │   ├── ASSIGN i32
+    │ │   │   ├── DOT i32
+    │ │   │   │   ├── ID b Label
+    │ │   │   │   └── ID w
+    │ │   │   └── INT 4 i32
+019 │ │   ├── ASSIGN i32
+    │ │   │   ├── DOT i32
+    │ │   │   │   ├── ID b Label
+    │ │   │   │   └── ID h
+    │ │   │   └── INT 5 i32
+020 │ │   ├── ASSIGN String
+    │ │   │   ├── DOT String
+    │ │   │   │   ├── ID b Label
+    │ │   │   │   └── ID title
+    │ │   │   └── COPY String
+    │ │   │       └── STRING_VALUE "panel" i8[]
+021 │ │   ├── FN_CALL show
+    │ │   │   └── ADDR &Label
+    │ │   │       └── ID b Label
+022 │ │   └── RETURN
+    │ │       └── INT 0 i32

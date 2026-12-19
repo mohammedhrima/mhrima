@@ -1,0 +1,65 @@
+UCG   main.ura
+0808 │ fn report(a Age) void:
+0809 │     t0 = attr a, 0 i32
+0810 │     t1 = load t0
+0811 │     if:
+0812 │         t2 = eq t1, 0 i32
+0813 │     then t2:
+0814 │         t3 = attr a, 1 i32
+0815 │         t4 = cast t3 to &Age.ok
+0816 │         declare years &i32
+0817 │         t5 = attr t4, 0 i32
+0818 │         years = t5
+0819 │         t6 = array "age "
+0820 │         t7 = load years
+0821 │         t8 = load t7
+0822 │         t9 = array "\n"
+0823 │         t10 = format "%s%d%s", t6, t8, t9
+0824 │         call io.out(t10)
+0825 │         free t10
+0826 │     elif:
+0827 │         t11 = eq t1, 1 i32
+0828 │     then t11:
+0829 │         t12 = array "rejected\n"
+0830 │         call io.out(t12)
+0831 │     elif:
+0832 │         t13 = eq t1, 2 i32
+0833 │     then t13:
+0834 │         t14 = array "missing\n"
+0835 │         call io.out(t14)
+0836 │     end
+0837 │     return
+0838 │ end
+
+0839 │ fn main() i32:
+1076 │     t10 = load ura.argc
+1077 │     os.argc = t10
+1078 │     t11 = call os.args()
+1079 │     os.argv = t11
+1080 │     declare attr Age
+1081 │     t12 = attr attr, 0 i32
+1082 │     t12 = 0 i32
+1083 │     t13 = attr attr, 1 i32
+1084 │     t14 = cast t13 to &Age.ok
+1085 │     t15 = attr t14, 0 i32
+1086 │     t15 = 21 i32
+1087 │     t16 = load attr
+1088 │     call report(t16)
+1089 │     declare attr Age
+1090 │     t17 = attr attr, 0 i32
+1091 │     t17 = 1 i32
+1092 │     t18 = attr attr, 1 i32
+1093 │     t19 = cast t18 to &Age.too_old
+1094 │     t20 = load attr
+1095 │     call report(t20)
+1096 │     declare attr Age
+1097 │     t21 = attr attr, 0 i32
+1098 │     t21 = 2 i32
+1099 │     t22 = attr attr, 1 i32
+1100 │     t23 = cast t22 to &Age.none
+1101 │     t24 = load attr
+1102 │     call report(t24)
+1103 │     t25 = ref os.argv
+1104 │     call operator.clean(t25)
+1105 │     return 0 i32
+1106 │ end

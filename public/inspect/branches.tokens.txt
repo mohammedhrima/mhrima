@@ -1,0 +1,33 @@
+TOKENS   main.ura
+001 │ USE      
+    │ STRING_VALUE "@/core"
+003 │ FN_DEC   
+    │ ID        main
+    │ LPARENT  
+    │ RPARENT  
+    │ INT       i32
+    │ DOTS     
+004 │ ID        ready
+    │ INT       u1
+    │ ASSIGN   
+    │ INT       1
+005 │ IF       
+    │ ID        ready
+    │ DOTS     
+006 │ ID        io
+    │ DOUBLE_DOTS
+    │ ID        out
+    │ LPARENT  
+    │ STRING_VALUE "open\n"
+    │ RPARENT  
+007 │ ELSE     
+    │ DOTS     
+008 │ ID        io
+    │ DOUBLE_DOTS
+    │ ID        out
+    │ LPARENT  
+    │ STRING_VALUE "closed\n"
+    │ RPARENT  
+009 │ RETURN   
+    │ INT       0
+010 │ LAST

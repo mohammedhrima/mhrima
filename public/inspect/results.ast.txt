@@ -1,0 +1,52 @@
+AST   main.ura
+003 │ ├── SPEC Age
+004 │ │   ├── CASE ok
+    │ │   │   └── PARAM years
+    │ │   │       └── INT i32
+005 │ │   ├── CASE too_old
+006 │ │   └── CASE none
+008 │ ├── FN_DEC report
+    │ │   ├── PARAM a Age
+    │ │   │   └── SPEC Age
+009 │ │   └── MATCH
+    │ │       ├── ID a Age
+010 │ │       ├── CASE
+    │ │       │   ├── FN_CALL ok
+    │ │       │   │   └── DECLARE years &i32
+    │ │       │   │       └── REF
+004 │ │       │   │           └── INT i32
+    │ │       │   ├── DECLARE years &i32
+    │ │       │   │   └── REF
+004 │ │       │   │       └── INT i32
+011 │ │       │   └── FN_CALL out
+    │ │       │       └── FORMAT i8[]
+    │ │       │           ├── STRING_VALUE "age " i8[]
+    │ │       │           ├── ID years i32
+    │ │       │           └── STRING_VALUE "\n" i8[]
+012 │ │       ├── CASE
+    │ │       │   ├── FN_CALL too_old
+013 │ │       │   └── FN_CALL out
+    │ │       │       └── STRING_VALUE "rejected\n" i8[]
+014 │ │       └── CASE
+    │ │           ├── FN_CALL none
+015 │ │           └── FN_CALL out
+    │ │               └── STRING_VALUE "missing\n" i8[]
+017 │ ├── FN_DEC main
+    │ │   ├── INT i32
+018 │ │   ├── FN_CALL report
+    │ │   │   └── SPEC_VALUE ok Age
+    │ │   │       ├── ATTR
+    │ │   │       │   ├── INT 21 i32
+004 │ │   │       │   └── PARAM years
+    │ │   │       │       └── INT i32
+004 │ │   │       └── CASE ok
+    │ │   │           └── PARAM years
+    │ │   │               └── INT i32
+019 │ │   ├── FN_CALL report
+    │ │   │   └── SPEC_VALUE too_old Age
+005 │ │   │       └── CASE too_old
+020 │ │   ├── FN_CALL report
+    │ │   │   └── SPEC_VALUE none Age
+006 │ │   │       └── CASE none
+021 │ │   └── RETURN
+    │ │       └── INT 0 i32

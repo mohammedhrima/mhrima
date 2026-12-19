@@ -1,0 +1,51 @@
+AST   main.ura
+003 │ ├── STRUCT User
+004 │ │   ├── DECLARE name String
+    │ │   │   └── STRUCT String
+005 │ │   └── DECLARE score i32
+    │ │       └── INT i32
+007 │ ├── FN_DEC bump
+    │ │   ├── PARAM u &User
+    │ │   │   └── REF
+007 │ │   │       └── STRUCT User
+    │ │   ├── PARAM add i32
+    │ │   │   └── INT i32
+008 │ │   └── ADD_ASSIGN i32
+    │ │       ├── DOT i32
+    │ │       │   ├── ID u User
+    │ │       │   └── ID score
+    │ │       └── ID add i32
+010 │ ├── FN_DEC main
+    │ │   ├── INT i32
+011 │ │   ├── DECLARE u User
+    │ │   │   └── STRUCT User
+012 │ │   ├── ASSIGN String
+    │ │   │   ├── DOT String
+    │ │   │   │   ├── ID u User
+    │ │   │   │   └── ID name
+    │ │   │   └── COPY String
+    │ │   │       └── STRING_VALUE "ada" i8[]
+013 │ │   ├── ASSIGN i32
+    │ │   │   ├── DOT i32
+    │ │   │   │   ├── ID u User
+    │ │   │   │   └── ID score
+    │ │   │   └── INT 40 i32
+014 │ │   ├── FN_CALL bump
+    │ │   │   ├── ADDR &User
+    │ │   │   │   └── ID u User
+    │ │   │   └── INT 2 i32
+015 │ │   ├── FN_CALL out
+    │ │   │   └── FORMAT i8[]
+    │ │   │       ├── STRING_VALUE "" i8[]
+    │ │   │       ├── FN_CALL operator$ i8[]
+    │ │   │       │   └── ADDR &String
+    │ │   │       │       └── DOT String
+    │ │   │       │           ├── ID u User
+    │ │   │       │           └── ID name
+    │ │   │       ├── STRING_VALUE ": " i8[]
+    │ │   │       ├── DOT i32
+    │ │   │       │   ├── ID u User
+    │ │   │       │   └── ID score
+    │ │   │       └── STRING_VALUE "\n" i8[]
+016 │ │   └── RETURN
+    │ │       └── INT 0 i32

@@ -1,0 +1,27 @@
+AST   main.ura
+003 │ ├── FN_DEC main
+    │ │   ├── INT i32
+004 │ │   ├── ASSIGN i32
+    │ │   │   ├── DECLARE workers i32
+    │ │   │   │   └── INT i32
+    │ │   │   └── INT 10 i32
+005 │ │   ├── ASSIGN i32
+    │ │   │   ├── DECLARE wage i32
+    │ │   │   │   └── INT i32
+    │ │   │   └── INT 100 i32
+006 │ │   ├── ASSIGN i32
+    │ │   │   ├── DECLARE total i32
+    │ │   │   │   └── INT i32
+    │ │   │   └── MUL i32
+    │ │   │       ├── ID workers i32
+    │ │   │       └── ID wage i32
+007 │ │   ├── ADD_ASSIGN i32
+    │ │   │   ├── ID total i32
+    │ │   │   └── INT 50 i32
+008 │ │   ├── FN_CALL out
+    │ │   │   └── FORMAT i8[]
+    │ │   │       ├── STRING_VALUE "payroll: " i8[]
+    │ │   │       ├── ID total i32
+    │ │   │       └── STRING_VALUE "\n" i8[]
+009 │ │   └── RETURN
+    │ │       └── INT 0 i32

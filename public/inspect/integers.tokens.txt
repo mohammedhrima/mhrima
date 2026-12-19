@@ -1,0 +1,42 @@
+TOKENS   main.ura
+001 │ USE      
+    │ STRING_VALUE "@/core"
+003 │ FN_DEC   
+    │ ID        main
+    │ LPARENT  
+    │ RPARENT  
+    │ INT       i32
+    │ DOTS     
+004 │ ID        workers
+    │ INT       i32
+    │ ASSIGN   
+    │ INT       10
+005 │ ID        wage
+    │ INT       i32
+    │ ASSIGN   
+    │ INT       100
+006 │ ID        total
+    │ INT       i32
+    │ ASSIGN   
+    │ ID        workers
+    │ MUL      
+    │ ID        wage
+007 │ ID        total
+    │ ADD_ASSIGN
+    │ INT       50
+008 │ ID        io
+    │ DOUBLE_DOTS
+    │ ID        out
+    │ LPARENT  
+    │ FORMAT   
+    │ LPARENT  
+    │ STRING_VALUE "payroll: "
+    │ COMA     
+    │ ID        total
+    │ COMA     
+    │ STRING_VALUE "\n"
+    │ RPARENT  
+    │ RPARENT  
+009 │ RETURN   
+    │ INT       0
+010 │ LAST

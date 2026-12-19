@@ -1,0 +1,15 @@
+UCG   main.ura
+0853 │ fn main() i32:
+1094 │     declare city String
+1095 │     t12 = array "Osaka"
+1096 │     declare copy String
+1101 │     declare line String
+1102 │     t15 = array "next: "
+1104 │     declare create.value String
+1113 │     t22 = array ""
+1116 │     t25 = array "\n"
+1118 │     call io.out(t26)
+1120 │     t27 = array "chars: "
+1123 │     t30 = array "\n"
+1125 │     call io.out(t31)
+1135 │     return 0 i32
