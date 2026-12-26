@@ -4,17 +4,17 @@
   "description": "Mohammed Hrima's personal portfolio showcasing software engineering projects and experience",
   "author": "Mohammed Hrima",
   "private": true,
-  "homepage": "https://mohammedhrima.github.io",
+  "homepage": "https://mohammedhrima.github.io/mhrima/",
   "repository": {
     "type": "git",
     "url": "https://github.com/mohammedhrima/mhrima.git"
   },
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && cp dist/index.html dist/404.html && cp public/.nojekyll dist/.nojekyll",
     "preview": "vite preview",
     "lint": "eslint . --ext js,jsx",
-    "deploy": "vite build && cp dist/index.html dist/404.html && touch dist/.nojekyll && gh-pages -d dist --dotfiles",
+    "deploy": "npm run build && gh-pages -d dist --dotfiles",
     "clean": "rm -rf dist node_modules/.cache"
   },
   "dependencies": {

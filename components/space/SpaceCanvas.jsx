@@ -85,12 +85,13 @@ export default function SpaceCanvas({ hero = false, dim = false }) {
     const placeLogo = () => {
       const w = el.clientWidth || innerWidth;
       const narrow = w < 900;
-      logoBaseY = hero ? (narrow ? 0.55 : 0.3) : 0;
-      group.position.set(hero ? (narrow ? 1.05 : 2.3) : 0, logoBaseY, 0);
-      if (logo) logo.scale.setScalar(hero && narrow ? 0.48 : 1);
+      logoBaseY = hero ? (narrow ? -1.6 : 0.15) : 0;
+      group.position.set(hero ? (narrow ? 1.6 : 3.15) : 0, logoBaseY, 0);
+      if (logo) logo.scale.setScalar(hero ? (narrow ? 0.34 : 0.78) : 1);
+      if (logo) logo.visible = !(hero && narrow);
     };
     if (hero) {
-      loader.load("/ura-logo.png?v=3", (tex) => {
+      loader.load(`${import.meta.env.BASE_URL}ura-logo.png?v=3`, (tex) => {
         tex.colorSpace = THREE.SRGBColorSpace;
         tex.premultiplyAlpha = false;
         tex.needsUpdate = true;

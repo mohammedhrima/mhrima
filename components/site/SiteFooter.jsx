@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import content from "@/data/content.json";
+import { site } from "@/src/config/site";
 
 export default function SiteFooter() {
   return (
@@ -21,13 +21,14 @@ export default function SiteFooter() {
         }}
       >
         <p style={{ margin: 0, color: "var(--muted)", fontSize: "0.9rem" }}>
-          © {new Date().getFullYear()} {content.personal.name}
+          © {new Date().getFullYear()} {site.name}
         </p>
-        <div style={{ display: "flex", gap: "1rem", fontSize: "0.9rem" }}>
-          <Link className="ds-link" to="/ura">Ura</Link>
-          <a className="ds-link" href="https://github.com/uranest/ura">Source</a>
+        <nav aria-label="Footer" style={{ display: "flex", gap: "1rem", fontSize: "0.9rem", flexWrap: "wrap" }}>
+          <Link className="ds-link" to="/resume">Resume</Link>
+          <a className="ds-link" href={site.github} rel="noopener noreferrer" target="_blank">GitHub</a>
+          <a className="ds-link" href={site.uranest} rel="noopener noreferrer" target="_blank">Uranest</a>
           <Link className="ds-link" to="/contact">Contact</Link>
-        </div>
+        </nav>
       </div>
     </footer>
   );

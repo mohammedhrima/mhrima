@@ -1,50 +1,45 @@
 {
   "personal": {
-    "name": "Hrima Mohammed",
+    "name": "Mohammed Hrima",
     "title": "Software Engineer",
     "subtitles": [
-      "Full-Stack Developer",
-      "Systems Programmer",
+      "Full Stack Developer",
       "Compiler Engineer",
-      "Low-Latency Specialist"
+      "Systems Programmer"
     ],
     "email": "mohammed.hrima1998@gmail.com",
-    "phone": "+212 657 80 48 24",
-    "website": "mhrima.me",
+    "phone": "+212 783 52 58 80",
+    "website": "https://mohammedhrima.github.io/mhrima/",
     "linkedin": "https://www.linkedin.com/in/mohammedhrima/",
     "github": "https://github.com/mohammedhrima",
-    "location": "Marrakesh-Safi, Morocco",
-    "currentRole": "Software Engineer at Yakeey",
-    "summary": "Full stack engineer specializing in performance-critical code and architecting scalable web applications. My focus is on reliability and efficiency — skills I developed from a unique foundation. While I transitioned from Mechanical and CNC Engineering to IT, my background instilled a deep commitment to precision, robust architecture, and process optimization principles I now apply directly to maximizing code quality and application reliability.",
-    "shortBio": "I build things from the ground up. A compiled language, a frontend framework, a 3D raytracer, and production systems for real banks. From LLVM backends to Next.js UIs — I love understanding how every layer works."
+    "uranest": "https://github.com/uranest",
+    "x": "https://x.com/MohammedHrima",
+    "location": "Morocco",
+    "currentRole": "Full Stack Software Engineer, Freelance",
+    "summary": "Full stack software engineer and compiler author. I build production web products and I created Ura, a statically typed compiled language with an LLVM backend, plus the UraJS frontend framework.",
+    "shortBio": "I build software from the language runtime up to the product UI. That includes Ura, UraJS, and client applications that ship to real users."
   },
   "stats": [
     {
+      "value": "970",
+      "label": "Ura compiler commits",
+      "detail": "first commit December 2023, three years of work"
+    },
+    {
+      "value": "45",
+      "label": "GitHub stars on UraJS",
+      "detail": "zero dependency TypeScript frontend framework"
+    },
+    {
       "value": "30%",
-      "label": "Latency reduction",
-      "detail": "at GoQuant, C++ multithreaded trading system"
+      "label": "Lower order latency",
+      "detail": "multithreaded C++ trading work at GoQuant"
     },
     {
-      "value": "15%",
-      "label": "Reliability improvement",
-      "detail": "banking platforms at Yakeey"
-    },
-    {
-      "value": "20%",
-      "label": "Processing time saved",
-      "detail": "CIH Bank client onboarding workflows"
-    },
-    {
-      "value": "20+",
-      "label": "Projects built",
-      "detail": "from compilers to full-stack apps"
+      "value": "Level 17",
+      "label": "1337, 42 Network",
+      "detail": "computer science at Mohammed VI Polytechnic University"
     }
-  ],
-  "techBadges": [
-    "C++", "C", "LLVM", "Rust-inspired memory model",
-    "React", "Next.js", "TypeScript",
-    "Spring Boot", "Node.js", "Python",
-    "Docker", "PostgreSQL", "WebSocket"
   ],
   "languages": [
     { "name": "Arabic", "level": "Native" },
@@ -55,22 +50,5 @@
     "APQP",
     "CAD Design",
     "Microsoft Project"
-  ],
-  "interests": [
-    "Understanding the inner workings of technologies",
-    "Reading novels",
-    "Calisthenics & Fitness",
-    "Photography"
-  ],
-  "terminalLines": [
-    "$ git clone github.com/mohammedhrima/ura-lang",
-    "$ source config.sh && build",
-    "✓ Ura compiler built successfully",
-    "$ echo 'main(): printf(\"Hello, World!\")' > hello.ura",
-    "$ ura hello.ura",
-    "  Tokenizing → Parsing → IR Gen → LLVM",
-    "  Optimizing with -O2...",
-    "✓ Hello, World!",
-    "$ _"
   ]
 }

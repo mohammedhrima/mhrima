@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Mohammed Hrima Resume</title>
+    <style>
+      @page { size: A4; margin: 14mm 15mm; }
+      * { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        padding: 0;
+        color: #1b2130;
+        font-family: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;
+        font-size: 10.4pt;
+        line-height: 1.38;
+      }
+      h1 { margin: 0; font-size: 20.5pt; letter-spacing: -0.03em; }
+      .role { margin: 2px 0 7px; font-weight: 650; color: #243044; }
+      .contact { margin: 0 0 10px; font-size: 9.6pt; }
+      .contact a { color: #1b2130; text-decoration: none; }
+      h2 {
+        margin: 11px 0 5px;
+        font-size: 9pt;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #1d4fad;
+        border-bottom: 1px solid #d5dbe6;
+        padding-bottom: 2px;
+      }
+      h3 { margin: 0; font-size: 10.6pt; }
+      .row { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+      .row span:last-child { white-space: nowrap; flex-shrink: 0; }
+      .org { margin: 1px 0 3px; color: #334155; }
+      ul { margin: 2px 0 8px 16px; padding: 0; }
+      li { margin: 1px 0; }
+      p { margin: 0 0 6px; }
+      .skill { margin: 0 0 2px; }
+      a { color: inherit; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Mohammed Hrima</h1>
+      <p class="role">Software Engineer</p>
+      <p class="contact">
+        mohammed.hrima1998@gmail.com
+        · +212 783 52 58 80
+        · <a href="https://github.com/mohammedhrima">github.com/mohammedhrima</a>
+        · <a href="https://github.com/uranest">github.com/uranest</a>
+      </p>
+    </header>
+
+    <h2>Summary</h2>
+    <p>
+      Full stack software engineer and compiler author. I build production web products from spec to release, and I created Ura, a statically typed compiled language with an LLVM backend, plus the UraJS frontend framework.
+    </p>
+
+    <h2>Experience</h2>
+
+    <div class="row"><h3>Full Stack Software Engineer, Freelance</h3><span>Jan 2026 to Present</span></div>
+    <p class="org">Sole engineer from spec to production. Alongside Yakeey from January 2026, full time since August 2026.</p>
+    <ul>
+      <li>Built PharmaGest with a Ura backend, UraJS frontend, and PostgreSQL. French and Spanish pharmacy analytics, 4 user roles, and granular per feature permissions.</li>
+      <li>Wrote 131 Playwright end to end tests that check every displayed figure against independent calculations on 100,000 generated sales.</li>
+      <li>Shipped zero downtime Docker releases on DigitalOcean.</li>
+      <li>Built Pharmaflow, an online parapharmacy with 12,000+ products and automated photo enrichment.</li>
+      <li>Built myseolocal, a Google Maps local ranking tracker with weekly scans, and a three.js 3D room designer.</li>
+    </ul>
+
+    <div class="row"><h3>Software Developer, Yakeey</h3><span>Jun 2025 to Aug 2026</span></div>
+    <p class="org">Web and mobile home financing apps with React, Next.js, TypeScript, Tailwind CSS, Flutter, and Spring Boot.</p>
+    <ul>
+      <li>Shipped the Financer mon projet flow on yakeey.com and contributed to the shared Yakeey UI component library.</li>
+      <li>Built CIH Bank agent dashboards, the Cockpit Front document review portal, and the Flutter loan module.</li>
+    </ul>
+
+    <div class="row"><h3>Frontend Developer, The FORGE</h3><span>Mar 2025 to Jun 2025</span></div>
+    <ul>
+      <li>Built the React 19, TypeScript, Tailwind CSS, and Framer Motion interface for Mizuva, with live pH, turbidity, flow, and maintenance status.</li>
+    </ul>
+
+    <div class="row"><h3>Backend Developer, GoQuant</h3><span>Jan 2025 to Mar 2025</span></div>
+    <ul>
+      <li>Implemented multithreaded C++ trading algorithms that reduced order execution latency by 30% and improved concurrency and stability under load.</li>
+      <li>Wrote Bash stress scripts that flooded the trading engine with simulated client orders to validate peak throughput behavior.</li>
+    </ul>
+
+    <div class="row"><h3>Software Developer, Freelance</h3><span>Feb 2022 to Oct 2022</span></div>
+    <ul>
+      <li>Built a Python (Eel) and JavaScript desktop communication tool for shift teams, plus a web learning platform for individual and group tutoring sessions.</li>
+    </ul>
+
+    <div class="row"><h3>Manufacturing and CNC Process Coordinator, Groupe Le Piston Français</h3><span>Jan 2021 to Jan 2022</span></div>
+    <ul>
+      <li>Planned production in MS Project, created 2D and 3D CAD models in TopSolid, and served as primary technical contact for Rolls Royce and SAFRAN.</li>
+    </ul>
+
+    <div class="row"><h3>3D Modeling Coordinator (Part time), Management Digital School</h3><span>Mar 2021 to May 2021</span></div>
+    <ul>
+      <li>Coordinated and taught CATIA and SolidWorks modeling, assemblies, and technical drawing through practical design projects.</li>
+    </ul>
+
+    <div class="row"><h3>Lathe Operator, SERMP</h3><span>Nov 2019 to Apr 2020</span></div>
+    <ul>
+      <li>Precision lathe machining and tolerance inspection against strict quality standards.</li>
+    </ul>
+
+    <h2>Selected Projects</h2>
+    <p><strong>Ura Programming Language and Compiler.</strong> github.com/uranest/ura. Statically typed compiled language with generics, tagged unions, explicit references, deterministic clean, static inheritance, and C FFI. Compiler in C targeting LLVM 12 to 23, custom ucg IR, O0 to Oz, ASan and UBSan. ura lsp, tree sitter grammar for 12 editors, 20 library packages, 976 tests across 16 suites under Valgrind in GitHub Actions. First commit Dec 13, 2023. About 970 commits.</p>
+    <p><strong>UraJS.</strong> github.com/uranest/ura-js. Zero dependency TypeScript frontend framework with a custom JSX runtime, state preserving list reconciliation, file system routing, and a live reloading dev server. Used in production for PharmaGest. 45 GitHub stars.</p>
+    <p><strong>mini llvm.</strong> github.com/mohammedhrima/mini-llvm. Compact C compiler lowering structured control flow, nested functions, references, exceptions, and C externals to LLVM IR.</p>
+    <p><strong>arena allocator.</strong> github.com/mohammedhrima/arena_allocator. Single header C arena used inside the Ura compiler. 9 GitHub stars.</p>
+    <p><strong>Webserv.</strong> github.com/mohammedhrima/webserver. Nonblocking HTTP/1.1 server in C++98 with event multiplexed I/O, virtual hosting, uploads, CGI, and a custom test suite.</p>
+
+    <h2>Education</h2>
+    <div class="row"><span><strong>Computer Science, Level 17.</strong> Mohammed VI Polytechnic University, 1337 (42 Network)</span><span>Oct 2022 to Jan 2025</span></div>
+    <div class="row"><span><strong>Bachelor's in Mechanical and Production Engineering.</strong> Faculty of Science and Technology, Settat</span><span>2019 to 2020</span></div>
+    <div class="row"><span><strong>CNC Machining.</strong> Institute of Aeronautical Trades</span><span>2019</span></div>
+    <div class="row"><span><strong>Specialized Technician, Mechanical Manufacturing.</strong> Specialized Institute of Applied Technology</span><span>2016 to 2018</span></div>
+    <div class="row"><span><strong>Baccalaureate, Mathematical Science (B).</strong> Cherif Idrissi High School</span><span>2016</span></div>
+
+    <h2>Skills</h2>
+    <p class="skill"><strong>Languages:</strong> C, C++, LLVM IR, Python, TypeScript, JavaScript, Java, Dart, Bash</p>
+    <p class="skill"><strong>Compilers and Toolchains:</strong> LLVM 12 to 23, LLVM IR, Clang, Compiler Internals, IR Design (ucg), LSP, tree sitter, C FFI, ASan, UBSan</p>
+    <p class="skill"><strong>Testing:</strong> Valgrind, Google Test, Playwright, pytest, Cypress, GitHub Actions CI</p>
+    <p class="skill"><strong>Backend:</strong> FastAPI, SQLAlchemy, Alembic, Spring Boot, Django, Express.js, REST APIs, JWT</p>
+    <p class="skill"><strong>Frontend:</strong> React, Next.js, TanStack Query, Tailwind CSS, Flutter, three.js, HTML/CSS</p>
+    <p class="skill"><strong>Databases:</strong> PostgreSQL, SQLite, MySQL, MongoDB</p>
+    <p class="skill"><strong>DevOps:</strong> Linux, Git, Docker, Docker Compose, Kubernetes, DigitalOcean, Nginx</p>
+    <p class="skill"><strong>Project Management:</strong> MS Project, Trello</p>
+
+    <h2>Certifications and Languages</h2>
+    <p><strong>Certifications:</strong> APQP, CAD Design, Microsoft Project</p>
+    <p><strong>Languages:</strong> English (Full Professional), French (Full Professional), Arabic (Native)</p>
+  </body>
+</html>
