@@ -24,6 +24,7 @@ import SiteHeader from "../components/site/SiteHeader";
 import SiteFooter from "../components/site/SiteFooter";
 import SpaceCanvas from "../components/space/SpaceCanvas";
 import DepthRail from "../components/space/DepthRail";
+import Seo from "../components/Seo";
 
 function ScrollManager() {
   const { pathname, hash } = useLocation();
@@ -47,11 +48,15 @@ function Shell() {
 
   return (
     <div className={`ds-root${docs ? " docs-dim" : ""}`}>
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
+      <Seo />
       <SpaceCanvas hero={hero} dim={docs} />
       <DepthRail />
       <div className="space-shell">
         <SiteHeader />
-        <main style={{ flex: 1 }}>
+        <main id="main" style={{ flex: 1 }}>
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/projects" element={<ProjectsPage />} />
@@ -79,7 +84,7 @@ function Shell() {
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <ScrollManager />
       <Shell />
     </BrowserRouter>

@@ -3,7 +3,7 @@ export const uraLangTutorial = {
   label: "Language Docs",
   title: "Ura Language",
   tagline: "A compiled, statically-typed language with Python's clean indentation syntax — built on LLVM and written entirely in C.",
-  github: "https://github.com/mohammedhrima/ura-lang",
+  github: "https://github.com/uranest/ura",
   groups: [
     {
       label: "Getting Started",
@@ -49,7 +49,7 @@ main():
           title: "Install & Build",
           blocks: [
             { type: "text", content: "You need LLVM 14 and clang. Clone the repo, build the compiler, and you have a `build/ura` binary that compiles and runs `.ura` files." },
-            { type: "code", label: "bash", code: `git clone https://github.com/mohammedhrima/ura-lang
+            { type: "code", label: "bash", code: `git clone https://github.com/uranest/ura
 cd ura-lang
 
 # install LLVM 14 (once per machine)

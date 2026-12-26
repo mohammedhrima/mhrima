@@ -13,7 +13,7 @@ export default function InspectPane({ slug }) {
   useEffect(() => {
     let gone = false;
     setText("Loading compiler dump…");
-    fetch(`/inspect/${slug}.${tab}.txt`)
+    fetch(`${import.meta.env.BASE_URL}inspect/${slug}.${tab}.txt`)
       .then((r) => (r.ok ? r.text() : Promise.reject()))
       .then((body) => {
         if (!gone) setText(body);

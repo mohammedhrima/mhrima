@@ -3,7 +3,7 @@
  *
  * Kept in its own module (rather than inside tutorials.js) because it tracks
  * the framework README closely and changes on its own cadence.
- * Source of truth: https://github.com/mohammedhrima/UraJS/blob/main/README.md
+ * Source of truth: https://github.com/uranest/ura-js/blob/main/README.md
  */
 export const uraJsTutorial = {
   id: "urajs",
@@ -11,7 +11,7 @@ export const uraJsTutorial = {
   title: "UraJS",
   tagline:
     "A small reactive UI framework built from scratch — its own JSX runtime, a keyed reconciler, directory-based routing, and zero runtime dependencies.",
-  github: "https://github.com/mohammedhrima/UraJS",
+  github: "https://github.com/uranest/ura-js",
   groups: [
     {
       label: "Getting Started",
@@ -85,7 +85,7 @@ export const uraJsTutorial = {
             {
               type: "code",
               label: "bash",
-              code: `git clone https://github.com/mohammedhrima/UraJS.git
+              code: `git clone https://github.com/uranest/ura-js.git
 cd UraJS
 npm install
 npm start`,

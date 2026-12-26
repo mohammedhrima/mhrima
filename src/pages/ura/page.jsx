@@ -46,11 +46,11 @@ export default function UraHomePage() {
 
       <section style={{ marginTop: "1.8rem", display: "grid", gap: "1rem", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))" }}>
         <figure className="pane" style={{ margin: 0, padding: "0.8rem" }}>
-          <img src="https://raw.githubusercontent.com/uranest/donut/main/assets/ura-donut.gif" alt="Ura donut" style={{ width: "100%", borderRadius: 10 }} />
+          <img src="https://raw.githubusercontent.com/mohammedhrima/ura-donut/main/assets/ura-donut.gif" alt="Spinning ASCII donut rendered by a Ura program" style={{ width: "100%", borderRadius: 10 }} />
           <figcaption style={{ color: "var(--muted)", marginTop: "0.5rem" }}>donut</figcaption>
         </figure>
         <figure className="pane" style={{ margin: 0, padding: "0.8rem" }}>
-          <img src="https://raw.githubusercontent.com/uranest/raytracer/main/assets/demo.gif" alt="Ura raytracer" style={{ width: "100%", borderRadius: 10 }} />
+          <img src="https://raw.githubusercontent.com/mohammedhrima/ura-raytracer/main/assets/demo.gif" alt="Path traced room rendered by a Ura raytracer" style={{ width: "100%", borderRadius: 10 }} />
           <figcaption style={{ color: "var(--muted)", marginTop: "0.5rem" }}>raytracer</figcaption>
         </figure>
       </section>

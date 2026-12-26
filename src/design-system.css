@@ -246,9 +246,93 @@
 
 .nav-desktop { display: none; }
 .nav-burger { display: inline-flex; }
+.nav-cv { display: none; }
 @media (min-width: 1024px) {
   .nav-desktop { display: flex; }
   .nav-burger { display: none; }
+  .nav-cv { display: inline-flex; }
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -3rem;
+  z-index: 80;
+  background: var(--blue);
+  color: #fff;
+  padding: 0.5rem 0.8rem;
+  border-radius: 8px;
+}
+.skip-link:focus { top: 0.6rem; }
+
+.hero { min-height: 68vh; display: grid; align-content: center; gap: 1rem; }
+.hero .display { max-width: none; }
+.hero .lede { max-width: 34rem; }
+.lede { max-width: 40rem; color: var(--muted); font-size: 1.08rem; line-height: 1.65; margin: 0; }
+.page-title { font-size: clamp(2rem, 4vw, 3.2rem); margin: 0.2rem 0 0.6rem; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 0.4rem; }
+.hero-social { display: flex; gap: 1rem; align-items: center; color: var(--muted); margin-top: 0.4rem; }
+.hero-social a { color: inherit; text-decoration: none; }
+.section-block { margin-top: 2rem; }
+.section-title { margin: 0.35rem 0 1rem; font-size: 1.45rem; }
+.section-more { margin: 1rem 0 0; }
+.section-block.pane, .pane.section-block { padding: 1.3rem; }
+.card-grid { display: grid; gap: 0.9rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.stack { display: grid; gap: 0.9rem; margin-top: 1.2rem; }
+.project-tile, .stat-tile, .project-card, .role-row { padding: 1.05rem; }
+.project-tile h3, .project-card h2, .role-row h3 { margin: 0 0 0.35rem; font-size: 1.05rem; }
+.project-tile p, .project-card p { margin: 0.35rem 0; }
+.muted { color: var(--muted); }
+.mono { font-family: "IBM Plex Mono", monospace; font-size: 0.82rem; }
+.tile-links, .tag-row, .filter-row { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 0.8rem; }
+.role-row { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; }
+.stat-tile dt { font-size: 1.5rem; font-weight: 650; }
+.stat-tile dd { margin: 0.2rem 0 0; }
+.contact-strip { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; align-items: center; }
+.contact-primary { padding: 1.4rem; margin-top: 1.3rem; }
+.contact-email { display: inline-block; font-size: 1.25rem; color: var(--blue-hi); text-decoration: none; margin: 0.4rem 0; }
+.contact-grid {
+  margin-top: 1rem;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 720px) {
+  .contact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.contact-card {
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+  padding: 1rem;
+  text-decoration: none;
+  color: inherit;
+  min-width: 0;
+}
+.contact-card svg { flex-shrink: 0; width: 1.15rem; height: 1.15rem; }
+.contact-card span { display: grid; min-width: 0; }
+.contact-card .muted { overflow-wrap: anywhere; }
+.project-card ul { margin: 0.5rem 0 0 1.1rem; padding: 0; }
+.project-card li { margin: 0.25rem 0; }
+
+.resume-toolbar { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; align-items: end; margin-bottom: 1.2rem; }
+.resume-sheet { padding: 1.6rem 1.5rem 2rem; background: #fff; color: #1a1f2b; }
+.resume-sheet a { color: #1d4fad; }
+.resume-header { border-bottom: 1px solid #d5dbe6; padding-bottom: 0.9rem; margin-bottom: 1rem; }
+.resume-header h2 { margin: 0; font-size: 1.8rem; letter-spacing: -0.03em; }
+.resume-role { margin: 0.2rem 0 0.55rem; color: #345; font-weight: 600; }
+.resume-contact { display: flex; flex-wrap: wrap; gap: 0.45rem 1rem; margin: 0; font-size: 0.92rem; }
+.resume-sheet h3 { margin: 1.15rem 0 0.45rem; font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: #1d4fad; }
+.resume-item { margin: 0 0 0.85rem; }
+.resume-item-head { display: flex; justify-content: space-between; gap: 0.8rem; flex-wrap: wrap; }
+.resume-org { margin: 0.15rem 0 0.35rem; color: #345; }
+.resume-sheet ul { margin: 0.2rem 0 0 1.1rem; padding: 0; }
+.resume-sheet li, .resume-sheet p { font-size: 0.92rem; line-height: 1.45; }
+.resume-skill { margin: 0.2rem 0; }
+
+@media print {
+  .print-hide, .space-canvas, .depth-rail, header, footer, .skip-link { display: none !important; }
+  .ds-root, .space-shell, .page { background: #fff !important; color: #111 !important; }
+  .page { width: 100%; padding: 0; }
+  .resume-sheet { border: 0; box-shadow: none; padding: 0; }
 }
 
 .ds-article {
