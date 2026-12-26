@@ -1,0 +1,72 @@
+TOKENS   main.ura
+001 │ USE      
+    │ STRING_VALUE "@/core"
+003 │ FN_DEC   
+    │ ID        main
+    │ LPARENT  
+    │ RPARENT  
+    │ INT       i32
+    │ DOTS     
+004 │ ID        names
+    │ ID        Array
+    │ LT       
+    │ ID        String
+    │ GT       
+005 │ ID        names
+    │ DOT      
+    │ ID        push
+    │ LPARENT  
+    │ ID        String
+    │ DOUBLE_DOTS
+    │ ID        create
+    │ LPARENT  
+    │ STRING_VALUE "ada"
+    │ RPARENT  
+    │ RPARENT  
+006 │ ID        names
+    │ DOT      
+    │ ID        push
+    │ LPARENT  
+    │ ID        String
+    │ DOUBLE_DOTS
+    │ ID        create
+    │ LPARENT  
+    │ STRING_VALUE "grace"
+    │ RPARENT  
+    │ RPARENT  
+007 │ ID        names
+    │ DOT      
+    │ ID        push
+    │ LPARENT  
+    │ ID        String
+    │ DOUBLE_DOTS
+    │ ID        create
+    │ LPARENT  
+    │ STRING_VALUE "linus"
+    │ RPARENT  
+    │ RPARENT  
+008 │ FOR      
+    │ ID        name
+    │ IN       
+    │ ID        names
+    │ DOTS     
+009 │ ID        io
+    │ DOUBLE_DOTS
+    │ ID        out
+    │ LPARENT  
+    │ FORMAT   
+    │ LPARENT  
+    │ STRING_VALUE ""
+    │ COMA     
+    │ ID        name
+    │ DOT      
+    │ ID        upper
+    │ LPARENT  
+    │ RPARENT  
+    │ COMA     
+    │ STRING_VALUE "\n"
+    │ RPARENT  
+    │ RPARENT  
+010 │ RETURN   
+    │ INT       0
+011 │ LAST

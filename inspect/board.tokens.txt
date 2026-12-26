@@ -1,0 +1,95 @@
+TOKENS   main.ura
+001 │ USE      
+    │ STRING_VALUE "@/core"
+035 │ FN_DEC   
+    │ ID        main
+    │ LPARENT  
+    │ RPARENT  
+    │ INT       i32
+    │ DOTS     
+036 │ ID        board
+    │ ID        Array
+    │ LT       
+    │ ID        Item
+    │ GT       
+038 │ ID        a
+    │ ID        Item
+039 │ ID        a
+    │ DOT      
+    │ ID        name
+    │ ASSIGN   
+    │ STRING_VALUE "ada"
+040 │ ID        a
+    │ DOT      
+    │ ID        score
+    │ ASSIGN   
+    │ INT       94
+041 │ ID        board
+    │ DOT      
+    │ ID        push
+    │ LPARENT  
+    │ ID        a
+    │ RPARENT  
+043 │ ID        b
+    │ ID        Item
+044 │ ID        b
+    │ DOT      
+    │ ID        name
+    │ ASSIGN   
+    │ STRING_VALUE "ken"
+045 │ ID        b
+    │ DOT      
+    │ ID        score
+    │ ASSIGN   
+    │ INT       71
+046 │ ID        board
+    │ DOT      
+    │ ID        push
+    │ LPARENT  
+    │ ID        b
+    │ RPARENT  
+048 │ ID        c
+    │ ID        Item
+049 │ ID        c
+    │ DOT      
+    │ ID        name
+    │ ASSIGN   
+    │ STRING_VALUE "linus"
+050 │ ID        c
+    │ DOT      
+    │ ID        score
+    │ ASSIGN   
+    │ INT       40
+051 │ ID        board
+    │ DOT      
+    │ ID        push
+    │ LPARENT  
+    │ ID        c
+    │ RPARENT  
+053 │ ID        io
+    │ DOUBLE_DOTS
+    │ ID        out
+    │ LPARENT  
+    │ STRING_VALUE "board\n"
+    │ RPARENT  
+054 │ FOR      
+    │ ID        item
+    │ IN       
+    │ ID        board
+    │ DOTS     
+055 │ ID        item
+    │ DOT      
+    │ ID        line
+    │ LPARENT  
+    │ RPARENT  
+056 │ ID        stamp
+    │ LPARENT  
+    │ ID        grade
+    │ LPARENT  
+    │ REF      
+    │ ID        item
+    │ RPARENT  
+    │ RPARENT  
+057 │ RETURN   
+    │ INT       0
+058 │ LAST

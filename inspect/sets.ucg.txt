@@ -1,0 +1,19 @@
+UCG   main.ura
+0950 │ fn main() i32:
+1191 │     declare seen Set<String>
+1195 │     t14 = array "core"
+1196 │     declare copy String
+1202 │     t18 = array "http"
+1203 │     declare copy String
+1209 │     t22 = array "core"
+1210 │     declare copy String
+1215 │     t25 = array "unique: "
+1218 │     t28 = array "\n"
+1220 │     call io.out(t29)
+1222 │     declare has_http u1
+1224 │     t31 = array "http"
+1225 │     declare copy String
+1231 │     t35 = array "http? "
+1233 │     t37 = array "\n"
+1235 │     call io.out(t38)
+1250 │     return 0 i32

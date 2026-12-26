@@ -1,0 +1,80 @@
+TOKENS   main.ura
+001 │ USE      
+    │ STRING_VALUE "@/core"
+003 │ FN_DEC   
+    │ ID        main
+    │ LPARENT  
+    │ RPARENT  
+    │ INT       i32
+    │ DOTS     
+004 │ ID        seen
+    │ ID        Set
+    │ LT       
+    │ ID        String
+    │ GT       
+    │ ASSIGN   
+    │ ID        Set
+    │ DOUBLE_DOTS
+    │ ID        create
+    │ LPARENT  
+    │ RPARENT  
+005 │ ID        seen
+    │ DOT      
+    │ ID        add
+    │ LPARENT  
+    │ STRING_VALUE "core"
+    │ RPARENT  
+006 │ ID        seen
+    │ DOT      
+    │ ID        add
+    │ LPARENT  
+    │ STRING_VALUE "http"
+    │ RPARENT  
+007 │ ID        seen
+    │ DOT      
+    │ ID        add
+    │ LPARENT  
+    │ STRING_VALUE "core"
+    │ RPARENT  
+009 │ ID        io
+    │ DOUBLE_DOTS
+    │ ID        out
+    │ LPARENT  
+    │ FORMAT   
+    │ LPARENT  
+    │ STRING_VALUE "unique: "
+    │ COMA     
+    │ ID        seen
+    │ DOT      
+    │ ID        size
+    │ LPARENT  
+    │ RPARENT  
+    │ COMA     
+    │ STRING_VALUE "\n"
+    │ RPARENT  
+    │ RPARENT  
+010 │ ID        has_http
+    │ INT       u1
+    │ ASSIGN   
+    │ ID        seen
+    │ DOT      
+    │ ID        contains
+    │ LPARENT  
+    │ STRING_VALUE "http"
+    │ RPARENT  
+011 │ ID        io
+    │ DOUBLE_DOTS
+    │ ID        out
+    │ LPARENT  
+    │ FORMAT   
+    │ LPARENT  
+    │ STRING_VALUE "http? "
+    │ COMA     
+    │ ID        has_http
+    │ COMA     
+    │ STRING_VALUE "\n"
+    │ RPARENT  
+    │ RPARENT  
+012 │ RETURN   
+    │ INT       0
+013 │ LAST

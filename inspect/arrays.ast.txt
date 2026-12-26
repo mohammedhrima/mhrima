@@ -1,0 +1,75 @@
+AST   main.ura
+003 │ ├── FN_DEC main
+    │ │   ├── INT i32
+004 │ │   ├── ASSIGN Array<i32>
+    │ │   │   ├── DECLARE scores Array<i32>
+    │ │   │   │   └── STRUCT Array<i32>
+    │ │   │   └── ARRAY_VALUE Array<i32>
+    │ │   │       ├── INT 10 i32
+    │ │   │       ├── INT 20 i32
+    │ │   │       ├── INT 30 i32
+008 │ │   │       └── FN_DEC push
+    │ │   │           ├── PARAM self &Array<i32>
+    │ │   │           │   └── REF
+    │ │   │           │       └── STRUCT Array<i32>
+    │ │   │           ├── PARAM value i32
+    │ │   │           │   └── INT i32
+009 │ │   │           ├── IF
+    │ │   │           │   ├── EQ bool
+    │ │   │           │   │   ├── DOT i32
+    │ │   │           │   │   │   ├── ID self Array<i32>
+    │ │   │           │   │   │   └── ID size
+    │ │   │           │   │   └── DOT i32
+    │ │   │           │   │       ├── ID self Array<i32>
+    │ │   │           │   │       └── ID capacity
+010 │ │   │           │   └── FN_CALL reserve
+    │ │   │           │       ├── ADDR &Array<i32>
+    │ │   │           │       │   └── ID self Array<i32>
+    │ │   │           │       └── ADD i32
+    │ │   │           │           ├── MUL i32
+    │ │   │           │           │   ├── DOT i32
+    │ │   │           │           │   │   ├── ID self Array<i32>
+    │ │   │           │           │   │   └── ID size
+    │ │   │           │           │   └── INT 2 i32
+    │ │   │           │           └── INT 2 i32
+011 │ │   │           ├── ASSIGN i32
+    │ │   │           │   ├── ACCESS i32
+    │ │   │           │   │   ├── DOT i32[]
+    │ │   │           │   │   │   ├── ID self Array<i32>
+    │ │   │           │   │   │   └── ID data
+    │ │   │           │   │   └── DOT i32
+    │ │   │           │   │       ├── ID self Array<i32>
+    │ │   │           │   │       └── ID size
+    │ │   │           │   └── ID value i32
+012 │ │   │           └── ADD_ASSIGN i32
+    │ │   │               ├── DOT i32
+    │ │   │               │   ├── ID self Array<i32>
+    │ │   │               │   └── ID size
+    │ │   │               └── INT 1 i32
+005 │ │   ├── FN_CALL out
+    │ │   │   └── FORMAT i8[]
+    │ │   │       ├── STRING_VALUE "first: " i8[]
+    │ │   │       ├── ACCESS i32
+    │ │   │       │   └── FN_CALL operator[] &i32
+    │ │   │       │       ├── ADDR scores &Array<i32>
+    │ │   │       │       │   └── ID scores Array<i32>
+    │ │   │       │       └── INT 0 i32
+    │ │   │       └── STRING_VALUE "\n" i8[]
+006 │ │   ├── FN_CALL out
+    │ │   │   └── FORMAT i8[]
+    │ │   │       ├── STRING_VALUE "last:  " i8[]
+    │ │   │       ├── ACCESS i32
+    │ │   │       │   └── FN_CALL operator[] &i32
+    │ │   │       │       ├── ADDR scores &Array<i32>
+    │ │   │       │       │   └── ID scores Array<i32>
+    │ │   │       │       └── INT 2 i32
+    │ │   │       └── STRING_VALUE "\n" i8[]
+007 │ │   ├── FN_CALL out
+    │ │   │   └── FORMAT i8[]
+    │ │   │       ├── STRING_VALUE "count: " i8[]
+    │ │   │       ├── FN_CALL size i32
+    │ │   │       │   └── ADDR &Array<i32>
+    │ │   │       │       └── ID scores Array<i32>
+    │ │   │       └── STRING_VALUE "\n" i8[]
+008 │ │   └── RETURN
+    │ │       └── INT 0 i32

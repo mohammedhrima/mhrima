@@ -1,0 +1,34 @@
+TOKENS   main.ura
+001 │ USE      
+    │ STRING_VALUE "@/core"
+016 │ FN_DEC   
+    │ ID        main
+    │ LPARENT  
+    │ RPARENT  
+    │ INT       i32
+    │ DOTS     
+017 │ ID        b
+    │ ID        Label
+018 │ ID        b
+    │ DOT      
+    │ ID        w
+    │ ASSIGN   
+    │ INT       4
+019 │ ID        b
+    │ DOT      
+    │ ID        h
+    │ ASSIGN   
+    │ INT       5
+020 │ ID        b
+    │ DOT      
+    │ ID        title
+    │ ASSIGN   
+    │ STRING_VALUE "panel"
+021 │ ID        b
+    │ DOT      
+    │ ID        show
+    │ LPARENT  
+    │ RPARENT  
+022 │ RETURN   
+    │ INT       0
+023 │ LAST

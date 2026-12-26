@@ -1,0 +1,189 @@
+AST   main.ura
+003 │ ├── SPEC Grade
+004 │ │   ├── CASE low
+005 │ │   ├── CASE mid
+    │ │   │   └── PARAM n
+    │ │   │       └── INT i32
+006 │ │   └── CASE high
+008 │ ├── STRUCT Item
+009 │ │   ├── DECLARE name String
+    │ │   │   └── STRUCT String
+010 │ │   ├── DECLARE score i32
+    │ │   │   └── INT i32
+012 │ │   └── FN_DEC line
+    │ │       ├── PARAM self &Item
+    │ │       │   └── REF
+    │ │       │       └── STRUCT Item
+013 │ │       └── FN_CALL out
+    │ │           └── FORMAT i8[]
+    │ │               ├── STRING_VALUE "  " i8[]
+    │ │               ├── FN_CALL operator$ i8[]
+    │ │               │   └── ADDR &String
+    │ │               │       └── DOT String
+    │ │               │           ├── ID self Item
+    │ │               │           └── ID name
+    │ │               ├── STRING_VALUE "  " i8[]
+    │ │               ├── DOT i32
+    │ │               │   ├── ID self Item
+    │ │               │   └── ID score
+    │ │               └── STRING_VALUE "\n" i8[]
+015 │ ├── FN_DEC operator=
+    │ │   ├── PARAM dst &Item
+    │ │   │   └── REF
+015 │ │   │       └── STRUCT Item
+    │ │   ├── PARAM src &Item
+    │ │   │   └── REF
+015 │ │   │       └── STRUCT Item
+016 │ │   ├── ASSIGN String
+    │ │   │   ├── DOT String
+    │ │   │   │   ├── ID dst Item
+    │ │   │   │   └── ID name
+    │ │   │   └── COPY String
+    │ │   │       └── ADDR &String
+    │ │   │           └── DOT String
+    │ │   │               ├── ID src Item
+    │ │   │               └── ID name
+017 │ │   └── ASSIGN i32
+    │ │       ├── DOT i32
+    │ │       │   ├── ID dst Item
+    │ │       │   └── ID score
+    │ │       └── DOT i32
+    │ │           ├── ID src Item
+    │ │           └── ID score
+019 │ ├── FN_DEC grade
+    │ │   ├── SPEC Grade
+    │ │   ├── PARAM item &Item
+    │ │   │   └── REF
+019 │ │   │       └── STRUCT Item
+020 │ │   ├── IF
+    │ │   │   ├── GE bool
+    │ │   │   │   ├── DOT i32
+    │ │   │   │   │   ├── ID item Item
+    │ │   │   │   │   └── ID score
+    │ │   │   │   └── INT 90 i32
+021 │ │   │   └── RETURN
+    │ │   │       └── SPEC_VALUE high Grade
+006 │ │   │           └── CASE high
+022 │ │   ├── IF
+    │ │   │   ├── GE bool
+    │ │   │   │   ├── DOT i32
+    │ │   │   │   │   ├── ID item Item
+    │ │   │   │   │   └── ID score
+    │ │   │   │   └── INT 60 i32
+023 │ │   │   └── RETURN
+    │ │   │       └── SPEC_VALUE mid Grade
+    │ │   │           ├── ATTR
+    │ │   │           │   ├── DOT i32
+    │ │   │           │   │   ├── ID item Item
+    │ │   │           │   │   └── ID score
+005 │ │   │           │   └── PARAM n
+    │ │   │           │       └── INT i32
+005 │ │   │           └── CASE mid
+    │ │   │               └── PARAM n
+    │ │   │                   └── INT i32
+024 │ │   └── RETURN
+    │ │       └── SPEC_VALUE low Grade
+004 │ │           └── CASE low
+026 │ ├── FN_DEC stamp
+    │ │   ├── PARAM g Grade
+    │ │   │   └── SPEC Grade
+027 │ │   └── MATCH
+    │ │       ├── ID g Grade
+028 │ │       ├── CASE
+    │ │       │   ├── FN_CALL high
+029 │ │       │   └── FN_CALL out
+    │ │       │       └── STRING_VALUE "    -> high\n" i8[]
+030 │ │       ├── CASE
+    │ │       │   ├── FN_CALL mid
+    │ │       │   │   └── DECLARE n &i32
+    │ │       │   │       └── REF
+005 │ │       │   │           └── INT i32
+    │ │       │   ├── DECLARE n &i32
+    │ │       │   │   └── REF
+005 │ │       │   │       └── INT i32
+031 │ │       │   └── FN_CALL out
+    │ │       │       └── FORMAT i8[]
+    │ │       │           ├── STRING_VALUE "    -> mid " i8[]
+    │ │       │           ├── ID n i32
+    │ │       │           └── STRING_VALUE "\n" i8[]
+032 │ │       └── CASE
+    │ │           ├── FN_CALL low
+033 │ │           └── FN_CALL out
+    │ │               └── STRING_VALUE "    -> low\n" i8[]
+035 │ ├── FN_DEC main
+    │ │   ├── INT i32
+036 │ │   ├── DECLARE board Array<Item>
+    │ │   │   └── STRUCT Array<Item>
+038 │ │   ├── DECLARE a Item
+    │ │   │   └── STRUCT Item
+039 │ │   ├── ASSIGN String
+    │ │   │   ├── DOT String
+    │ │   │   │   ├── ID a Item
+    │ │   │   │   └── ID name
+    │ │   │   └── COPY String
+    │ │   │       └── STRING_VALUE "ada" i8[]
+040 │ │   ├── ASSIGN i32
+    │ │   │   ├── DOT i32
+    │ │   │   │   ├── ID a Item
+    │ │   │   │   └── ID score
+    │ │   │   └── INT 94 i32
+041 │ │   ├── FN_CALL push
+    │ │   │   ├── ADDR &Array<Item>
+    │ │   │   │   └── ID board Array<Item>
+    │ │   │   └── COPY a Item
+    │ │   │       └── ADDR a &Item
+    │ │   │           └── ID a Item
+043 │ │   ├── DECLARE b Item
+    │ │   │   └── STRUCT Item
+044 │ │   ├── ASSIGN String
+    │ │   │   ├── DOT String
+    │ │   │   │   ├── ID b Item
+    │ │   │   │   └── ID name
+    │ │   │   └── COPY String
+    │ │   │       └── STRING_VALUE "ken" i8[]
+045 │ │   ├── ASSIGN i32
+    │ │   │   ├── DOT i32
+    │ │   │   │   ├── ID b Item
+    │ │   │   │   └── ID score
+    │ │   │   └── INT 71 i32
+046 │ │   ├── FN_CALL push
+    │ │   │   ├── ADDR &Array<Item>
+    │ │   │   │   └── ID board Array<Item>
+    │ │   │   └── COPY b Item
+    │ │   │       └── ADDR b &Item
+    │ │   │           └── ID b Item
+048 │ │   ├── DECLARE c Item
+    │ │   │   └── STRUCT Item
+049 │ │   ├── ASSIGN String
+    │ │   │   ├── DOT String
+    │ │   │   │   ├── ID c Item
+    │ │   │   │   └── ID name
+    │ │   │   └── COPY String
+    │ │   │       └── STRING_VALUE "linus" i8[]
+050 │ │   ├── ASSIGN i32
+    │ │   │   ├── DOT i32
+    │ │   │   │   ├── ID c Item
+    │ │   │   │   └── ID score
+    │ │   │   └── INT 40 i32
+051 │ │   ├── FN_CALL push
+    │ │   │   ├── ADDR &Array<Item>
+    │ │   │   │   └── ID board Array<Item>
+    │ │   │   └── COPY c Item
+    │ │   │       └── ADDR c &Item
+    │ │   │           └── ID c Item
+053 │ │   ├── FN_CALL out
+    │ │   │   └── STRING_VALUE "board\n" i8[]
+054 │ │   ├── FOR
+    │ │   │   ├── ADDR board &Array<Item>
+    │ │   │   │   └── ID board Array<Item>
+    │ │   │   ├── DECLARE item Item
+140 │ │   │   │   └── STRUCT Item
+055 │ │   │   ├── FN_CALL line
+    │ │   │   │   └── ADDR &Item
+    │ │   │   │       └── ID item Item
+056 │ │   │   └── FN_CALL stamp
+    │ │   │       └── FN_CALL grade Grade
+    │ │   │           └── ADDR &Item
+    │ │   │               └── ID item Item
+057 │ │   └── RETURN
+    │ │       └── INT 0 i32

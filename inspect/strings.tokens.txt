@@ -1,0 +1,55 @@
+TOKENS   main.ura
+001 │ USE      
+    │ STRING_VALUE "@/core"
+003 │ FN_DEC   
+    │ ID        main
+    │ LPARENT  
+    │ RPARENT  
+    │ INT       i32
+    │ DOTS     
+004 │ ID        city
+    │ ID        String
+    │ ASSIGN   
+    │ STRING_VALUE "Osaka"
+005 │ ID        line
+    │ ID        String
+    │ ASSIGN   
+    │ ID        String
+    │ DOUBLE_DOTS
+    │ ID        create
+    │ LPARENT  
+    │ STRING_VALUE "next: "
+    │ RPARENT  
+    │ ADD      
+    │ ID        city
+006 │ ID        io
+    │ DOUBLE_DOTS
+    │ ID        out
+    │ LPARENT  
+    │ FORMAT   
+    │ LPARENT  
+    │ STRING_VALUE ""
+    │ COMA     
+    │ ID        line
+    │ COMA     
+    │ STRING_VALUE "\n"
+    │ RPARENT  
+    │ RPARENT  
+007 │ ID        io
+    │ DOUBLE_DOTS
+    │ ID        out
+    │ LPARENT  
+    │ FORMAT   
+    │ LPARENT  
+    │ STRING_VALUE "chars: "
+    │ COMA     
+    │ ID        line
+    │ DOT      
+    │ ID        size
+    │ COMA     
+    │ STRING_VALUE "\n"
+    │ RPARENT  
+    │ RPARENT  
+008 │ RETURN   
+    │ INT       0
+009 │ LAST

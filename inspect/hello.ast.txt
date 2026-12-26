@@ -1,0 +1,7 @@
+AST   main.ura
+003 │ ├── FN_DEC main
+    │ │   ├── INT i32
+004 │ │   ├── FN_CALL out
+    │ │   │   └── STRING_VALUE "hello, ura\n" i8[]
+005 │ │   └── RETURN
+    │ │       └── INT 0 i32

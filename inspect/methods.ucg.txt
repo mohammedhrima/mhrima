@@ -1,0 +1,47 @@
+UCG   main.ura
+0821 │ fn User.line(self &User) void:
+0822 │     t0 = array ""
+0823 │     t1 = load self
+0824 │     t2 = attr t1, 0 i32
+0825 │     t3 = ref t2
+0826 │     t4 = call operator$(t3)
+0827 │     t5 = array ": "
+0828 │     t6 = load self
+0829 │     t7 = attr t6, 1 i32
+0830 │     t8 = load t7
+0831 │     t9 = array "\n"
+0832 │     t10 = format "%s%s%s%d%s", t0, t4, t5, t8, t9
+0833 │     call io.out(t10)
+0834 │     free t10
+0835 │     return
+0836 │ end
+
+0837 │ fn main() i32:
+1074 │     t10 = load ura.argc
+1075 │     os.argc = t10
+1076 │     t11 = call os.args()
+1077 │     os.argv = t11
+1078 │     declare u User
+1079 │     t12 = attr u, 0 i32
+1080 │     t13 = array "grace"
+1081 │     declare copy String
+1082 │     t14 = ref copy
+1083 │     call operator=(t14, t13)
+1084 │     t15 = load copy
+1085 │     t16 = attr u, 0 i32
+1086 │     t17 = ref t16
+1087 │     t18 = cast t17 to &Array<char>
+1088 │     call operator.clean(t18)
+1089 │     t12 = t15
+1090 │     t19 = attr u, 1 i32
+1091 │     t19 = 99 i32
+1092 │     t20 = ref u
+1093 │     call User.line(t20)
+1094 │     t21 = attr u, 0 i32
+1095 │     t22 = ref t21
+1096 │     t23 = cast t22 to &Array<char>
+1097 │     call operator.clean(t23)
+1098 │     t24 = ref os.argv
+1099 │     call operator.clean(t24)
+1100 │     return 0 i32
+1101 │ end

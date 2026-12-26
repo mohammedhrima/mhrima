@@ -1,0 +1,60 @@
+UCG   main.ura
+0821 │ fn Label.area(self &Label) i32:
+0822 │     t0 = load self
+0823 │     t1 = attr t0, 0 i32
+0824 │     t2 = load t1
+0825 │     t3 = load self
+0826 │     t4 = attr t3, 1 i32
+0827 │     t5 = load t4
+0828 │     t6 = mul t2, t5
+0829 │     return t6
+0830 │ end
+
+0831 │ fn Label.show(self &Label) void:
+0832 │     t0 = array ""
+0833 │     t1 = load self
+0834 │     t2 = attr t1, 2 i32
+0835 │     t3 = ref t2
+0836 │     t4 = call operator$(t3)
+0837 │     t5 = array ": "
+0838 │     t6 = load self
+0839 │     t7 = ref t6
+0840 │     t8 = call Label.area(t7)
+0841 │     t9 = array "\n"
+0842 │     t10 = format "%s%s%s%d%s", t0, t4, t5, t8, t9
+0843 │     call io.out(t10)
+0844 │     free t10
+0845 │     return
+0846 │ end
+
+0847 │ fn main() i32:
+1084 │     t10 = load ura.argc
+1085 │     os.argc = t10
+1086 │     t11 = call os.args()
+1087 │     os.argv = t11
+1088 │     declare b Label
+1089 │     t12 = attr b, 0 i32
+1090 │     t12 = 4 i32
+1091 │     t13 = attr b, 1 i32
+1092 │     t13 = 5 i32
+1093 │     t14 = attr b, 2 i32
+1094 │     t15 = array "panel"
+1095 │     declare copy String
+1096 │     t16 = ref copy
+1097 │     call operator=(t16, t15)
+1098 │     t17 = load copy
+1099 │     t18 = attr b, 2 i32
+1100 │     t19 = ref t18
+1101 │     t20 = cast t19 to &Array<char>
+1102 │     call operator.clean(t20)
+1103 │     t14 = t17
+1104 │     t21 = ref b
+1105 │     call Label.show(t21)
+1106 │     t22 = attr b, 2 i32
+1107 │     t23 = ref t22
+1108 │     t24 = cast t23 to &Array<char>
+1109 │     call operator.clean(t24)
+1110 │     t25 = ref os.argv
+1111 │     call operator.clean(t25)
+1112 │     return 0 i32
+1113 │ end

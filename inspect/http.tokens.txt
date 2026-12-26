@@ -1,0 +1,96 @@
+TOKENS   main.ura
+001 │ USE      
+    │ STRING_VALUE "@/core"
+002 │ USE      
+    │ STRING_VALUE "@/http"
+004 │ FN_DEC   
+    │ ID        main
+    │ LPARENT  
+    │ RPARENT  
+    │ INT       i32
+    │ DOTS     
+005 │ ID        app
+    │ ID        Http
+006 │ ID        app
+    │ DOT      
+    │ ID        get
+    │ LPARENT  
+    │ STRING_VALUE "/"
+    │ COMA     
+    │ ID        req
+    │ REF      
+    │ ID        Request
+    │ RPARENT  
+    │ ID        Response
+    │ DOTS     
+007 │ RETURN   
+    │ ID        Response
+    │ DOUBLE_DOTS
+    │ ID        status
+    │ LPARENT  
+    │ INT       200
+    │ RPARENT  
+    │ DOT      
+    │ ID        html
+    │ LPARENT  
+    │ STRING_VALUE "<h1>ura</h1>"
+    │ RPARENT  
+008 │ ID        app
+    │ DOT      
+    │ ID        get
+    │ LPARENT  
+    │ STRING_VALUE "/health"
+    │ COMA     
+    │ ID        req
+    │ REF      
+    │ ID        Request
+    │ RPARENT  
+    │ ID        Response
+    │ DOTS     
+009 │ RETURN   
+    │ ID        Response
+    │ DOUBLE_DOTS
+    │ ID        status
+    │ LPARENT  
+    │ INT       200
+    │ RPARENT  
+    │ DOT      
+    │ ID        text
+    │ LPARENT  
+    │ STRING_VALUE "ok"
+    │ RPARENT  
+010 │ MATCH    
+    │ ID        app
+    │ DOT      
+    │ ID        listen
+    │ LPARENT  
+    │ INT       8080
+    │ RPARENT  
+    │ DOTS     
+011 │ CASE     
+    │ ID        fail
+    │ LPARENT  
+    │ ID        e
+    │ RPARENT  
+    │ DOTS     
+012 │ ID        io
+    │ DOUBLE_DOTS
+    │ ID        err
+    │ LPARENT  
+    │ ID        e
+    │ DOT      
+    │ ID        chars
+    │ LPARENT  
+    │ RPARENT  
+    │ RPARENT  
+013 │ RETURN   
+    │ INT       1
+014 │ CASE     
+    │ ID        ok
+    │ LPARENT  
+    │ ID        _
+    │ RPARENT  
+    │ DOTS     
+015 │ RETURN   
+    │ INT       0
+016 │ LAST

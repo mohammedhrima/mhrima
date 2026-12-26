@@ -1,0 +1,45 @@
+TOKENS   main.ura
+001 │ USE      
+    │ STRING_VALUE "@/core"
+007 │ FN_DEC   
+    │ ID        main
+    │ LPARENT  
+    │ RPARENT  
+    │ INT       i32
+    │ DOTS     
+008 │ ID        u
+    │ ID        User
+009 │ ID        u
+    │ DOT      
+    │ ID        name
+    │ ASSIGN   
+    │ STRING_VALUE "ada"
+010 │ ID        u
+    │ DOT      
+    │ ID        score
+    │ ASSIGN   
+    │ INT       42
+011 │ ID        io
+    │ DOUBLE_DOTS
+    │ ID        out
+    │ LPARENT  
+    │ FORMAT   
+    │ LPARENT  
+    │ STRING_VALUE ""
+    │ COMA     
+    │ ID        u
+    │ DOT      
+    │ ID        name
+    │ COMA     
+    │ STRING_VALUE ": "
+    │ COMA     
+    │ ID        u
+    │ DOT      
+    │ ID        score
+    │ COMA     
+    │ STRING_VALUE "\n"
+    │ RPARENT  
+    │ RPARENT  
+012 │ RETURN   
+    │ INT       0
+013 │ LAST

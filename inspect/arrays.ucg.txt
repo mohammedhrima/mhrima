@@ -1,0 +1,47 @@
+UCG   main.ura
+0808 │ fn main() i32:
+1045 │     t10 = load ura.argc
+1046 │     os.argc = t10
+1047 │     t11 = call os.args()
+1048 │     os.argv = t11
+1049 │     declare scores Array<i32>
+1050 │     declare list Array<i32>
+1051 │     t12 = ref list
+1052 │     call Array<i32>.push(t12, 10 i32)
+1053 │     t13 = ref list
+1054 │     call Array<i32>.push(t13, 20 i32)
+1055 │     t14 = ref list
+1056 │     call Array<i32>.push(t14, 30 i32)
+1057 │     t15 = load list
+1058 │     scores = t15
+1059 │     t16 = array "first: "
+1060 │     t17 = ref scores
+1061 │     t18 = call operator[](t17, 0 i32)
+1062 │     t19 = load t18
+1063 │     t20 = load t18
+1064 │     t21 = array "\n"
+1065 │     t22 = format "%s%d%s", t16, t20, t21
+1066 │     call io.out(t22)
+1067 │     free t22
+1068 │     t23 = array "last:  "
+1069 │     t24 = ref scores
+1070 │     t25 = call operator[](t24, 2 i32)
+1071 │     t26 = load t25
+1072 │     t27 = load t25
+1073 │     t28 = array "\n"
+1074 │     t29 = format "%s%d%s", t23, t27, t28
+1075 │     call io.out(t29)
+1076 │     free t29
+1077 │     t30 = array "count: "
+1078 │     t31 = ref scores
+1079 │     t32 = call Array<i32>.size(t31)
+1080 │     t33 = array "\n"
+1081 │     t34 = format "%s%d%s", t30, t32, t33
+1082 │     call io.out(t34)
+1083 │     free t34
+1084 │     t35 = ref scores
+1085 │     call operator.clean(t35)
+1086 │     t36 = ref os.argv
+1087 │     call operator.clean(t36)
+1088 │     return 0 i32
+1089 │ end

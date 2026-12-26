@@ -1,0 +1,115 @@
+UCG   main.ura
+0829 │ fn Item.line(self &Item) void:
+0830 │     t0 = array "  "
+0831 │     t1 = load self
+0832 │     t2 = attr t1, 0 i32
+0833 │     t3 = ref t2
+0834 │     t4 = call operator$(t3)
+0835 │     t5 = array "  "
+0836 │     t6 = load self
+0837 │     t7 = attr t6, 1 i32
+0838 │     t8 = load t7
+0839 │     t9 = array "\n"
+0840 │     t10 = format "%s%s%s%d%s", t0, t4, t5, t8, t9
+0841 │     call io.out(t10)
+0842 │     free t10
+0843 │     return
+0844 │ end
+
+0869 │ fn grade(item &Item) Grade:
+0870 │     if:
+0871 │         t0 = load item
+0872 │         t1 = attr t0, 1 i32
+0873 │         t2 = load t1
+0874 │         t3 = ge t2, 90 i32
+0875 │     then t3:
+0876 │         declare attr Grade
+0877 │         t4 = attr attr, 0 i32
+0878 │         t4 = 2 i32
+0879 │         t5 = attr attr, 1 i32
+0880 │         t6 = cast t5 to &Grade.high
+0881 │         t7 = load attr
+0882 │         return t7
+0883 │     end
+0884 │     if:
+0885 │         t8 = load item
+0886 │         t9 = attr t8, 1 i32
+0887 │         t10 = load t9
+0888 │         t11 = ge t10, 60 i32
+0889 │     then t11:
+0890 │         declare attr Grade
+0891 │         t12 = attr attr, 0 i32
+0892 │         t12 = 1 i32
+0893 │         t13 = attr attr, 1 i32
+0894 │         t14 = cast t13 to &Grade.mid
+0895 │         t15 = load item
+0896 │         t16 = attr t15, 1 i32
+0897 │         t17 = load t16
+0898 │         t18 = attr t14, 0 i32
+0899 │         t18 = t17
+0900 │         t19 = load attr
+0901 │         return t19
+0902 │     end
+0903 │     declare attr Grade
+0904 │     t20 = attr attr, 0 i32
+0905 │     t20 = 0 i32
+0906 │     t21 = attr attr, 1 i32
+0907 │     t22 = cast t21 to &Grade.low
+0908 │     t23 = load attr
+0909 │     return t23
+0910 │ end
+
+0911 │ fn stamp(g Grade) void:
+0912 │     t0 = attr g, 0 i32
+0913 │     t1 = load t0
+0914 │     if:
+0915 │         t2 = eq t1, 2 i32
+0916 │     then t2:
+0917 │         t3 = array "    -> high\n"
+0918 │         call io.out(t3)
+0919 │     elif:
+0920 │         t4 = eq t1, 1 i32
+0921 │     then t4:
+0922 │         t5 = attr g, 1 i32
+0923 │         t6 = cast t5 to &Grade.mid
+0924 │         declare n &i32
+0925 │         t7 = attr t6, 0 i32
+0926 │         n = t7
+0927 │         t8 = array "    -> mid "
+0928 │         t9 = load n
+0929 │         t10 = load t9
+0930 │         t11 = array "\n"
+0931 │         t12 = format "%s%d%s", t8, t10, t11
+0932 │         call io.out(t12)
+0933 │         free t12
+0934 │     elif:
+0935 │         t13 = eq t1, 0 i32
+0936 │     then t13:
+0937 │         t14 = array "    -> low\n"
+0938 │         call io.out(t14)
+0939 │     end
+0940 │     return
+0941 │ end
+
+0942 │ fn main() i32:
+1183 │     declare board Array<Item>
+1184 │     declare a Item
+1186 │     t13 = array "ada"
+1187 │     declare copy String
+1200 │     declare copy Item
+1205 │     declare b Item
+1207 │     t25 = array "ken"
+1208 │     declare copy String
+1221 │     declare copy Item
+1226 │     declare c Item
+1228 │     t37 = array "linus"
+1229 │     declare copy String
+1242 │     declare copy Item
+1247 │     t48 = array "board\n"
+1248 │     call io.out(t48)
+1250 │     declare item.index i32
+1252 │     declare item Item
+1257 │     then t52:
+1261 │         t55 = call grade(t54)
+1262 │         call stamp(t55)
+1284 │     return 0 i32

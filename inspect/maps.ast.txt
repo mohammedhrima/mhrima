@@ -1,0 +1,51 @@
+AST   main.ura
+003 │ ├── FN_DEC main
+    │ │   ├── INT i32
+004 │ │   ├── ASSIGN Map<String,i32>
+    │ │   │   ├── DECLARE ports Map<String,i32>
+    │ │   │   │   └── STRUCT Map<String,i32>
+    │ │   │   └── FN_CALL create Map<String,i32>
+005 │ │   ├── FN_CALL put
+    │ │   │   ├── ADDR &Map<String,i32>
+    │ │   │   │   └── ID ports Map<String,i32>
+    │ │   │   ├── COPY String
+    │ │   │   │   └── STRING_VALUE "http" i8[]
+    │ │   │   └── INT 80 i32
+006 │ │   ├── FN_CALL put
+    │ │   │   ├── ADDR &Map<String,i32>
+    │ │   │   │   └── ID ports Map<String,i32>
+    │ │   │   ├── COPY String
+    │ │   │   │   └── STRING_VALUE "https" i8[]
+    │ │   │   └── INT 443 i32
+008 │ │   ├── MATCH
+    │ │   │   ├── FN_CALL get Maybe<i32>
+    │ │   │   │   ├── ADDR &Map<String,i32>
+    │ │   │   │   │   └── ID ports Map<String,i32>
+    │ │   │   │   └── COPY String
+    │ │   │   │       └── STRING_VALUE "https" i8[]
+009 │ │   │   ├── CASE
+    │ │   │   │   ├── FN_CALL some
+    │ │   │   │   │   └── DECLARE n &i32
+    │ │   │   │   │       └── REF
+004 │ │   │   │   │           └── INT i32
+    │ │   │   │   ├── DECLARE n &i32
+    │ │   │   │   │   └── REF
+004 │ │   │   │   │       └── INT i32
+010 │ │   │   │   └── FN_CALL out
+    │ │   │   │       └── FORMAT i8[]
+    │ │   │   │           ├── STRING_VALUE "https " i8[]
+    │ │   │   │           ├── ID n i32
+    │ │   │   │           └── STRING_VALUE "\n" i8[]
+011 │ │   │   └── CASE
+    │ │   │       ├── FN_CALL none
+012 │ │   │       └── FN_CALL out
+    │ │   │           └── STRING_VALUE "unknown\n" i8[]
+014 │ │   ├── FN_CALL out
+    │ │   │   └── FORMAT i8[]
+    │ │   │       ├── STRING_VALUE "entries: " i8[]
+    │ │   │       ├── FN_CALL size i32
+    │ │   │       │   └── ADDR &Map<String,i32>
+    │ │   │       │       └── ID ports Map<String,i32>
+    │ │   │       └── STRING_VALUE "\n" i8[]
+015 │ │   └── RETURN
+    │ │       └── INT 0 i32

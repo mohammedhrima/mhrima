@@ -1,0 +1,60 @@
+TOKENS   main.ura
+001 │ USE      
+    │ STRING_VALUE "@/core"
+013 │ FN_DEC   
+    │ ID        main
+    │ LPARENT  
+    │ RPARENT  
+    │ INT       i32
+    │ DOTS     
+014 │ ID        a
+    │ ID        Point
+015 │ ID        a
+    │ DOT      
+    │ ID        x
+    │ ASSIGN   
+    │ INT       3
+016 │ ID        a
+    │ DOT      
+    │ ID        y
+    │ ASSIGN   
+    │ INT       4
+017 │ ID        a
+    │ DOT      
+    │ ID        tag
+    │ ASSIGN   
+    │ INT       1
+019 │ ID        b
+    │ ID        Point
+    │ ASSIGN   
+    │ ID        a
+020 │ ID        io
+    │ DOUBLE_DOTS
+    │ ID        out
+    │ LPARENT  
+    │ FORMAT   
+    │ LPARENT  
+    │ STRING_VALUE ""
+    │ COMA     
+    │ ID        b
+    │ DOT      
+    │ ID        x
+    │ COMA     
+    │ STRING_VALUE " "
+    │ COMA     
+    │ ID        b
+    │ DOT      
+    │ ID        y
+    │ COMA     
+    │ STRING_VALUE " "
+    │ COMA     
+    │ ID        b
+    │ DOT      
+    │ ID        tag
+    │ COMA     
+    │ STRING_VALUE "\n"
+    │ RPARENT  
+    │ RPARENT  
+021 │ RETURN   
+    │ INT       0
+022 │ LAST

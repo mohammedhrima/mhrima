@@ -1,0 +1,28 @@
+UCG   main.ura
+0804 │ fn main() i32:
+1041 │     t10 = load ura.argc
+1042 │     os.argc = t10
+1043 │     t11 = call os.args()
+1044 │     os.argv = t11
+1045 │     declare workers i32
+1046 │     workers = 10 i32
+1047 │     declare wage i32
+1048 │     wage = 100 i32
+1049 │     declare total i32
+1050 │     t12 = load workers
+1051 │     t13 = load wage
+1052 │     t14 = mul t12, t13
+1053 │     total = t14
+1054 │     t15 = load total
+1055 │     t16 = add t15, 50 i32
+1056 │     total = t16
+1057 │     t17 = array "payroll: "
+1058 │     t18 = load total
+1059 │     t19 = array "\n"
+1060 │     t20 = format "%s%d%s", t17, t18, t19
+1061 │     call io.out(t20)
+1062 │     free t20
+1063 │     t21 = ref os.argv
+1064 │     call operator.clean(t21)
+1065 │     return 0 i32
+1066 │ end

@@ -1,0 +1,74 @@
+TOKENS   main.ura
+001 │ USE      
+    │ STRING_VALUE "@/core"
+003 │ FN_DEC   
+    │ ID        main
+    │ LPARENT  
+    │ RPARENT  
+    │ INT       i32
+    │ DOTS     
+004 │ ID        scores
+    │ ID        Array
+    │ LT       
+    │ INT       i32
+    │ GT       
+    │ ASSIGN   
+    │ LBRACK   
+    │ INT       10
+    │ COMA     
+    │ INT       20
+    │ COMA     
+    │ INT       30
+    │ RBRACK   
+005 │ ID        io
+    │ DOUBLE_DOTS
+    │ ID        out
+    │ LPARENT  
+    │ FORMAT   
+    │ LPARENT  
+    │ STRING_VALUE "first: "
+    │ COMA     
+    │ ID        scores
+    │ LBRACK   
+    │ INT       0
+    │ RBRACK   
+    │ COMA     
+    │ STRING_VALUE "\n"
+    │ RPARENT  
+    │ RPARENT  
+006 │ ID        io
+    │ DOUBLE_DOTS
+    │ ID        out
+    │ LPARENT  
+    │ FORMAT   
+    │ LPARENT  
+    │ STRING_VALUE "last:  "
+    │ COMA     
+    │ ID        scores
+    │ LBRACK   
+    │ INT       2
+    │ RBRACK   
+    │ COMA     
+    │ STRING_VALUE "\n"
+    │ RPARENT  
+    │ RPARENT  
+007 │ ID        io
+    │ DOUBLE_DOTS
+    │ ID        out
+    │ LPARENT  
+    │ FORMAT   
+    │ LPARENT  
+    │ STRING_VALUE "count: "
+    │ COMA     
+    │ ID        scores
+    │ DOT      
+    │ ID        size
+    │ LPARENT  
+    │ RPARENT  
+    │ COMA     
+    │ STRING_VALUE "\n"
+    │ RPARENT  
+    │ RPARENT  
+008 │ RETURN   
+    │ INT       0
+009 │ LAST

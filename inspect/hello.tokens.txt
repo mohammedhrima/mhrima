@@ -1,0 +1,18 @@
+TOKENS   main.ura
+001 │ USE      
+    │ STRING_VALUE "@/core"
+003 │ FN_DEC   
+    │ ID        main
+    │ LPARENT  
+    │ RPARENT  
+    │ INT       i32
+    │ DOTS     
+004 │ ID        io
+    │ DOUBLE_DOTS
+    │ ID        out
+    │ LPARENT  
+    │ STRING_VALUE "hello, ura\n"
+    │ RPARENT  
+005 │ RETURN   
+    │ INT       0
+006 │ LAST

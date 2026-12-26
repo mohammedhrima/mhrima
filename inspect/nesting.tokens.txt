@@ -1,0 +1,49 @@
+TOKENS   main.ura
+001 │ USE      
+    │ STRING_VALUE "@/core"
+010 │ FN_DEC   
+    │ ID        main
+    │ LPARENT  
+    │ RPARENT  
+    │ INT       i32
+    │ DOTS     
+011 │ ID        p
+    │ ID        Patient
+012 │ ID        p
+    │ DOT      
+    │ ID        name
+    │ ASSIGN   
+    │ STRING_VALUE "ken"
+013 │ ID        p
+    │ DOT      
+    │ ID        hand
+    │ DOT      
+    │ ID        bpm
+    │ ASSIGN   
+    │ INT       72
+014 │ ID        io
+    │ DOUBLE_DOTS
+    │ ID        out
+    │ LPARENT  
+    │ FORMAT   
+    │ LPARENT  
+    │ STRING_VALUE ""
+    │ COMA     
+    │ ID        p
+    │ DOT      
+    │ ID        name
+    │ COMA     
+    │ STRING_VALUE ": "
+    │ COMA     
+    │ ID        p
+    │ DOT      
+    │ ID        hand
+    │ DOT      
+    │ ID        bpm
+    │ COMA     
+    │ STRING_VALUE " bpm\n"
+    │ RPARENT  
+    │ RPARENT  
+015 │ RETURN   
+    │ INT       0
+016 │ LAST

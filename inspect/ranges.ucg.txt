@@ -1,0 +1,29 @@
+UCG   main.ura
+0879 │ fn main() i32:
+1116 │     t10 = load ura.argc
+1117 │     os.argc = t10
+1118 │     t11 = call os.args()
+1119 │     os.argv = t11
+1120 │     t12 = call Range.create(1 i32, 5 i32)
+1121 │     declare create.value Range
+1122 │     create.value = t12
+1123 │     t13 = ref create.value
+1124 │     declare i.index i32
+1125 │     i.index = 0 i32
+1126 │     declare i i32
+1127 │     while:
+1128 │         t14 = ref i.index
+1129 │         t15 = ref i
+1130 │         t16 = call operator.in(t13, t14, t15)
+1131 │     then t16:
+1132 │         t17 = array "slot "
+1133 │         t18 = load i
+1134 │         t19 = array "\n"
+1135 │         t20 = format "%s%d%s", t17, t18, t19
+1136 │         call io.out(t20)
+1137 │         free t20
+1138 │     end
+1139 │     t21 = ref os.argv
+1140 │     call operator.clean(t21)
+1141 │     return 0 i32
+1142 │ end

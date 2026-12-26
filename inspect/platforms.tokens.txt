@@ -1,0 +1,54 @@
+TOKENS   main.ura
+001 │ USE      
+    │ STRING_VALUE "@/core"
+003 │ FN_DEC   
+    │ ID        main
+    │ LPARENT  
+    │ RPARENT  
+    │ INT       i32
+    │ DOTS     
+004 │ MACRO_IF 
+    │ ID        os
+    │ EQ       
+    │ STRING_VALUE "linux"
+    │ DOTS     
+005 │ ID        io
+    │ DOUBLE_DOTS
+    │ ID        out
+    │ LPARENT  
+    │ STRING_VALUE "linux\n"
+    │ RPARENT  
+006 │ MACRO_ELIF
+    │ ID        os
+    │ EQ       
+    │ STRING_VALUE "macos"
+    │ DOTS     
+007 │ ID        io
+    │ DOUBLE_DOTS
+    │ ID        out
+    │ LPARENT  
+    │ STRING_VALUE "macos\n"
+    │ RPARENT  
+008 │ MACRO_ELIF
+    │ ID        os
+    │ EQ       
+    │ STRING_VALUE "windows"
+    │ DOTS     
+009 │ ID        io
+    │ DOUBLE_DOTS
+    │ ID        out
+    │ LPARENT  
+    │ STRING_VALUE "windows\n"
+    │ RPARENT  
+010 │ MACRO_ELSE
+    │ DOTS     
+011 │ ID        io
+    │ DOUBLE_DOTS
+    │ ID        out
+    │ LPARENT  
+    │ STRING_VALUE "other\n"
+    │ RPARENT  
+012 │ MACRO_END
+013 │ RETURN   
+    │ INT       0
+014 │ LAST

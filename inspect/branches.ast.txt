@@ -1,0 +1,16 @@
+AST   main.ura
+003 │ ├── FN_DEC main
+    │ │   ├── INT i32
+004 │ │   ├── ASSIGN bool
+    │ │   │   ├── DECLARE ready bool
+    │ │   │   │   └── INT u1
+    │ │   │   └── INT 1 bool
+005 │ │   ├── IF
+    │ │   │   ├── ID ready bool
+006 │ │   │   ├── FN_CALL out
+    │ │   │   │   └── STRING_VALUE "open\n" i8[]
+007 │ │   │   └── ELSE
+008 │ │   │       └── FN_CALL out
+    │ │   │           └── STRING_VALUE "closed\n" i8[]
+009 │ │   └── RETURN
+    │ │       └── INT 0 i32

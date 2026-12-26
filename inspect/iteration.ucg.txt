@@ -1,0 +1,14 @@
+UCG   main.ura
+0868 │ fn main() i32:
+1109 │     declare names Array<String>
+1111 │     t13 = array "ada"
+1115 │     t16 = array "grace"
+1119 │     t19 = array "linus"
+1123 │     declare name.index i32
+1125 │     declare name String
+1130 │     then t24:
+1131 │         t25 = array ""
+1134 │         declare upper.value String
+1138 │         t30 = array "\n"
+1140 │         call io.out(t31)
+1153 │     return 0 i32

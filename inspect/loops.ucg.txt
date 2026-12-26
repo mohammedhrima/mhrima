@@ -1,0 +1,28 @@
+UCG   main.ura
+0804 │ fn main() i32:
+1041 │     t10 = load ura.argc
+1042 │     os.argc = t10
+1043 │     t11 = call os.args()
+1044 │     os.argv = t11
+1045 │     declare day i32
+1046 │     day = 0 i32
+1047 │     while:
+1048 │         t12 = load day
+1049 │         t13 = lt t12, 3 i32
+1050 │     then t13:
+1051 │         t14 = array "day "
+1052 │         t15 = load day
+1053 │         t16 = array "\n"
+1054 │         t17 = format "%s%d%s", t14, t15, t16
+1055 │         call io.out(t17)
+1056 │         free t17
+1057 │         t18 = load day
+1058 │         t19 = add t18, 1 i32
+1059 │         day = t19
+1060 │     end
+1061 │     t20 = array "done\n"
+1062 │     call io.out(t20)
+1063 │     t21 = ref os.argv
+1064 │     call operator.clean(t21)
+1065 │     return 0 i32
+1066 │ end

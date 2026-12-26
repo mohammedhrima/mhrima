@@ -1,0 +1,21 @@
+UCG   main.ura
+0804 │ fn main() i32:
+1041 │     t10 = load ura.argc
+1042 │     os.argc = t10
+1043 │     t11 = call os.args()
+1044 │     os.argv = t11
+1045 │     declare ready u1
+1046 │     ready = 1 u1
+1047 │     if:
+1048 │         t12 = load ready
+1049 │     then t12:
+1050 │         t13 = array "open\n"
+1051 │         call io.out(t13)
+1052 │     else:
+1053 │         t14 = array "closed\n"
+1054 │         call io.out(t14)
+1055 │     end
+1056 │     t15 = ref os.argv
+1057 │     call operator.clean(t15)
+1058 │     return 0 i32
+1059 │ end

@@ -1,33 +1,107 @@
 <!DOCTYPE html>
-<html lang="en" class="font-sans">
+<html lang="en" data-mode="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Portfolio of Hrima Mohammed — Software Engineer passionate about systems programming, compilers, 3D graphics, and full-stack web development." />
-    <meta name="keywords" content="Hrima Mohammed, Software Engineer, Portfolio, Ura Language, UraJS, Raytracer, C++, LLVM, React" />
-    <meta name="author" content="Hrima Mohammed" />
-    
-    <!-- Open Graph -->
-    <meta property="og:title" content="Hrima Mohammed | Software Engineer" />
-    <meta property="og:description" content="Creator of the Ura programming language, UraJS framework, and a C++ raytracer." />
+    <title>Mohammed Hrima | Software Engineer and Compiler Author</title>
+    <meta
+      name="description"
+      content="Mohammed Hrima is a software engineer in Morocco. He builds full stack products and created Ura, a statically typed compiled language with an LLVM compiler."
+    />
+    <meta name="author" content="Mohammed Hrima" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://mohammedhrima.github.io/mhrima/" />
+    <link rel="icon" href="/mhrima/ura-logo.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/mhrima/ura-logo.png" />
+
+    <meta property="og:title" content="Mohammed Hrima | Software Engineer and Compiler Author" />
+    <meta
+      property="og:description"
+      content="Mohammed Hrima is a software engineer in Morocco. He builds full stack products and created Ura, a statically typed compiled language with an LLVM compiler."
+    />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://mohammedhrima.github.io/mhrima" />
-    
-    <!-- Twitter Card -->
+    <meta property="og:url" content="https://mohammedhrima.github.io/mhrima/" />
+    <meta property="og:image" content="https://mohammedhrima.github.io/mhrima/og.png" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content="Mohammed Hrima" />
+
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Hrima Mohammed | Software Engineer" />
-    <meta name="twitter:description" content="Creator of the Ura programming language, UraJS framework, and a C++ raytracer." />
-    
+    <meta name="twitter:creator" content="@MohammedHrima" />
+    <meta name="twitter:site" content="@MohammedHrima" />
+    <meta name="twitter:title" content="Mohammed Hrima | Software Engineer and Compiler Author" />
+    <meta
+      name="twitter:description"
+      content="Mohammed Hrima is a software engineer in Morocco. He builds full stack products and created Ura, a statically typed compiled language with an LLVM compiler."
+    />
+    <meta name="twitter:image" content="https://mohammedhrima.github.io/mhrima/og.png" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "https://mohammedhrima.github.io/mhrima/#person",
+            "name": "Mohammed Hrima",
+            "url": "https://mohammedhrima.github.io/mhrima/",
+            "email": "mailto:mohammed.hrima1998@gmail.com",
+            "jobTitle": "Software Engineer",
+            "address": {
+              "@type": "PostalAddress",
+              "addressCountry": "MA"
+            },
+            "sameAs": [
+              "https://github.com/mohammedhrima",
+              "https://github.com/uranest",
+              "https://www.linkedin.com/in/mohammedhrima/",
+              "https://x.com/MohammedHrima"
+            ],
+            "knowsAbout": [
+              "Compiler engineering",
+              "Ura programming language",
+              "Full stack development",
+              "LLVM"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://mohammedhrima.github.io/mhrima/#website",
+            "name": "Mohammed Hrima",
+            "url": "https://mohammedhrima.github.io/mhrima/",
+            "description": "Portfolio of Mohammed Hrima, software engineer and author of the Ura programming language.",
+            "publisher": { "@id": "https://mohammedhrima.github.io/mhrima/#person" }
+          }
+        ]
+      }
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-    
-    <title>Hrima Mohammed | Software Engineer</title>
-    <script type="module" crossorigin src="/assets/index-C8KB1oCF.js"></script>
-    <link rel="modulepreload" crossorigin href="/assets/vendor-D39iNe8P.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-Ddh5jsOS.css">
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var mode = localStorage.getItem("theme-mode");
+          if (mode !== "light" && mode !== "dark") mode = "dark";
+          document.documentElement.setAttribute("data-mode", mode);
+        } catch (e) {
+          document.documentElement.setAttribute("data-mode", "dark");
+        }
+      })();
+    </script>
+    <script type="module" crossorigin src="/mhrima/assets/index-szn1gd6L.js"></script>
+    <link rel="modulepreload" crossorigin href="/mhrima/assets/vendor-O_MQqs-M.js">
+    <link rel="stylesheet" crossorigin href="/mhrima/assets/index-gL91Z7l8.css">
   </head>
-  <body class="bg-background text-foreground font-sans">
+  <body>
     <div id="root"></div>
+    <noscript>
+      <h1>Mohammed Hrima</h1>
+      <p>Software engineer and author of the Ura programming language.</p>
+      <p><a href="mailto:mohammed.hrima1998@gmail.com">mohammed.hrima1998@gmail.com</a></p>
+    </noscript>
   </body>
 </html>
